@@ -1,0 +1,239 @@
+package name.modid;
+
+import eu.pb4.polymer.blocks.api.BlockModelType;
+import eu.pb4.polymer.blocks.api.PolymerBlockModel;
+import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
+import eu.pb4.polymer.core.api.block.PolymerBlockUtils;
+import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
+import name.modid.item.*;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.message.v1.ServerMessageEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class LastHope implements ModInitializer {
+
+    public static Item COMPOSITE;
+    public static Item INSPECT_STICK;
+    public static Item COMPRESSED_PAPER;
+    public static Item GREEN_CONCENTRATED_DYE;
+    public static Item DARK_CONCENTRATED_DYE;
+    public static Item BAKED_PAPER;
+    public static Item LUMEN;
+    public static Item MOLD;
+    public static Item MOLTEN_GOLD;
+    public static Item COIN;
+    public static Item TOMATO; // Додано Томат
+    public static Item TOMATO_SEEDS;
+    public static Item TOMATO_SOUP;
+    public static Block TOMATO_CROP;
+
+    @Override
+    public void onInitialize() {
+        ServerMessageEvents.CHAT_MESSAGE.register((message, sender, params) -> {
+            // Це тільки для відображення, не змінює повідомлення
+        });
+
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            handler.player.sendSystemMessage(
+                    LastHopeIcons.get(LastHopeIcons.ICON_1)
+                            .append(Component.literal(" Ласкаво просимо на сервер!"))
+            );
+        });
+
+        // Усередині методу onInitialize()
+        LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
+            // Перевіряємо, чи це ванільна таблиця трави
+            if (source.isBuiltin() && (key.location().getPath().equals("blocks/grass") ||
+                    key.location().getPath().equals("blocks/tall_grass"))) {
+
+                LootPool.Builder poolBuilder = LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0f))// Кількість спроб
+                        .add(LootItem.lootTableItem(TOMATO_SEEDS)) // Додаємо предмет
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.5f, 1.0f))); // Шанс/кількість
+
+                tableBuilder.withPool(poolBuilder); // В нових версіях .withPool замість .pool
+            }
+        });
+
+        // 2. Реєстрація блоку (використовуємо ваш існуючий код)
+        ResourceLocation cropLocation = ResourceLocation.fromNamespaceAndPath("lasthope", "tomato_crop");
+        ResourceKey<Block> cropKey = ResourceKey.create(BuiltInRegistries.BLOCK.key(), cropLocation);
+
+        TOMATO_CROP = Registry.register(
+                BuiltInRegistries.BLOCK,
+                cropKey,
+                new TomatoCropBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CARROTS).noOcclusion().setId(cropKey))
+        );
+
+        for (int age = 0; age <= 3; age++) {
+            // Створюємо опис моделі
+            PolymerBlockModel tomatoModel = PolymerBlockModel.of(
+                    ResourceLocation.fromNamespaceAndPath("lasthope", "block/tomato_age_" + age)
+            );
+
+            // ЗАПИТУЄМО віртуальний стан у Polymer.ґ
+            // Метод повертає спеціальний стан буряка, який зарезервовано ТІЛЬКИ для нашої моделі.
+            BlockState clientState = PolymerBlockResourceUtils.requestBlock(BlockModelType.PLANT_BLOCK, tomatoModel);
+
+            // Передаємо цей стан у наш блок
+            ((TomatoCropBlock) TOMATO_CROP).setClientState(age, clientState);
+        }
+
+
+        // --- НАСІННЯ ТОМАТА ---
+        ResourceLocation seedsId = ResourceLocation.fromNamespaceAndPath("lasthope", "tomato_seeds");
+        ResourceKey<Item> seedsKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), seedsId);
+        TOMATO_SEEDS = Registry.register(BuiltInRegistries.ITEM, seedsKey,
+                new TomatoSeedsItem(new Item.Properties().setId(seedsKey).stacksTo(64))
+        );
+
+// --- ТОМАТНИЙ СУП ---
+        ResourceLocation soupId = ResourceLocation.fromNamespaceAndPath("lasthope", "tomato_soup");
+        ResourceKey<Item> soupKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), soupId);
+        TOMATO_SOUP = Registry.register(BuiltInRegistries.ITEM, soupKey,
+                new TomatoSoupItem(new Item.Properties().setId(soupKey).stacksTo(1)) // Супи зазвичай по 1
+        );
+
+        // 1. Формочка
+        ResourceLocation moldId = ResourceLocation.fromNamespaceAndPath("lasthope", "mold");
+        ResourceKey<Item> moldKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), moldId);
+        MOLD = Registry.register(BuiltInRegistries.ITEM, moldKey,
+                new MoldItem(new Item.Properties().setId(moldKey).stacksTo(64))
+        );
+
+        // 2. Розжарене золото
+        ResourceLocation moltenId = ResourceLocation.fromNamespaceAndPath("lasthope", "molten_gold");
+        ResourceKey<Item> moltenKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), moltenId);
+        MOLTEN_GOLD = Registry.register(BuiltInRegistries.ITEM, moltenKey,
+                new MoltenGoldItem(new Item.Properties().setId(moltenKey).stacksTo(64))
+        );
+
+        // 3. Шаг (Coin)
+        ResourceLocation coinId = ResourceLocation.fromNamespaceAndPath("lasthope", "coin");
+        ResourceKey<Item> coinKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), coinId);
+        COIN = Registry.register(BuiltInRegistries.ITEM, coinKey,
+                new CoinItem(new Item.Properties().setId(coinKey).stacksTo(64))
+        );
+
+        // --- ТОМАТ ---
+        ResourceLocation tomatoId = ResourceLocation.fromNamespaceAndPath("lasthope", "tomato");
+        ResourceKey<Item> tomatoKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), tomatoId);
+        TOMATO = Registry.register(BuiltInRegistries.ITEM, tomatoKey,
+                new TomatoItem(new Item.Properties().setId(tomatoKey).stacksTo(64))
+        );
+
+        // Люмен
+        ResourceLocation lumenId = ResourceLocation.fromNamespaceAndPath("lasthope", "lumen");
+        ResourceKey<Item> lumenKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), lumenId);
+        LUMEN = Registry.register(BuiltInRegistries.ITEM, lumenKey,
+                new LumenItem(new Item.Properties().setId(lumenKey).stacksTo(64))
+        );
+
+        // Запечений папір
+        ResourceLocation bakedKeyId = ResourceLocation.fromNamespaceAndPath("lasthope", "baked_paper");
+        ResourceKey<Item> bakedKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), bakedKeyId);
+        BAKED_PAPER = Registry.register(BuiltInRegistries.ITEM, bakedKey,
+                new BakedPaperItem(new Item.Properties().setId(bakedKey))
+        );
+
+        // Барвники
+        registerDyes();
+
+        // Стиснений папір
+        ResourceLocation paperId = ResourceLocation.fromNamespaceAndPath("lasthope", "compressed_paper");
+        ResourceKey<Item> paperKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), paperId);
+        COMPRESSED_PAPER = Registry.register(BuiltInRegistries.ITEM, paperKey,
+                new CompressedPaperItem(new Item.Properties().setId(paperKey))
+        );
+
+        // Композит
+        ResourceLocation compositeId = ResourceLocation.fromNamespaceAndPath("lasthope", "composite");
+        ResourceKey<Item> compositeKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), compositeId);
+        COMPOSITE = Registry.register(BuiltInRegistries.ITEM, compositeKey,
+                new CompositeItem(new Item.Properties().setId(compositeKey))
+        );
+
+        // 4. Реєстрація Inspect Stick
+        ResourceLocation stickId = ResourceLocation.fromNamespaceAndPath("lasthope", "inspect_stick");
+        ResourceKey<Item> stickKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), stickId);
+
+        INSPECT_STICK = Registry.register(
+                BuiltInRegistries.ITEM,
+                stickKey,
+                new InspectStickItem(new Item.Properties().setId(stickKey).stacksTo(1))
+        );
+
+        // Логіка палички
+        InspectStick.register();
+
+        registerResourcePack();
+ ;
+        System.out.println("LastHope мод завантажено успішно!");
+    }
+
+    private void registerDyes() {
+        ResourceLocation dyeId = ResourceLocation.fromNamespaceAndPath("lasthope", "green_concentrated_dye");
+        ResourceKey<Item> dyeKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), dyeId);
+        GREEN_CONCENTRATED_DYE = Registry.register(BuiltInRegistries.ITEM, dyeKey,
+                new ConcentratedDyeItem(new Item.Properties().setId(dyeKey).stacksTo(1), 8191000)
+        );
+
+        ResourceLocation darkDyeId = ResourceLocation.fromNamespaceAndPath("lasthope", "dark_concentrated_dye");
+        ResourceKey<Item> darkDyeKey = ResourceKey.create(BuiltInRegistries.ITEM.key(), darkDyeId);
+        DARK_CONCENTRATED_DYE = Registry.register(BuiltInRegistries.ITEM, darkDyeKey,
+                new ConcentratedDyeItem(new Item.Properties().setId(darkDyeKey).stacksTo(1), 3043876)
+        );
+    }
+
+    private void registerResourcePack() {
+        PolymerResourcePackUtils.RESOURCE_PACK_AFTER_INITIAL_CREATION_EVENT.register(builder -> {
+            try {
+                Path assetsPath = Path.of("../src/main/resources/assets/lasthope");
+                if (Files.exists(assetsPath)) {
+                    Files.walk(assetsPath).filter(Files::isRegularFile).forEach(file -> {
+                        try {
+                            String relative = "assets/lasthope/" + assetsPath.relativize(file).toString().replace("\\", "/");
+                            builder.addData(relative, Files.readAllBytes(file));
+                        } catch (Exception e) { e.printStackTrace(); }
+                    });
+                }
+
+                // Minecraft файли
+                String[] mcFiles = {
+                        "assets/minecraft/blockstates/beetroots.json",
+                        "assets/minecraft/font/default.json"
+                };
+
+
+
+                for (String path : mcFiles) {
+                    var s = getClass().getClassLoader().getResourceAsStream(path);
+                    if (s != null) builder.addData(path, s.readAllBytes());
+                }
+
+            } catch (Exception e) { e.printStackTrace(); }
+        });
+        PolymerResourcePackUtils.markAsRequired();
+    }
+
+
+}

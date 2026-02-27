@@ -1,0 +1,116 @@
+{
+    "providers": [
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/logo6.png",
+            "ascent": 50,
+            "height": 170,
+            "chars": ["\u00C2"]
+        },
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/1.png",
+            "ascent": 8,
+            "height": 8,
+            "chars": ["\u03A3"]
+        },
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/2.png",
+            "ascent": 8,
+            "height": 8,
+            "chars": ["\u03BF"]
+        },
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/3.png",
+            "ascent": 8,
+            "height": 8,
+            "chars": ["\u00A9"]
+        },
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/11.png",
+            "ascent": 8,
+            "height": 8,
+            "chars": ["\u263B"]
+        },
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/22.png",
+            "ascent": 8,
+            "height": 8,
+            "chars": ["\u06DE"]
+        },
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/33.png",
+            "ascent": 8,
+            "height": 8,
+            "chars": ["\u06E9"]
+        },
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/44.png",
+            "ascent": 8,
+            "height": 8,
+            "chars": ["\u03B5"]
+        },
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/55.png",
+            "ascent": 8,
+            "height": 8,
+            "chars": ["\u0321"]
+        },
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/66.png",
+            "ascent": 8,
+            "height": 8,
+            "chars": ["\u0328"]
+        },
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/77.png",
+            "ascent": 8,
+            "height": 8,
+            "chars": ["\u0304"]
+        },
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/88.png",
+            "ascent": 8,
+            "height": 8,
+            "chars": ["\u260E"]
+        },
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/10.png",
+            "ascent": 8,
+            "height": 8,
+            "chars": ["\u23F3"]
+        },
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/111.png",
+            "ascent": 8,
+            "height": 8,
+            "chars": ["\u231B"]
+        },
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/1.2.png",
+            "ascent": 8,
+            "height": 8,
+            "chars": ["\u24E8"]
+        },
+        {
+            "type": "bitmap",
+            "file": "lasthope:font/1.3.png",
+            "ascent": 8,
+            "height": 8,
+            "chars": ["\u24E3"]
+        }
+    ]
+}

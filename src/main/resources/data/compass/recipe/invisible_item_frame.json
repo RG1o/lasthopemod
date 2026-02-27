@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "F": "minecraft:item_frame",
+    "G": "minecraft:golden_carrot"
+  },
+  "pattern": [
+    " F ",
+    "FGF",
+    " F "
+  ],
+  "result": {
+    "id": "minecraft:item_frame",
+    "count": 4,
+    "components": {
+      "minecraft:entity_data": {
+        "id": "minecraft:item_frame",
+        "Invisible": 1
+      },
+      "minecraft:custom_name": "Невидима рамка",
+      "minecraft:lore": [
+        "Не знаю постав в нього щось"
+      ]
+    }
+  }
+}

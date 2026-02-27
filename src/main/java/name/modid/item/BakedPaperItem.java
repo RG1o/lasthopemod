@@ -1,0 +1,36 @@
+package name.modid.item;
+
+import eu.pb4.polymer.core.api.item.PolymerItem;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.TooltipFlag;
+import xyz.nucleoid.packettweaker.PacketContext;
+import net.minecraft.core.component.DataComponents;
+
+public class BakedPaperItem extends Item implements PolymerItem {
+    public BakedPaperItem(Item.Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public Item getPolymerItem(ItemStack itemStack, PacketContext context) {
+        // Базовий предмет, який бачить клієнт без ресурспаку
+        return Items.PAPER;
+    }
+
+
+    @Override
+    public ResourceLocation getPolymerItemModel(ItemStack itemStack, PacketContext context) {
+        return ResourceLocation.fromNamespaceAndPath("lasthope", "baked_paper");
+    }
+
+    @Override
+    public ItemStack getPolymerItemStack(ItemStack itemStack, TooltipFlag tooltipType, PacketContext context) {
+        ItemStack stack = PolymerItem.super.getPolymerItemStack(itemStack, tooltipType, context);
+        stack.set(DataComponents.CUSTOM_NAME, itemStack.getHoverName());
+
+        return stack;
+    }
+}

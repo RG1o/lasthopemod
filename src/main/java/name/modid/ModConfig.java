@@ -1,0 +1,70 @@
+package name.modid;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.ChatFormatting;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.util.Locale;
+
+public class ModConfig {
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("compass.json");
+
+    // Використовуємо маленькі літери за замовчуванням для надійності
+    public String nameColor = "dark_purple";
+    public String xColor = "red";
+    public String yColor = "green";
+    public String zColor = "blue";
+    public String coordValueColor = "white";
+
+    public static ModConfig load() {
+        File file = CONFIG_PATH.toFile();
+        if (file.exists()) {
+            try (FileReader reader = new FileReader(file)) {
+                ModConfig config = GSON.fromJson(reader, ModConfig.class);
+                return (config != null) ? config : new ModConfig();
+            } catch (Exception e) {
+                // Якщо файл пошкоджений, виводимо помилку і вантажимо дефолт
+                System.err.println("[CompassMod] Помилка читання конфігу: " + e.getMessage());
+            }
+        }
+        ModConfig config = new ModConfig();
+        config.save();
+        return config;
+    }
+
+    public static void reload() {
+        CompassHud.CONFIG = load();
+        System.out.println("[CompassMod] Конфіг успішно перезавантажено.");
+    }
+
+    public void save() {
+        try (FileWriter writer = new FileWriter(CONFIG_PATH.toFile())) {
+            GSON.toJson(this, writer);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    // Покращений геттер
+    private ChatFormatting getSafeColor(String colorName, ChatFormatting fallback) {
+        if (colorName == null || colorName.isEmpty()) return fallback;
+
+        // Перетворюємо на нижній регістр і прибираємо пробіли (наприклад, " RED " -> "red")
+        String cleanedName = colorName.trim().toLowerCase(Locale.ROOT);
+        ChatFormatting format = ChatFormatting.getByName(cleanedName);
+
+        return (format != null) ? format : fallback;
+    }
+
+    public ChatFormatting getNameFormatting() { return getSafeColor(nameColor, ChatFormatting.DARK_PURPLE); }
+    public ChatFormatting getXFormatting() { return getSafeColor(xColor, ChatFormatting.RED); }
+    public ChatFormatting getYFormatting() { return getSafeColor(yColor, ChatFormatting.GREEN); }
+    public ChatFormatting getZFormatting() { return getSafeColor(zColor, ChatFormatting.BLUE); }
+    public ChatFormatting getValueFormatting() { return getSafeColor(coordValueColor, ChatFormatting.WHITE); }
+}

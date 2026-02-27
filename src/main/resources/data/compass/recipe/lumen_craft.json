@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " P ",
+    " D ",
+    " B "
+  ],
+  "key": {
+    "P": "lasthope:baked_paper",
+    "D": "minecraft:diamond",
+    "B": "lasthope:dark_concentrated_dye"
+  },
+  "result": {
+    "id": "lasthope:lumen",
+    "count": 9
+  }
+}
