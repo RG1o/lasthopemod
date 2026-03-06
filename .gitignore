@@ -42,3 +42,6 @@ replay_*.log
 
 # windows fixes
 nul
+
+# Stakpak session files
+.stakpak/session*

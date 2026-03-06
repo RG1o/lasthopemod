@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lasthope:tomato"
+  ],
+  "result": { "id": "lasthope:tomato_seeds", "count": 3 }
+}
