@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:block/crop",
+  "parent": "minecraft:block/cross",
   "textures": {
-    "crop": "lasthope:block/tomato_stage2"
+    "cross": "lasthope:block/tomato_stage2"
   }
 }

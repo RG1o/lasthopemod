@@ -4,6 +4,7 @@ import eu.pb4.polymer.blocks.api.BlockModelType;
 import eu.pb4.polymer.blocks.api.PolymerBlockModel;
 import eu.pb4.polymer.blocks.api.PolymerBlockResourceUtils;
 import eu.pb4.polymer.core.api.block.PolymerBlockUtils;
+import eu.pb4.polymer.core.api.entity.PolymerEntityUtils;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import name.modid.item.*;
 import net.fabricmc.api.ModInitializer;
@@ -14,12 +15,16 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
@@ -45,34 +50,13 @@ public class LastHope implements ModInitializer {
     public static Item TOMATO_SEEDS;
     public static Item TOMATO_SOUP;
     public static Block TOMATO_CROP;
+    public static EntityType<TomatoProjectile> TOMATO_PROJECTILE;
+
 
     @Override
     public void onInitialize() {
-        ServerMessageEvents.CHAT_MESSAGE.register((message, sender, params) -> {
-            // Це тільки для відображення, не змінює повідомлення
-        });
 
-        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-            handler.player.sendSystemMessage(
-                    LastHopeIcons.get(LastHopeIcons.ICON_1)
-                            .append(Component.literal(" Ласкаво просимо на сервер!"))
-            );
-        });
-
-        // Усередині методу onInitialize()
-        LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
-            // Перевіряємо, чи це ванільна таблиця трави
-            if (source.isBuiltin() && (key.location().getPath().equals("blocks/grass") ||
-                    key.location().getPath().equals("blocks/tall_grass"))) {
-
-                LootPool.Builder poolBuilder = LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1.0f))// Кількість спроб
-                        .add(LootItem.lootTableItem(TOMATO_SEEDS)) // Додаємо предмет
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.5f, 1.0f))); // Шанс/кількість
-
-                tableBuilder.withPool(poolBuilder); // В нових версіях .withPool замість .pool
-            }
-        });
+        PolymerResourcePackUtils.addModAssets("lasthope");
 
         // 2. Реєстрація блоку (використовуємо ваш існуючий код)
         ResourceLocation cropLocation = ResourceLocation.fromNamespaceAndPath("lasthope", "tomato_crop");
@@ -87,7 +71,7 @@ public class LastHope implements ModInitializer {
         for (int age = 0; age <= 3; age++) {
             // Створюємо опис моделі
             PolymerBlockModel tomatoModel = PolymerBlockModel.of(
-                    ResourceLocation.fromNamespaceAndPath("lasthope", "block/tomato_age_" + age)
+                    ResourceLocation.fromNamespaceAndPath("lasthope", "block/tomato_age" + age)
             );
 
             // ЗАПИТУЄМО віртуальний стан у Polymer.ґ
@@ -96,7 +80,37 @@ public class LastHope implements ModInitializer {
 
             // Передаємо цей стан у наш блок
             ((TomatoCropBlock) TOMATO_CROP).setClientState(age, clientState);
+            System.out.println("Age " + age + " -> clientState: " + clientState);
+
         }
+
+
+        ResourceLocation projectileId = ResourceLocation.fromNamespaceAndPath("lasthope", "tomato_projectile");
+        TOMATO_PROJECTILE = Registry.register(
+                BuiltInRegistries.ENTITY_TYPE,
+                projectileId,
+                EntityType.Builder.<TomatoProjectile>of(
+                                (type, level) -> new TomatoProjectile(type, level), MobCategory.MISC)
+                        .sized(0.25F, 0.25F)
+                        .build(ResourceKey.create(BuiltInRegistries.ENTITY_TYPE.key(), projectileId))
+        );
+        PolymerEntityUtils.registerType(TOMATO_PROJECTILE);
+
+
+        // Усередині методу onInitialize()
+        LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
+            // Перевіряємо, чи це ванільна таблиця трави
+            if (source.isBuiltin() && (key.location().getPath().equals("blocks/grass") ||
+                    key.location().getPath().equals("blocks/tall_grass"))) {
+
+                LootPool.Builder poolBuilder = LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0f))// Кількість спроб
+                        .add(LootItem.lootTableItem(TOMATO_SEEDS)) // Додаємо предмет
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.1f, 1.0f))); // Шанс/кількість
+
+                tableBuilder.withPool(poolBuilder); // В нових версіях .withPool замість .pool
+            }
+        });
 
 
         // --- НАСІННЯ ТОМАТА ---
@@ -182,6 +196,7 @@ public class LastHope implements ModInitializer {
                 new InspectStickItem(new Item.Properties().setId(stickKey).stacksTo(1))
         );
 
+
         // Логіка палички
         InspectStick.register();
 
@@ -217,23 +232,42 @@ public class LastHope implements ModInitializer {
                     });
                 }
 
-                // Minecraft файли
                 String[] mcFiles = {
                         "assets/minecraft/blockstates/beetroots.json",
                         "assets/minecraft/font/default.json"
                 };
-
-
 
                 for (String path : mcFiles) {
                     var s = getClass().getClassLoader().getResourceAsStream(path);
                     if (s != null) builder.addData(path, s.readAllBytes());
                 }
 
+                // ОСЬ ТУТ — всередині лямбди
+                String[][] saplingData = {
+                    {"oak_sapling",    "tomato_age0"},
+                    {"birch_sapling",  "tomato_age1"},
+                    {"spruce_sapling", "tomato_age2"},
+                    {"jungle_sapling", "tomato_age3"}
+                };
+
+                for (String[] entry : saplingData) {
+                    String json = String.format("""
+                        {
+                          "variants": {
+                            "stage=0": { "model": "minecraft:block/%s" },
+                            "stage=1": { "model": "lasthope:block/%s" }
+                          }
+                        }
+                        """, entry[0], entry[1]);
+
+                    builder.addData(
+                        "assets/minecraft/blockstates/" + entry[0] + ".json",
+                        json.getBytes()
+                    );
+                }
+
             } catch (Exception e) { e.printStackTrace(); }
         });
         PolymerResourcePackUtils.markAsRequired();
     }
-
-
 }
