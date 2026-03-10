@@ -9,7 +9,9 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.Locale;
+import java.util.Map;
 
 public class ModConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -21,6 +23,9 @@ public class ModConfig {
     public String yColor = "green";
     public String zColor = "blue";
     public String coordValueColor = "white";
+    
+    // Карта ролей гравців (UUID -> роль)
+    public Map<String, String> playerRoles = new HashMap<>();
 
     public static ModConfig load() {
         File file = CONFIG_PATH.toFile();

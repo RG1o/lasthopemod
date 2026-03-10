@@ -8,10 +8,12 @@ import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import name.modid.item.*;
 import name.modid.binding.RopeBindingLogic;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.Item;
@@ -31,6 +33,8 @@ import java.nio.file.Path;
 
 public class LastHope implements ModInitializer {
 
+    public static ModConfig CONFIG;
+    
     public static Item COMPOSITE;
     public static Item INSPECT_STICK;
     public static Item COMPRESSED_PAPER;
@@ -56,6 +60,19 @@ public class LastHope implements ModInitializer {
 
     @Override
     public void onInitialize() {
+
+
+        CONFIG = ModConfig.load(); // ← СПОЧАТКУ завантажуємо конфіг
+
+        RoleCommandHandler.register();
+
+        ServerEntityEvents.ENTITY_LOAD.register((entity, world) -> { // ← потім реєструємо
+            if (entity instanceof ServerPlayer player) {
+                String uuid = player.getUUID().toString();
+                String role = LastHope.CONFIG.playerRoles.getOrDefault(uuid, "player");
+                PrefixManager.applyRole(player, role);
+            }
+        });
 
         PolymerResourcePackUtils.addModAssets("lasthope");
 
@@ -278,16 +295,14 @@ public class LastHope implements ModInitializer {
                         } catch (Exception e) { e.printStackTrace(); }
                     });
                 }
-
-                String[] mcFiles = {
-                        "assets/minecraft/blockstates/beetroots.json",
-                        "assets/minecraft/font/default.json"
-                };
-
-                for (String path : mcFiles) {
-                    var s = getClass().getClassLoader().getResourceAsStream(path);
-                    if (s != null) builder.addData(path, s.readAllBytes());
+                Path fontPath = Path.of("../src/main/resources/assets/minecraft/font/default.json");
+                if (Files.exists(fontPath)) {
+                    builder.addData("assets/minecraft/font/default.json", Files.readAllBytes(fontPath));
+                    System.out.println("[LastHope] default.json додано в пак");
+                } else {
+                    System.out.println("[LastHope] default.json НЕ ЗНАЙДЕНО: " + fontPath.toAbsolutePath());
                 }
+
 
                 // ОСЬ ТУТ — всередині лямбди
                 String[][] saplingData = {
