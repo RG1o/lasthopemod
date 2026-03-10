@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lasthope:mold",
+    "lasthope:molten_gold"
+  ],
+  "result": { "id": "lasthope:coin", "count": 2 }
+}

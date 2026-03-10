@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "#E#",
+        "ENE",
+        "#E#"
+    ],
+    "key": {
+        "#": "minecraft:tinted_glass",
+        "E": "minecraft:echo_shard",
+        "N": "minecraft:netherite_scrap"
+    },
+    "result": {
+        "id": "minecraft:structure_void",
+        "count": 1,
+        "components": {
+          "minecraft:lore": [
+            "§5 Дивний блок, що не піддається логіці.."
+          ]
+        }
+    }
+}

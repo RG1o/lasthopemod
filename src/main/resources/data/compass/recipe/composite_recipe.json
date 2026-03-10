@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "A": "minecraft:amethyst_shard",
+    "C": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "I A",
+    "CCC",
+    "A I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "lasthope:composite"
+  }
+}

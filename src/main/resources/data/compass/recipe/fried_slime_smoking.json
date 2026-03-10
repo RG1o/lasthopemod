@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smoking",
+  "ingredient": "minecraft:slime_ball",
+  "result": {
+    "id": "lasthope:fried_slime",
+    "count": 1,
+    "components": {
+      "minecraft:lore": [
+        "§0Прожарений до корочки слайм."
+      ]
+    }
+  },
+  "experience": 40,
+  "cookingtime": 6000
+}

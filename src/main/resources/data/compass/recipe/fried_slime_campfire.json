@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:campfire_cooking",
+  "ingredient": "minecraft:slime_ball",
+  "result": {
+    "id": "lasthope:fried_slime",
+    "count": 4,
+    "components": {
+      "minecraft:lore": [
+        "§0Прожарений до корочки слайм."
+      ]
+    }
+  },
+  "experience": 4,
+  "cookingtime": 100
+}

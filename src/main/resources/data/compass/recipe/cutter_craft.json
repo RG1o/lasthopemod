@@ -1,0 +1,21 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        " i",
+        "/S"
+    ],
+    "key": {
+        "i": "minecraft:iron_ingot",
+        "/": "minecraft:stick",
+        "S": "minecraft:string"
+    },
+  "result": {
+    "id": "lasthope:cutter",
+    "count": 1,
+    "components": {
+      "minecraft:lore": [
+        "§7Каттер для розрізання мотузки."
+      ]
+    }
+  }
+}

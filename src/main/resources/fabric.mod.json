@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "compass",
+	"version": "1.2.1",
+	"name": "Compass",
+	"description": "Compass mod, зроблений для серверу Last Hope.",
+	"authors": [
+		"RazFoRg1o, TheBllackj, Aeegon"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/RG1o/lasthopemod/tree/main"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/compass/icon.jpg",
+	"environment": "server",
+	"entrypoints": {
+		"main": [
+			"name.modid.Compass",
+			"name.modid.CompassHud",
+			"name.modid.LastHope"
+		]
+	},
+	"mixins": [
+		"compass.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.18.4",
+		"minecraft": "~1.21.10",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

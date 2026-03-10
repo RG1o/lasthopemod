@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#H#",
+    "HLH",
+    "#H#"
+  ],
+  "key": {
+    "#": "minecraft:black_dye",
+    "H": "minecraft:honeycomb",
+    "L": "lasthope:fried_slime"
+  },
+  "result": {
+    "id": "lasthope:latex",
+    "count": 1,
+    "components": {
+      "minecraft:lore": [
+        "§7Звичайний промисловий латекс.."
+      ]
+    }
+  }
+}

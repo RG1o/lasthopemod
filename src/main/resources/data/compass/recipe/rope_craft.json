@@ -1,0 +1,21 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "## ",
+        "#L ",
+        "  #"
+    ],
+    "key": {
+        "#": "minecraft:lead",
+        "L": "lasthope:latex"
+    },
+    "result": {
+        "id": "lasthope:rope",
+        "count": 1,
+        "components": {
+          "minecraft:lore": [
+            "§7Мотузка для зв'язування, достатьно ефіктивна."
+          ]
+        }
+    }
+}

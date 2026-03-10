@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:brick",
+    "minecraft:stick"
+  ],
+  "result": { "id": "lasthope:mold" }
+}

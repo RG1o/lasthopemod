@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "minecraft:lantern",
+    "G": "minecraft:golden_carrot"
+  },
+  "pattern": [
+    "   ",
+    "#G#",
+    " # "
+  ],
+  "result": {
+    "id": "minecraft:light",
+    "count": 6,
+    "components": {
+      "minecraft:block_state": { "level": "15" },
+      "minecraft:lore": [
+        "Блок для того аби моби си не спавнили)"
+      ]
+    }
+  }
+}
