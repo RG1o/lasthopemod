@@ -1,6 +1,9 @@
 package name.modid.item;
 
 import eu.pb4.polymer.core.api.item.PolymerItem;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -10,6 +13,13 @@ import xyz.nucleoid.packettweaker.PacketContext;
 import net.minecraft.core.component.DataComponents;
 
 public class BakedPaperItem extends Item implements PolymerItem {
+
+    public static Item register() {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("lasthope", "baked_paper");
+        ResourceKey<Item> key = ResourceKey.create(BuiltInRegistries.ITEM.key(), id);
+        return Registry.register(BuiltInRegistries.ITEM, key, new BakedPaperItem(new Item.Properties().setId(key)));
+    }
+
     public BakedPaperItem(Item.Properties properties) {
         super(properties);
     }

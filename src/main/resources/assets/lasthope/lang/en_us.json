@@ -17,5 +17,14 @@
   "item.lasthope.fried_slime": "Fried Slime",
   "item.lasthope.latex_rope": "Latex Rope",
   "item.lasthope.cutter": "Cutter",
-  "item.lasthope.honney": "Honney"
+  "item.lasthope.honney": "Honney",
+  "item.lasthope.radio" : "Radio",
+  "itemGroup.lasthope.main_tab" : "Last Hope",
+  "item.lasthope.warden_staff": "Warden Staff",
+  "item.lasthope.cabbage": "Cabbage",
+  "item.lasthope.cabbage_seeds": "Cabbage Seeds",
+  "item.lasthope.cabbage_leaf": "Cabbage Leaf",
+  "item.lasthope.wheat_dough": "Wheat Dough",
+  "item.lasthope.shawarma": "Shawarma",
+  "item.lasthope.microphone": "Мicrophone"
 }

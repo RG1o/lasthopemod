@@ -24,6 +24,8 @@ public class RopeBindingLogic {
     private static final Map<Player, Integer> playerClickTicks = new HashMap<>(); // Відслідковуємо тривалість ЛКМ
     private static final Map<Player, Boolean> playerHoldingLeftMouse = new HashMap<>(); // Для утримання ЛКМ
     private static boolean initialized = false;
+    private static int tickCounter = 0;
+    private static final int TICK_INTERVAL = 3;
 
     public static void init() {
         if (initialized) return;
@@ -40,7 +42,10 @@ public class RopeBindingLogic {
 
         // Реєструємо тік для обновлення логіки зв'язування
         ServerTickEvents.END_SERVER_TICK.register(server -> {
-            tick();
+            if (++tickCounter >= TICK_INTERVAL) {
+                tickCounter = 0;
+                tick();
+            }
         });
     }
 
@@ -277,15 +282,13 @@ public class RopeBindingLogic {
                 continue;
             }
 
-            // Перевіряємо чи мета рушилась
-            double distance = Math.sqrt(
-                Math.pow(session.target.getX() - session.targetStartPos.x, 2) +
-                Math.pow(session.target.getY() - session.targetStartPos.y, 2) +
-                Math.pow(session.target.getZ() - session.targetStartPos.z, 2)
-            );
-            if (distance > 0.1) {
-                // Мета рушилась - процес переривається
-                unbindingIterator.remove();
+            double dx = session.target.getX() - session.targetStartPos.x;
+            double dy = session.target.getY() - session.targetStartPos.y;
+            double dz = session.target.getZ() - session.targetStartPos.z;
+            double distanceSq = dx * dx + dy * dy + dz * dz;
+            if (distanceSq > 0.01) {
+                damageRope(unbinder);        // ← unbinder (правильна змінна цього циклу)
+                unbindingIterator.remove();  // ← unbindingIterator (правильний ітератор)
                 sendActionBar(session.target, Component.literal("§4Розв'язування переривано!"));
                 continue;
             }

@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "compass",
-	"version": "1.2.1",
+	"version": "1.2.6",
 	"name": "Compass",
 	"description": "Compass mod, зроблений для серверу Last Hope.",
 	"authors": [
@@ -13,10 +13,9 @@
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/compass/icon.jpg",
-	"environment": "server",
+	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"name.modid.Compass",
 			"name.modid.CompassHud",
 			"name.modid.LastHope"
 		]

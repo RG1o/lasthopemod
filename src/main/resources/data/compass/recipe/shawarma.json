@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "food",
+  "pattern": [
+    "W ",
+    "CT",
+    "M "
+  ],
+  "key": {
+    "W": "lasthope:wheat_dough",
+    "C": "lasthope:cabbage_leaf",
+    "T": "lasthope:tomato",
+    "M": [
+      "minecraft:cooked_beef",
+      "minecraft:cooked_mutton",
+      "minecraft:cooked_porkchop",
+      "minecraft:cooked_chicken",
+      "minecraft:cooked_rabbit"
+    ]
+  },
+  "result": {
+    "count": 1,
+    "id": "lasthope:shawarma"
+  }
+}

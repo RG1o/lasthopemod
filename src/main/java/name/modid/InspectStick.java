@@ -17,9 +17,15 @@ import java.util.UUID;
 public class InspectStick {
     private static final Map<UUID, Boolean> IS_ACTIVE = new HashMap<>();
     private static final Map<UUID, Long> COOLDOWNS = new HashMap<>();
+    private static int tickCounter = 0;
+    private static final int TICK_INTERVAL = 5;
 
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
+            tickCounter++;
+            if (tickCounter < TICK_INTERVAL) return;
+            tickCounter = 0;
+
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
                 UUID uuid = player.getUUID();
                 boolean holdsStick = isInspectStick(player.getMainHandItem());

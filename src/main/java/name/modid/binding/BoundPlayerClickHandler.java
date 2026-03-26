@@ -2,6 +2,7 @@ package name.modid.binding;
 
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.player.Player;
@@ -30,7 +31,7 @@ public class BoundPlayerClickHandler {
                         return InteractionResult.FAIL;
                     } else {
                         // Звичайний натиск - наносимо урон та розпочинаємо розривання
-                        target.hurt(target.damageSources().playerAttack(player), 1.0f);
+                        target.hurtServer((ServerLevel) target.level(), target.damageSources().playerAttack(player), 1.0f);
                         if (!playersHoldingClick.contains(player)) {
                             playersHoldingClick.add(player);
                             RopeBindingLogic.onLeftMouseDown(player);

@@ -17,5 +17,14 @@
   "item.lasthope.fried_slime": "Обжарений слайм",
   "item.lasthope.latex_rope": "Самальє'р",
   "item.lasthope.cutter": "Каттер",
-  "item.lasthope.honney": "Благородний мед"
+  "item.lasthope.honney": "Благородний мед",
+  "item.lasthope.radio" : "Радіо",
+  "itemGroup.lasthope.main_tab" : "Last Hope",
+  "item.lasthope.warden_staff": "Посох Вардена",
+  "item.lasthope.cabbage": "Капуста",
+  "item.lasthope.cabbage_seeds": "Насіння капусти",
+  "item.lasthope.cabbage_leaf": "Лист капусти",
+  "item.lasthope.wheat_dough": "Пшеничне тісто",
+  "item.lasthope.shawarma": "Шаурма",
+  "item.lasthope.microphone": "Мікрофон"
 }

@@ -1,6 +1,10 @@
 package name.modid.item;
 
 import eu.pb4.polymer.core.api.item.PolymerItem;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -13,6 +17,13 @@ import xyz.nucleoid.packettweaker.PacketContext;
 import name.modid.binding.RopeBindingLogic;
 
 public class LatexRopeItem extends Item implements PolymerItem {
+
+    public static Item register() {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("lasthope", "latex_rope");
+        ResourceKey<Item> key = ResourceKey.create(BuiltInRegistries.ITEM.key(), id);
+        return Registry.register(BuiltInRegistries.ITEM, key, new LatexRopeItem(new Item.Properties().setId(key).stacksTo(1)));
+    }
+
     public LatexRopeItem(Properties properties) {
         super(properties);
     }

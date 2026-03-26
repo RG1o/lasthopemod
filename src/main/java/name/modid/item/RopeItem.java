@@ -2,6 +2,10 @@ package name.modid.item;
 
 import eu.pb4.polymer.core.api.item.PolymerItem;
 import name.modid.binding.RopeBindingLogic;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionHand;
@@ -13,6 +17,13 @@ import org.jetbrains.annotations.Nullable;
 import xyz.nucleoid.packettweaker.PacketContext;
 
 public class RopeItem extends Item implements PolymerItem {
+
+    public static Item register() {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("lasthope", "rope");
+        ResourceKey<Item> key = ResourceKey.create(BuiltInRegistries.ITEM.key(), id);
+        return Registry.register(BuiltInRegistries.ITEM, key, new RopeItem(new Item.Properties().setId(key).stacksTo(1).durability(5)));
+    }
+
     public RopeItem(Properties properties) {
         super(properties);
     }

@@ -12,7 +12,7 @@ import java.util.Set;
 
 public class RoleCommandHandler {
 
-    private static final Set<String> VALID_ROLES = Set.of("admin", "streamer");
+    private static final Set<String> VALID_ROLES = Set.of("admin", "streamer", "sponsor", "vlasnik", "scrnarist", "player");
 
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
