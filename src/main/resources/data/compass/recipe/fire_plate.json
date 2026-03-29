@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " # ",
+    "LNL",
+    "NLN"
+  ],
+  "key": {
+    "#": "minecraft:coal",
+    "L": "minecraft:iron_nugget",
+    "N": "minecraft:iron_ingot"
+  },
+  "result": {
+    "count": 4,
+    "id": "lasthope:fire_plate"
+  }
+}

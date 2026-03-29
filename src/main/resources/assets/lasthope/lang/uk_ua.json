@@ -26,5 +26,20 @@
   "item.lasthope.cabbage_leaf": "Лист капусти",
   "item.lasthope.wheat_dough": "Пшеничне тісто",
   "item.lasthope.shawarma": "Шаурма",
-  "item.lasthope.microphone": "Мікрофон"
+  "item.lasthope.box_with_radio": "Ящик з апаратурою",
+  "block.lasthope.fire_plate": "Антон",
+  "item.lasthope.fire_plate": "Антон",
+  "item.lasthope.cookie_jar": "Банка з печивом",
+  "block.lasthope.cookie_jar": "Банка з печивом",
+  "block.lasthope.tomato_crop": "Паросток томату",
+  "block.lasthope.cabbage_crop": "Паросток капусти",
+  "block.lasthope.old_computer": "Старий комп'ютер",
+  "item.lasthope.old_camera": "Старий фотоапарат",
+  "item.lasthope.old_computer": "Старий комп'ютер",
+  "block.lasthope.old_camera": "Старий фотоапарат",
+  "block.lasthope.paper_stack": "Стос паперу",
+  "item.lasthope.paper_stack": "Стос паперу",
+  "block.lasthope.beer_cup": "Кухоль пива",
+  "item.lasthope.beer_cup": "Кухоль пива",
+  "trim_material.lasthope.prismarine": "Призмариновий матеріал"
 }

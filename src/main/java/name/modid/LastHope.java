@@ -1,20 +1,25 @@
 package name.modid;
 
+
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
+import eu.pb4.polymer.rsm.api.RegistrySyncUtils;
 import name.modid.binding.RopeBindingLogic;
-import name.modid.block.CabbageCropBlock;
-import name.modid.block.RadioBlock;
-import name.modid.block.TomatoCropBlock;
+import name.modid.block.*;
+import name.modid.craft.CauldronCrafting;
 import name.modid.item.*;
 import name.modid.sponsor.SponsorCommand;
 import name.modid.sponsor.SponsorManager;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Map;
+
 
 public class LastHope implements ModInitializer {
 
@@ -28,6 +33,7 @@ public class LastHope implements ModInitializer {
     public static Block RADIO_BLOCK;
     public static Block CABBAGE_CROP;
 
+    public static Item BOXWITHRADIOITEM;
 
     public static Item COMPOSITE;
     public static Item INSPECT_STICK;
@@ -55,18 +61,32 @@ public class LastHope implements ModInitializer {
     public static Item CABBAGE_LEAF;
     public static Item SHAWARMA;
     public static Item WHEAT_DOUGH;
-    public static Item MICEROPHONE;
+    public static Item FIRE_PLATE_ITEM;
+    public static Item COOKIE_JAR_ITEM;
+    public static Item OLD_CAMERA_ITEM;
+    public static Item OLD_COMPUTER_ITEM;
+    public static Item PAPER_STACK_ITEM;
+    public static Item BEER_CUP_ITEM;
+    public static Item PRISMARINE_IGOT_ITEM;
+
+    public static Block BEER_CUP_BLOCK;
+    public static Block FIRE_PLATE_BLOCK;
+    public static Block COOKIE_JAR_BLOCK;
+    public static Block PAPER_STACK_BLOCK;
+    public static Block OLD_COMPUTER_BLOCK;
+    public static Block OLD_CAMERA_BLOCK;
 
     @Override
     public void onInitialize() {
+
         CONFIG = ModConfig.load();
         SPONSOR_MANAGER = new SponsorManager();
 
         SponsorCommand.register();
         RoleCommandHandler.register();
+        TomatoSplatManager.register();
 
         // Реєстрація айтемів
-        RADIO_BLOCK = RadioBlock.register();
         RADIO_ITEM = RadioItem.register();
         TOMATO_CROP = TomatoCropBlock.register();
         TOMATO_PROJECTILE = TomatoProjectile.register();
@@ -96,17 +116,35 @@ public class LastHope implements ModInitializer {
         CABBAGE_LEAF = CabbageLeafItem.register();
         SHAWARMA = ShawarmaItem.register();
         WHEAT_DOUGH = WheatDoughItem.register();
-        MICEROPHONE = MicrophoneItem.register();
+        FIRE_PLATE_ITEM =  FirePlateItem.register();
+        COOKIE_JAR_ITEM = CookieJarItem.register();
+        OLD_CAMERA_ITEM = OldCameraItem.register();
+        OLD_COMPUTER_ITEM = OldComputerItem.register();
+        PAPER_STACK_ITEM = PaperStackItem.register();
+        BEER_CUP_ITEM = BeerCupItem.register();
+        BOXWITHRADIOITEM = BoxWithRadioItem.register();
+//        PRISMARINE_IGOT_ITEM  = PrismarineIngotItem.register();
+
+          // Реєстрація блоків
+          RADIO_BLOCK        =  RadioBlock.register();
+          FIRE_PLATE_BLOCK   =  FirePlateBlock.register();
+          COOKIE_JAR_BLOCK   =  CookieJarBlock.register();
+          PAPER_STACK_BLOCK  =  PaperStackBlock.register();
+          OLD_COMPUTER_BLOCK =  OldComputerBlock.register();
+          OLD_CAMERA_BLOCK   =  OldCameraBlock.register();
+          BEER_CUP_BLOCK     =  BeerCupBlock.register();
 
 
         PolymerResourcePackUtils.addModAssets("lasthope");
 
         // Loot table — томат з трави
         TomatoSeedsItem.registerLoot();
+        CabbageSeedsItem.registerLoot();
 
         // Застосування ролі при заході
         PrefixManager.registerEvents();
 
+        CauldronCrafting.register();
 
         // Система зв'язування
         RopeBindingLogic.init();
@@ -119,6 +157,22 @@ public class LastHope implements ModInitializer {
 
         // Інспект паличка
         InspectStick.register();
+
+        //Команди для приховування ніків
+        ViewNickComads.register();
+
+
+        BuiltInRegistries.BLOCK.keySet().stream()
+                .filter(id -> id.getNamespace().equals("lasthope"))
+                .forEach(id -> RegistrySyncUtils.setServerEntry(BuiltInRegistries.BLOCK, id));
+
+        BuiltInRegistries.ITEM.keySet().stream()
+                .filter(id -> id.getNamespace().equals("lasthope"))
+                .forEach(id -> RegistrySyncUtils.setServerEntry(BuiltInRegistries.ITEM, id));
+
+        BuiltInRegistries.ENTITY_TYPE.keySet().stream()
+                .filter(id -> id.getNamespace().equals("lasthope"))
+                .forEach(id -> RegistrySyncUtils.setServerEntry(BuiltInRegistries.ENTITY_TYPE, id));
 
     }
 
@@ -141,7 +195,6 @@ public class LastHope implements ModInitializer {
                 } else {
                     System.out.println("[LastHope] default.json НЕ ЗНАЙДЕНО: " + fontPath.toAbsolutePath());
                 }
-
             } catch (Exception e) { e.printStackTrace(); }
         });
         PolymerResourcePackUtils.markAsRequired();

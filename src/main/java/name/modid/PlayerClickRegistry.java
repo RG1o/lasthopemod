@@ -16,9 +16,15 @@ public class PlayerClickRegistry {
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (!world.isClientSide() && hand == InteractionHand.MAIN_HAND && player.isCrouching()) {
                 if (entity instanceof Player targetPlayer) {
+                    String name = targetPlayer.getName().getString();
 
                     // Ігноруємо, якщо гравець невидимий
                     if (targetPlayer.isInvisible()) {
+                        return InteractionResult.PASS;
+                    }
+
+
+                    if (CompassHud.CONFIG.getHiddenNicks().contains(name)) {
                         return InteractionResult.PASS;
                     }
 
@@ -33,7 +39,6 @@ public class PlayerClickRegistry {
                     }
 
                     // Отримуємо ім'я та фарбуємо в DARK_PURPLE
-                    String name = targetPlayer.getName().getString();
                     var message = Component.literal(name).withStyle(CompassHud.CONFIG.getNameFormatting());
 
                     // Виводимо в Action Bar

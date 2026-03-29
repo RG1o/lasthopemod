@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GWG",
+    "GCG",
+    "GGG"
+  ],
+  "key": {
+    "G": "minecraft:glass_pane",
+    "W": "minecraft:oak_log",
+    "C": "minecraft:cookie"
+  },
+  "result": {
+    "id": "lasthope:cookie_jar",
+    "count": 4
+  }
+}

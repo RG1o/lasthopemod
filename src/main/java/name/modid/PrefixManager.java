@@ -61,18 +61,18 @@ public class PrefixManager {
                 team.setPlayerPrefix(Component.literal("\u06E9 ").withStyle(ChatFormatting.WHITE));
                 team.setColor(ChatFormatting.WHITE);
             }
-            // --- ДОДАЄМО НОВІ ТИМЧАСОВІ СТАТУСИ ---
-            case "status_stream" -> {
-                // Замініть \u25B6 на ваш символ стріму
-                team.setPlayerPrefix(Component.literal("\u24E3 ").withStyle(ChatFormatting.WHITE));
-                team.setColor(ChatFormatting.WHITE);
-            }
             case "vlasnik" -> {
                 team.setPlayerPrefix(Component.literal("\u263B ").withStyle(ChatFormatting.WHITE));
                 team.setColor(ChatFormatting.WHITE);
             }
             case "scrnarist" -> {
                 team.setPlayerPrefix(Component.literal("\u06DE ").withStyle(ChatFormatting.WHITE));
+                team.setColor(ChatFormatting.WHITE);
+            }
+            // --- ДОДАЄМО НОВІ ТИМЧАСОВІ СТАТУСИ ---
+            case "status_stream" -> {
+                // Замініть \u25B6 на ваш символ стріму
+                team.setPlayerPrefix(Component.literal("\u24E3 ").withStyle(ChatFormatting.WHITE));
                 team.setColor(ChatFormatting.WHITE);
             }
             case "status_record" -> {

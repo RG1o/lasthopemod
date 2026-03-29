@@ -9,12 +9,11 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
+import java.util.*;
 
 public class ModConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+    private List<String> hiddenNicks = new ArrayList<>();
     private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("compass.json");
 
     // Використовуємо маленькі літери за замовчуванням для надійності
@@ -65,6 +64,13 @@ public class ModConfig {
         ChatFormatting format = ChatFormatting.getByName(cleanedName);
 
         return (format != null) ? format : fallback;
+    }
+
+    public List<String> getHiddenNicks() {
+        if (hiddenNicks == null) {
+            hiddenNicks = new ArrayList<>();
+        }
+        return hiddenNicks;
     }
 
     public ChatFormatting getNameFormatting() { return getSafeColor(nameColor, ChatFormatting.DARK_PURPLE); }

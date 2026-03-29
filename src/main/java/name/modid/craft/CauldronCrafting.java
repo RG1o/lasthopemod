@@ -1,4 +1,4 @@
-package name.craft;
+package name.modid.craft;
 
 import name.modid.LastHope;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;

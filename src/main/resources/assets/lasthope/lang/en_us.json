@@ -26,5 +26,20 @@
   "item.lasthope.cabbage_leaf": "Cabbage Leaf",
   "item.lasthope.wheat_dough": "Wheat Dough",
   "item.lasthope.shawarma": "Shawarma",
-  "item.lasthope.microphone": "Мicrophone"
+  "item.lasthope.box_with_radio": "Equipment Box",
+  "block.lasthope.fire_plate": "Anton",
+  "item.lasthope.fire_plate": "Anton",
+  "item.lasthope.cookie_jar": "Cookie Jar",
+  "block.lasthope.cookie_jar": "Cookie Jar",
+  "block.lasthope.tomato_crop": "Tomato Seedling",
+  "block.lasthope.cabbage_crop": "Cabbage Seedling",
+  "block.lasthope.old_computer": "Old Computer",
+  "item.lasthope.old_camera": "Old Camera",
+  "item.lasthope.old_computer": "Old Computer",
+  "block.lasthope.old_camera": "Old Camera",
+  "block.lasthope.paper_stack": "Stack of Paper",
+  "item.lasthope.paper_stack": "Stack of Paper",
+  "block.lasthope.beer_cup": "Beer Cup",
+  "item.lasthope.beer_cup": "Beer Cup",
+  "trim_material.lasthope.prismarine": "Prismarine Material"
 }

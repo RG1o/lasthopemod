@@ -32,6 +32,8 @@ fabricApi {
 dependencies {
 
 
+	modImplementation "eu.pb4:factorytools:0.8.2+1.21.10"
+	modImplementation "eu.pb4:polymer-virtual-entity:0.14.4+1.21.10"
 
 	modImplementation "com.zigythebird.playeranim:PlayerAnimationLibFabric:1.1.3+mc.1.21.9"
 

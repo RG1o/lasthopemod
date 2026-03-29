@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "lasthope:item/microphone"
+    "model": "lasthope:item/box_with_radio"
   }
 }

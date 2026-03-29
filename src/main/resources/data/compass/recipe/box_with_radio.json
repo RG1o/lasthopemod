@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "minecraft:paper",
+    "J": "minecraft:jukebox"
+  },
+  "pattern": [
+    "PPP",
+    "PJP",
+    "PPP"
+  ],
+  "result": {
+    "id": "lasthope:box_with_radio",
+    "count": 1
+  }
+}
