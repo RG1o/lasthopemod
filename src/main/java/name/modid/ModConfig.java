@@ -15,6 +15,7 @@ public class ModConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     private List<String> hiddenNicks = new ArrayList<>();
     private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("compass.json");
+    public Set<String> claimedSponsorItems = new HashSet<>();
 
     // Використовуємо маленькі літери за замовчуванням для надійності
     public String nameColor = "dark_purple";
@@ -72,6 +73,20 @@ public class ModConfig {
         }
         return hiddenNicks;
     }
+
+
+
+    public boolean hasClaimed(String playerName) {
+        if (claimedSponsorItems == null) claimedSponsorItems = new HashSet<>();
+        return claimedSponsorItems.contains(playerName);
+    }
+
+    public void setClaimed(String playerName) {
+        if (claimedSponsorItems == null) claimedSponsorItems = new HashSet<>();
+        claimedSponsorItems.add(playerName);
+        this.save(); // Автоматично зберігаємо в compass.json
+    }
+
 
     public ChatFormatting getNameFormatting() { return getSafeColor(nameColor, ChatFormatting.DARK_PURPLE); }
     public ChatFormatting getXFormatting() { return getSafeColor(xColor, ChatFormatting.RED); }

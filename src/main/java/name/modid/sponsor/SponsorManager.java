@@ -24,7 +24,15 @@ public class SponsorManager {
     private static final Path DATA_FILE = Paths.get("config", "sponsormod", "sponsors.json");
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
+    // Максимальний термін спонсорки для адміна (90 днів)
+    public static final long MAX_ADMIN_DURATION = 90L * 24 * 60 * 60;
+    // За скільки секунд до кінця попереджати
+    private static final long WARN_THRESHOLD_1 = 3L * 24 * 60 * 60; // 3 дні
+    private static final long WARN_THRESHOLD_2 = 2L * 24 * 60 * 60; // 2 дні
+
     private Map<String, SponsorEntry> sponsors = new HashMap<>();
+    private final Set<String> warnedAt3Days = new HashSet<>();
+    private final Set<String> warnedAt2Days = new HashSet<>();
 
     public SponsorManager() {
         loadData();
@@ -36,8 +44,23 @@ public class SponsorManager {
         return !entry.isExpired();
     }
 
-    public void addSponsor(MinecraftServer server, String playerName, long durationSeconds) {
+    /**
+     * @param durationSeconds тривалість в секундах. 0 або від'ємне = постійно (лише для super-admin).
+     * @param isOwner якщо true — може давати назавжди, якщо false — обмежено MAX_ADMIN_DURATION
+     */
+    public String addSponsor(MinecraftServer server, String playerName, long durationSeconds, boolean isOwner) {
+        // Обмеження: звичайний адмін не може давати назавжди
+        if (!isOwner && durationSeconds <= 0) {
+            return "NO_FOREVER";
+        }
+        // Обмеження: звичайний адмін не може давати більше MAX_ADMIN_DURATION
+        if (!isOwner && durationSeconds > MAX_ADMIN_DURATION) {
+            durationSeconds = MAX_ADMIN_DURATION;
+        }
+
         sponsors.put(playerName.toLowerCase(), new SponsorEntry(playerName, durationSeconds));
+        warnedAt3Days.remove(playerName.toLowerCase());
+        warnedAt2Days.remove(playerName.toLowerCase());
         saveData();
 
         ServerPlayer player = findPlayer(server, playerName);
@@ -48,6 +71,7 @@ public class SponsorManager {
                     "§6★ §eТебе видано §6[Спонсор]§e! Дякуємо за підтримку! §7(§f" + timeInfo + "§7)"
             ));
         }
+        return "OK";
     }
 
     public boolean removeSponsor(MinecraftServer server, String playerName) {
@@ -60,18 +84,55 @@ public class SponsorManager {
                 player.sendSystemMessage(Component.literal(
                         "§eТвоє спонсорство було знято адміністратором."
                 ));
+                // Знімаємо всі спонсорські ефекти
+                cleanupSponsorEffects(player);
             }
+            warnedAt3Days.remove(playerName.toLowerCase());
+            warnedAt2Days.remove(playerName.toLowerCase());
             return true;
         }
         return false;
     }
 
-    public void checkExpired(MinecraftServer server) {
+    public void checkExpiredAndWarn(MinecraftServer server) {
         List<String> toRemove = new ArrayList<>();
 
         for (Map.Entry<String, SponsorEntry> entry : sponsors.entrySet()) {
-            if (entry.getValue().isExpired()) {
+            SponsorEntry sp = entry.getValue();
+
+            if (sp.isExpired()) {
                 toRemove.add(entry.getKey());
+                continue;
+            }
+
+            // Перевірка попереджень (лише для обмежених спонсорок)
+            if (sp.durationSeconds > 0) {
+                long secondsLeft = sp.getSecondsLeft();
+                String key = entry.getKey();
+
+                ServerPlayer player = findPlayer(server, sp.playerName);
+
+                if (secondsLeft <= WARN_THRESHOLD_1 && !warnedAt3Days.contains(key)) {
+                    warnedAt3Days.add(key);
+                    if (player != null) {
+                        player.sendSystemMessage(Component.literal(
+                                "§6⚠ §eУвага! Твоє спонсорство закінчується через §c3 дні§e!\n" +
+                                        "§7Залишилось: §f" + sp.getTimeLeft() + "\n" +
+                                        "§7Продовж підтримку, щоб зберегти привілеї §6[Спонсор]§7!"
+                        ));
+                    }
+                }
+
+                if (secondsLeft <= WARN_THRESHOLD_2 && !warnedAt2Days.contains(key)) {
+                    warnedAt2Days.add(key);
+                    if (player != null) {
+                        player.sendSystemMessage(Component.literal(
+                                "§c⚠ §cТвоє спонсорство закінчується через §4менш ніж 2 дні§c!\n" +
+                                        "§7Залишилось: §f" + sp.getTimeLeft() + "\n" +
+                                        "§7Поспіши продовжити підтримку!"
+                        ));
+                    }
+                }
             }
         }
 
@@ -83,17 +144,56 @@ public class SponsorManager {
             if (player != null) {
                 PrefixManager.removeRole(player);
                 player.sendSystemMessage(Component.literal(
-                        "§eТвоє спонсорство закінчилось. Дякуємо за підтримку!"
+                        "§eТвоє спонсорство закінчилось. Дякуємо за підтримку!\n" +
+                                "§7Спонсорські привілеї було деактивовано."
                 ));
+                cleanupSponsorEffects(player);
             }
+            warnedAt3Days.remove(name);
+            warnedAt2Days.remove(name);
         }
 
         if (!toRemove.isEmpty()) saveData();
     }
 
+    /**
+     * Знімає всі спонсорські ефекти з гравця (виклики у TrailManager, DeathAnimManager і т.д.)
+     */
+    public static void cleanupSponsorEffects(ServerPlayer player) {
+        UUID uuid = player.getUUID();
+        TrailManager.clearPlayerData(uuid);
+        DeathAnimManager.clearPlayerData(uuid);
+        SponsorTrimTrail.disableForPlayer(uuid);
+        SponsorPatches.removePatchForPlayer(uuid);
+        GrowthCommand.resetScale(player);
+        NickManager.clearNick(player);
+    }
+
     public void onPlayerJoin(ServerPlayer player) {
+        String name = player.getName().getString().toLowerCase();
         if (isSponsor(player.getName().getString())) {
             PrefixManager.applyRole(player, "sponsor");
+
+            // Нагадування про закінчення при вході
+            SponsorEntry entry = sponsors.get(name);
+            if (entry != null && entry.durationSeconds > 0) {
+                long secondsLeft = entry.getSecondsLeft();
+                if (secondsLeft <= WARN_THRESHOLD_1) {
+                    player.sendSystemMessage(Component.literal(
+                            "§6⚠ §eНагадування: твоє спонсорство закінчується через §f" + entry.getTimeLeft() + "§e!"
+                    ));
+                }
+            }
+        } else {
+            // Якщо спонсорство протермінувалось поки гравець був офлайн
+            SponsorEntry entry = sponsors.get(name);
+            if (entry != null && entry.isExpired()) {
+                sponsors.remove(name);
+                saveData();
+                player.sendSystemMessage(Component.literal(
+                        "§eТвоє спонсорство закінчилось поки ти був офлайн. Дякуємо за підтримку!"
+                ));
+            }
         }
     }
 
@@ -108,8 +208,7 @@ public class SponsorManager {
     private ServerPlayer findPlayer(MinecraftServer server, String playerName) {
         return server.getPlayerList().getPlayers().stream()
                 .filter(p -> p.getName().getString().equalsIgnoreCase(playerName))
-                .findFirst()
-                .orElse(null);
+                .findFirst().orElse(null);
     }
 
     private void loadData() {
@@ -142,6 +241,10 @@ public class SponsorManager {
         return (seconds / 86400) + " дн";
     }
 
+    // -------------------------------------------------------------------------
+    // SponsorEntry
+    // -------------------------------------------------------------------------
+
     public static class SponsorEntry {
         public String playerName;
         public long registeredAt;
@@ -157,18 +260,22 @@ public class SponsorManager {
 
         public boolean isExpired() {
             if (durationSeconds == -1L) return false;
-            long expiresAt = registeredAt + (durationSeconds * 1000L);
-            return System.currentTimeMillis() >= expiresAt;
+            return System.currentTimeMillis() >= (registeredAt + durationSeconds * 1000L);
+        }
+
+        public long getSecondsLeft() {
+            if (durationSeconds == -1L) return Long.MAX_VALUE;
+            long expiresAt = registeredAt + durationSeconds * 1000L;
+            return Math.max(0, (expiresAt - System.currentTimeMillis()) / 1000L);
         }
 
         public String getTimeLeft() {
             if (durationSeconds == -1L) return "∞ (безстроковий)";
-            long expiresAt = registeredAt + (durationSeconds * 1000L);
-            long diff = expiresAt - System.currentTimeMillis();
+            long diff = getSecondsLeft();
             if (diff <= 0) return "Закінчився";
-            long days = diff / 86400000L;
-            long hours = (diff % 86400000L) / 3600000L;
-            long minutes = (diff % 3600000L) / 60000L;
+            long days    = diff / 86400;
+            long hours   = (diff % 86400) / 3600;
+            long minutes = (diff % 3600) / 60;
             return days + "д " + hours + "г " + minutes + "хв";
         }
     }

@@ -14,6 +14,7 @@ repositories {
 	maven { url "https://maven.nucleoid.xyz/" }
 	maven { url "https://maven.fabricmc.net/" }
 	maven { url "https://api.modrinth.com/maven" }
+	maven { url "https://repo.carpet.ws/releases" }
 	maven {  name = "RedlanceMinecraft"
 		url = "https://repo.redlance.org/public" }
 	// Add repositories to retrieve artifacts from in here.
@@ -47,7 +48,11 @@ dependencies {
 
 	modImplementation "eu.pb4:polymer-resource-pack:0.14.4+1.21.10"
 
-
+	// Carpet Mod - required for carpet-tis-addition
+	// Temporarily disabled due to TLS issues with repo.carpet.ws
+	// modImplementation("carpet:fabric-carpet:1.4.189+v251016") {
+	// 	exclude group: "net.fabricmc.fabric-api"
+	// }
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"

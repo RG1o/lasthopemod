@@ -1,0 +1,46 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:paletted_permutations",
+      "textures": [
+        "minecraft:trims/items/boots_trim",
+        "minecraft:trims/items/chestplate_trim",
+        "minecraft:trims/items/helmet_trim",
+        "minecraft:trims/items/leggings_trim",
+        "nydros_colored_elytras:trims/items/elytra_trim",
+        "nydros_colored_elytras:trims/items/elytra_broken_trim"
+      ],
+      "palette_key": "minecraft:trims/color_palettes/trim_palette",
+      "permutations": {
+        "armadillo_scute": "lasthope:trims/color_palettes/armadillo_scute",
+        "blaze_rod": "lasthope:trims/color_palettes/blaze_rod",
+        "bone": "lasthope:trims/color_palettes/bone",
+        "breeze_rod": "lasthope:trims/color_palettes/breeze_rod",
+        "coal": "lasthope:trims/color_palettes/coal",
+        "dragon_breath": "lasthope:trims/color_palettes/dragon_breath",
+        "echo_shard": "lasthope:trims/color_palettes/echo_shard",
+        "end_crystal": "lasthope:trims/color_palettes/end_crystal",
+        "ender_pearl": "lasthope:trims/color_palettes/ender_pearl",
+        "experience_bottle": "lasthope:trims/color_palettes/experience_bottle",
+        "fire_charge": "lasthope:trims/color_palettes/fire_charge",
+        "glow_ink": "lasthope:trims/color_palettes/glow_ink",
+        "glowstone": "lasthope:trims/color_palettes/glowstone",
+        "gunpowder": "lasthope:trims/color_palettes/gunpowder",
+        "heart_of_the_sea": "lasthope:trims/color_palettes/heart_of_the_sea",
+        "honeycomb": "lasthope:trims/color_palettes/honeycomb",
+        "leather": "lasthope:trims/color_palettes/leather",
+        "nautilus": "lasthope:trims/color_palettes/nautilus",
+        "nether_brick": "lasthope:trims/color_palettes/nether_brick",
+        "nether_star": "lasthope:trims/color_palettes/nether_star",
+        "netherite_scrap": "lasthope:trims/color_palettes/netherite_scrap",
+        "phantom_membrane": "lasthope:trims/color_palettes/phantom_membrane",
+        "prismarine_shard": "lasthope:trims/color_palettes/prismarine_shard",
+        "prismarine_crystals": "lasthope:trims/color_palettes/prismarine_crystals",
+        "purpur": "lasthope:trims/color_palettes/purpur",
+        "rabbit_hide": "lasthope:trims/color_palettes/rabbit_hide",
+        "slime": "lasthope:trims/color_palettes/slime",
+        "turtle_scute": "lasthope:trims/color_palettes/turtle_scute"
+      }
+    }
+  ]
+}

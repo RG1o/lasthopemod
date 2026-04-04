@@ -5,7 +5,9 @@
 	"refmap": "compass-refmap.json",
 	"mixins": [
 		"ExampleMixin",
-		"PlayerBreakRopeMixin"
+		"PlayerBreakRopeMixin",
+		"ServerPlayerNickMixin",
+		"SponsorMenuMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

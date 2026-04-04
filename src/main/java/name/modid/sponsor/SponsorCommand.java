@@ -7,18 +7,25 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 import java.util.Map;
 import java.util.Optional;
 
 public class SponsorCommand {
 
-    private static final long ONE_MONTH = 30L * 24 * 60 * 60;
+    private static final long ONE_MONTH   = 30L  * 24 * 60 * 60;
     private static final long THREE_MONTHS = 90L * 24 * 60 * 60;
+
+    // Рівень дозволу 3+ = "власник сервера", може давати назавжди
+    private static final int OWNER_PERMISSION_LEVEL = 3;
 
     private static long parseDuration(String input) {
         return switch (input.toLowerCase()) {
-            case "1m", "1month", "1місяць" -> ONE_MONTH;
+            case "1m", "1month", "1місяць"  -> ONE_MONTH;
             case "3m", "3months", "3місяці" -> THREE_MONTHS;
             default -> {
                 try { yield Long.parseLong(input); }
@@ -27,102 +34,80 @@ public class SponsorCommand {
         };
     }
 
-    public static void register() {
-        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+        public static void register() {
+            CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+                dispatcher.register(Commands.literal("sponsor")
+                        .requires(source -> source.hasPermission(0)) // Доступно всім для /sponsor item або /sponsor info
+                        .executes(ctx -> openSponsorMenu(ctx.getSource()))
 
-            dispatcher.register(Commands.literal("sponsor")
-                    .requires(src -> src.hasPermission(2))
+                        .then(Commands.literal("item")
+                                .executes(ctx -> openSponsorMenu(ctx.getSource())))
 
-                    // /sponsor <нік> [тривалість] — адмін
-                    .then(Commands.argument("nick", StringArgumentType.word())
-                            .suggests((ctx, builder) -> {
-                                ctx.getSource().getServer().getPlayerList().getPlayers()
-                                        .forEach(p -> builder.suggest(p.getName().getString()));
-                                return builder.buildFuture();
-                            })
-                            .then(Commands.argument("duration", StringArgumentType.word())
-                                    .suggests((ctx, builder) -> {
-                                        builder.suggest("1m", Component.literal("1 місяць"));
-                                        builder.suggest("3m", Component.literal("3 місяці"));
-                                        return builder.buildFuture();
-                                    })
-                                    .executes(ctx -> giveSponsor(
-                                            ctx.getSource(),
-                                            StringArgumentType.getString(ctx, "nick"),
-                                            parseDuration(StringArgumentType.getString(ctx, "duration"))
-                                    ))
-                            )
-                            .executes(ctx -> giveSponsor(
-                                    ctx.getSource(),
-                                    StringArgumentType.getString(ctx, "nick"),
-                                    0
-                            ))
-                    )
+                        .then(Commands.literal("info")
+                                .executes(ctx -> sponsorTime(ctx.getSource())))
 
-                    // /sponsor remove <нік> — адмін
-                    .then(Commands.literal("remove")
-                            .requires(src -> src.hasPermission(2))
-                            .then(Commands.argument("nick", StringArgumentType.word())
-                                    .suggests((ctx, builder) -> {
-                                        LastHope.SPONSOR_MANAGER.getAllSponsors().values()
-                                                .forEach(e -> builder.suggest(e.playerName));
-                                        return builder.buildFuture();
-                                    })
-                                    .executes(ctx -> removeSponsor(
-                                            ctx.getSource(),
-                                            StringArgumentType.getString(ctx, "nick")
-                                    ))
-                            )
-                    )
+                        // Адмінські команди (Потрібен рівень 2+)
+                        .then(Commands.literal("add")
+                                .requires(source -> source.hasPermission(2))
+                                .then(Commands.argument("player", StringArgumentType.word())
+                                        .suggests((ctx, builder) -> {
+                                            ctx.getSource().getServer().getPlayerList().getPlayers()
+                                                    .forEach(p -> builder.suggest(p.getName().getString()));
+                                            return builder.buildFuture();
+                                        })
+                                        .then(Commands.literal("1m")
+                                                .executes(ctx -> giveSponsor(
+                                                        ctx.getSource(),
+                                                        StringArgumentType.getString(ctx, "player"),
+                                                        ONE_MONTH
+                                                ))
+                                        )
+                                        .then(Commands.literal("3m")
+                                                .executes(ctx -> giveSponsor(
+                                                        ctx.getSource(),
+                                                        StringArgumentType.getString(ctx, "player"),
+                                                        THREE_MONTHS
+                                                ))
+                                        )
+                                )
+                        )
 
-                    // /sponsor list — адмін
-                    .then(Commands.literal("list")
-                            .requires(src -> src.hasPermission(2))
-                            .executes(ctx -> listSponsors(ctx.getSource()))
-                    )
-
-                    // /sponsor check <нік> — адмін
-                    .then(Commands.literal("check")
-                            .requires(src -> src.hasPermission(2))
-                            .then(Commands.argument("nick", StringArgumentType.word())
-                                    .suggests((ctx, builder) -> {
-                                        LastHope.SPONSOR_MANAGER.getAllSponsors().values()
-                                                .forEach(e -> builder.suggest(e.playerName));
-                                        return builder.buildFuture();
-                                    })
-                                    .executes(ctx -> checkSponsor(
-                                            ctx.getSource(),
-                                            StringArgumentType.getString(ctx, "nick")
-                                    ))
-                            )
-                    )
-
-                    // /sponsor info — для гравця
-                    .then(Commands.literal("info")
-                            .requires(src -> src.getEntity() instanceof ServerPlayer)
-                            .executes(ctx -> sponsorInfo(ctx.getSource()))
-                    )
-                    .then(Commands.literal("f")
-                            .requires(src -> src.getEntity() instanceof ServerPlayer)
-                            .executes(ctx -> sponsorInfo(ctx.getSource()))
-                    )
-
-                    // /sponsor time — для гравця
-                    .then(Commands.literal("time")
-                            .requires(src -> src.getEntity() instanceof ServerPlayer)
-                            .executes(ctx -> sponsorTime(ctx.getSource()))
-                    )
-                    .then(Commands.literal("t")
-                            .requires(src -> src.getEntity() instanceof ServerPlayer)
-                            .executes(ctx -> sponsorTime(ctx.getSource()))
-                    )
-            );
-        });
-    }
+                        .then(Commands.literal("remove")
+                                .requires(source -> source.hasPermission(2))
+                                .then(Commands.argument("player", StringArgumentType.word())
+                                        .executes(ctx -> removeSponsor(ctx.getSource(),
+                                                StringArgumentType.getString(ctx, "player")))))
+                );
+            });
+        }
+    // ─────────────────────────────────────────────────────────────────────────
+    // Admin commands
+    // ─────────────────────────────────────────────────────────────────────────
 
     private static int giveSponsor(CommandSourceStack source, String nick, long seconds) {
-        LastHope.SPONSOR_MANAGER.addSponsor(source.getServer(), nick, seconds);
-        String timeInfo = seconds <= 0 ? "назавжди" : SponsorManager.formatTime(seconds);
+        boolean isOwner = source.hasPermission(OWNER_PERMISSION_LEVEL);
+        String result = LastHope.SPONSOR_MANAGER.addSponsor(source.getServer(), nick, seconds, isOwner);
+
+        if ("NO_FOREVER".equals(result)) {
+            source.sendFailure(Component.literal(
+                    "§cТи не можеш давати спонсорство назавжди!\n" +
+                            "§7Максимальний термін: §e" + SponsorManager.formatTime(SponsorManager.MAX_ADMIN_DURATION) + "\n" +
+                            "§7Щоб видати безстрокове спонсорство потрібен вищий рівень прав."
+            ));
+            return 0;
+        }
+
+        // Якщо seconds обрізалось до MAX — повідомляємо
+        long actualSeconds = seconds;
+        if (!isOwner && seconds > SponsorManager.MAX_ADMIN_DURATION) {
+            actualSeconds = SponsorManager.MAX_ADMIN_DURATION;
+            source.sendSuccess(() -> Component.literal(
+                    "§e⚠ Термін обрізано до максимального: §f" + SponsorManager.formatTime(SponsorManager.MAX_ADMIN_DURATION)
+            ), false);
+        }
+
+        final long finalSeconds = actualSeconds;
+        String timeInfo = finalSeconds <= 0 ? "назавжди" : SponsorManager.formatTime(finalSeconds);
         source.sendSuccess(() -> Component.literal("§a✔ Гравцю §e" + nick + " §aвидано спонсорство на §e" + timeInfo + "§a!"), true);
         return 1;
     }
@@ -161,8 +146,13 @@ public class SponsorCommand {
         return 1;
     }
 
+    // ─────────────────────────────────────────────────────────────────────────
+    // Player commands
+    // ─────────────────────────────────────────────────────────────────────────
+
     private static int sponsorInfo(CommandSourceStack source) {
         ServerPlayer player = (ServerPlayer) source.getEntity();
+        if (player == null) return 0;
         String name = player.getName().getString();
         boolean isSponsor = LastHope.SPONSOR_MANAGER.isSponsor(name);
 
@@ -171,12 +161,12 @@ public class SponsorCommand {
             entry.ifPresent(sp -> source.sendSuccess(() -> Component.literal(
                     "§6★ §eСпонсорство активне!\n" +
                             "§7Статус: §a✔ Активний\n" +
-                            "§7Залишилось: §f" + sp.getTimeLeft()
+                            "§7Залишилось: §f" + sp.getTimeLeft() + "\n" +
+                            "§7Доступні функції: §b/sponsor item §7— відкрити меню"
             ), false));
         } else {
             source.sendSuccess(() -> Component.literal(
-                    "§7Ти не є спонсором.\n" +
-                            "§7Підтримай сервер щоб отримати §6[Спонсор]§7!"
+                    "§7Ти не є спонсором.\n§7Підтримай сервер щоб отримати §6[Спонсор]§7!"
             ), false);
         }
         return 1;
@@ -184,6 +174,7 @@ public class SponsorCommand {
 
     private static int sponsorTime(CommandSourceStack source) {
         ServerPlayer player = (ServerPlayer) source.getEntity();
+        if (player == null) return 0;
         String name = player.getName().getString();
         Optional<SponsorManager.SponsorEntry> entry = LastHope.SPONSOR_MANAGER.getEntry(name);
 
@@ -197,4 +188,22 @@ public class SponsorCommand {
         }
         return 1;
     }
+
+    // ─────────────────────────────────────────────────────────────────────────
+    // /sponsor item — відкриває GUI-меню спонсора
+    // ─────────────────────────────────────────────────────────────────────────
+
+    private static int openSponsorMenu(CommandSourceStack source) {
+        ServerPlayer player = (ServerPlayer) source.getEntity();
+        if (player == null) return 0;
+
+        if (!LastHope.SPONSOR_MANAGER.isSponsor(player.getName().getString())) {
+            source.sendFailure(Component.literal("§cЦя функція тільки для спонсорів!"));
+            return 0;
+        }
+
+        SponsorMenuHandler.open(player);
+        return 1;
+    }
+
 }

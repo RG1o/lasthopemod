@@ -1,0 +1,10 @@
+{
+  "sound_event": {
+    "sound_id": "lasthope:music_disc.prismarin"
+  },
+  "description": {
+    "translate": "jukebox_song.lasthope.music_disc_prismarin"
+  },
+  "length_in_seconds": 4.0,
+  "comparator_output": 10
+}

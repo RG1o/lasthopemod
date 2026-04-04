@@ -1,0 +1,10 @@
+{
+  "music_disc.prismarin": {
+    "sounds": [
+      {
+        "name": "lasthope:music_disc/moldova",
+        "stream": true
+      }
+    ]
+  }
+}
