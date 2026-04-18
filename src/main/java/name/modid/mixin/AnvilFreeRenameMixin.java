@@ -41,6 +41,7 @@ public abstract class AnvilFreeRenameMixin extends ItemCombinerMenu {
         }
     }
 
+
     @Inject(method = "onTake", at = @At("HEAD"))
     private void lasthope$noExpCost(Player player, ItemStack stack, CallbackInfo ci) {
         if (this.onlyRenaming) {
