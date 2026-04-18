@@ -21,7 +21,7 @@ public class ShawarmaItem extends SimplePolymerItem {
                 new ShawarmaItem(new Item.Properties()
                         .setId(key)
                         .food(new FoodProperties.Builder()
-                                .nutrition(12)
+                                .nutrition(8)
                                 .saturationModifier(1.0f)
                                 .build())
                         .component(DataComponents.ITEM_MODEL, id)

@@ -24,7 +24,7 @@ public class PlayerClickRegistry {
                     }
 
 
-                    if (CompassHud.CONFIG.getHiddenNicks().contains(name)) {
+                    if (LastHope.CONFIG.getHiddenNicks().contains(name)) {
                         return InteractionResult.PASS;
                     }
 
@@ -39,7 +39,7 @@ public class PlayerClickRegistry {
                     }
 
                     // Отримуємо ім'я та фарбуємо в DARK_PURPLE
-                    var message = Component.literal(name).withStyle(CompassHud.CONFIG.getNameFormatting());
+                    var message = Component.literal(name).withStyle(LastHope.CONFIG.getNameFormatting());
 
                     // Виводимо в Action Bar
                     player.displayClientMessage(message, true);

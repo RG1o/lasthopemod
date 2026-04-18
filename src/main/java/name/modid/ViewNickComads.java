@@ -19,9 +19,9 @@ public class ViewNickComads {
                                         ServerPlayer target = EntityArgument.getPlayer(context, "player");
                                         String name = target.getScoreboardName();
 
-                                        if (!CompassHud.CONFIG.getHiddenNicks().contains(name)) {
-                                            CompassHud.CONFIG.getHiddenNicks().add(name);
-                                            CompassHud.CONFIG.save();
+                                        if (!LastHope.CONFIG.getHiddenNicks().contains(name)) {
+                                            LastHope.CONFIG.getHiddenNicks().add(name);
+                                            LastHope.CONFIG.save();
                                         }
 
                                         context.getSource().sendSuccess(() -> Component.literal("Нік гравця " + name + " тепер приховано."), true);
@@ -35,8 +35,8 @@ public class ViewNickComads {
                                         ServerPlayer target = EntityArgument.getPlayer(context, "player");
                                         String name = target.getScoreboardName();
 
-                                        if (CompassHud.CONFIG.getHiddenNicks().remove(name)) {
-                                            CompassHud.CONFIG.save();
+                                        if (LastHope.CONFIG.getHiddenNicks().remove(name)) {
+                                            LastHope.CONFIG.save();
                                         }
 
                                         context.getSource().sendSuccess(() -> Component.literal("Нік гравця " + name + " тепер знову відображається."), true);

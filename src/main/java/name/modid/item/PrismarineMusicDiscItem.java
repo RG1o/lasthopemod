@@ -42,6 +42,7 @@
 //                .stacksTo(1)
 //                .rarity(Rarity.RARE)
 //                .component(DataComponents.JUKEBOX_PLAYABLE, new JukeboxPlayable(new EitherHolder<>(songKey)))
+//                .component(DataComponents.ITEM_MODEL, ID)
 //        );
 //
 //        Item registeredItem = Registry.register(BuiltInRegistries.ITEM, itemKey, ITEM);

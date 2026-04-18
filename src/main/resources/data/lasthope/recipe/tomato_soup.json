@@ -1,13 +1,13 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "key": {
-    "P": "minecraft:bowl",
-    "T": "lasthope:tomato"
-  },
-  "pattern": [
-    "PTT",
-    "TTT",
-    "T  "
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "lasthope:tomato",
+    "lasthope:tomato",
+    "lasthope:tomato",
+    "lasthope:tomato",
+    "lasthope:tomato",
+    "lasthope:tomato",
+    "minecraft:bowl"
   ],
   "result": {
     "id": "lasthope:tomato_soup",

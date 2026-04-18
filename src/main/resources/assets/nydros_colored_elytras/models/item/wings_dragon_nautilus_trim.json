@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "nydros_colored_elytras:item/wings_dragon",
+    "layer1": "nydros_colored_elytras:trims/items/elytra_trim_nautilus"
+  }
+}

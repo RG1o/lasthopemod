@@ -1,9 +1,0 @@
-{
-  "asset_name": "glow_ink_emissive",
-  "description": {
-    "color": "#4bdeae",
-    "translate": "trim_material.lasthope.glow_ink_emissive"
-  },
-  "ingredient": "minecraft:glow_ink_sac",
-  "item_model_index": 0.501
-}

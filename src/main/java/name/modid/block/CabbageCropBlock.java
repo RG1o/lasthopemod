@@ -38,7 +38,7 @@ public class CabbageCropBlock extends CropBlock implements PolymerTexturedBlock 
         POLYMER_STATES = new BlockState[8];
         for (int i = 0; i < 8; i++) {
             POLYMER_STATES[i] = PolymerBlockResourceUtils.requestBlock(
-                    BlockModelType.BIOME_PLANT_BLOCK,   
+                    BlockModelType.BIOME_PLANT_BLOCK,
                     PolymerBlockModel.of(ResourceLocation.fromNamespaceAndPath("lasthope", "block/cabbage_stage" + i))
             );
         }
@@ -90,6 +90,7 @@ public class CabbageCropBlock extends CropBlock implements PolymerTexturedBlock 
 
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
+        if (POLYMER_STATES == null) return Blocks.WHEAT.defaultBlockState();
         return POLYMER_STATES[state.getValue(AGE)];
     }
 }

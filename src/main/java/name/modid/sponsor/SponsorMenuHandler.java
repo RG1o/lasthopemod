@@ -1,6 +1,6 @@
 package name.modid.sponsor;
 
-import name.modid.CompassHud;
+
 import name.modid.LastHope;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -84,7 +84,7 @@ public class SponsorMenuHandler {
     private static void giveSpecialItem(ServerPlayer player) {
         String name = player.getName().getString();
 
-        if (CompassHud.CONFIG.hasClaimed(name)) {
+        if (LastHope.CONFIG.hasClaimed(name)) {
             player.sendSystemMessage(Component.literal("§cВи вже отримали свій унікальний айтем!"));
             return;
         }
@@ -105,7 +105,7 @@ public class SponsorMenuHandler {
         specialItem.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
 
         if (player.getInventory().add(specialItem)) {
-            CompassHud.CONFIG.setClaimed(name);
+            LastHope.CONFIG.setClaimed(name);
             player.sendSystemMessage(Component.literal("§aВи успішно отримали свій сачок!"));
             player.sendSystemMessage(Component.literal("§7(Використовуйте її на мобах, щоб зловити їх)"));
         } else {

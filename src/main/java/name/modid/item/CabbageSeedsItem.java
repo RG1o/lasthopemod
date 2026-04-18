@@ -33,19 +33,6 @@ public class CabbageSeedsItem extends BlockItem implements PolymerItem {
                 new CabbageSeedsItem(new Item.Properties().setId(key).stacksTo(64)));
     }
 
-    public static void registerLoot() {
-        LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
-            if (source.isBuiltin() && (key.location().getPath().equals("blocks/grass") ||
-                    key.location().getPath().equals("blocks/tall_grass"))) {
-                LootPool.Builder poolBuilder = LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1.0f))
-                        .add(LootItem.lootTableItem(LastHope.CABBAGE_SEEDS))
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.1f, 1.0f)));
-                tableBuilder.withPool(poolBuilder);
-            }
-        });
-    }
-
     public CabbageSeedsItem(Item.Properties properties) {
         super((net.minecraft.world.level.block.Block) LastHope.CABBAGE_CROP, properties);
     }

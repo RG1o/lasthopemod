@@ -92,6 +92,7 @@ public class TomatoCropBlock extends CropBlock implements PolymerTexturedBlock {
 
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
+        if (POLYMER_STATES == null) return Blocks.WHEAT.defaultBlockState();
         return POLYMER_STATES[state.getValue(AGE)];
     }
 }

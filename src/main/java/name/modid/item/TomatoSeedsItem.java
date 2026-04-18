@@ -31,19 +31,6 @@ public class TomatoSeedsItem extends BlockItem implements PolymerItem {
         return Registry.register(BuiltInRegistries.ITEM, key, new TomatoSeedsItem(new Item.Properties().setId(key).stacksTo(64)));
     }
 
-    public static void registerLoot() {
-        LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
-            if (source.isBuiltin() && (key.location().getPath().equals("blocks/grass") ||
-                    key.location().getPath().equals("blocks/tall_grass"))) {
-                LootPool.Builder poolBuilder = LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1.0f))
-                        .add(LootItem.lootTableItem(LastHope.TOMATO_SEEDS))
-                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(0.1f, 1.0f)));
-                tableBuilder.withPool(poolBuilder);
-            }
-        });
-    }
-
     public TomatoSeedsItem(Item.Properties properties) {
         // Передаємо БЛОК (рослину) та властивості предмета
         super(LastHope.TOMATO_CROP, properties);

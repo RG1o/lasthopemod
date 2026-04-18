@@ -52,6 +52,7 @@ public class PrefixManager {
             case "admin" -> {
                 team.setPlayerPrefix(Component.literal("\u03A3 ").withStyle(ChatFormatting.WHITE));
                 team.setColor(ChatFormatting.WHITE);
+
             }
             case "streamer" -> {
                 team.setPlayerPrefix(Component.literal("\u00A9 ").withStyle(ChatFormatting.WHITE));

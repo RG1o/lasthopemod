@@ -3,185 +3,285 @@
     "type": "minecraft:composite",
     "models": [
       {
-        "type": "minecraft:condition",
-        "property": "minecraft:broken",
-        "on_true": {
-          "type": "minecraft:model",
-          "model": "nydros_colored_elytras:item/elytra_cyan_broken"
-        },
-        "on_false": {
-          "type": "minecraft:model",
-          "model": "nydros_colored_elytras:item/elytra_cyan"
-        }
+        "type": "minecraft:model",
+        "model": "nydros_colored_elytras:item/elytra_cyan"
       },
       {
         "type": "minecraft:select",
         "property": "minecraft:trim_material",
         "cases": [
           {
+            "when": "minecraft:quartz",
             "model": {
-              "type": "minecraft:condition",
-              "property": "minecraft:broken",
-              "on_true": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_broken_quartz_trim"
-              },
-              "on_false": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_quartz_trim"
-              }
-            },
-            "when": "minecraft:quartz"
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_quartz_trim"
+            }
           },
           {
+            "when": "minecraft:iron",
             "model": {
-              "type": "minecraft:condition",
-              "property": "minecraft:broken",
-              "on_true": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_broken_iron_trim"
-              },
-              "on_false": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_iron_trim"
-              }
-            },
-            "when": "minecraft:iron"
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_iron_trim"
+            }
           },
           {
+            "when": "minecraft:netherite",
             "model": {
-              "type": "minecraft:condition",
-              "property": "minecraft:broken",
-              "on_true": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_broken_netherite_trim"
-              },
-              "on_false": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_netherite_trim"
-              }
-            },
-            "when": "minecraft:netherite"
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_netherite_trim"
+            }
           },
           {
+            "when": "minecraft:redstone",
             "model": {
-              "type": "minecraft:condition",
-              "property": "minecraft:broken",
-              "on_true": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_broken_redstone_trim"
-              },
-              "on_false": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_redstone_trim"
-              }
-            },
-            "when": "minecraft:redstone"
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_redstone_trim"
+            }
           },
           {
+            "when": "minecraft:copper",
             "model": {
-              "type": "minecraft:condition",
-              "property": "minecraft:broken",
-              "on_true": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_broken_copper_trim"
-              },
-              "on_false": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_copper_trim"
-              }
-            },
-            "when": "minecraft:copper"
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_copper_trim"
+            }
           },
           {
+            "when": "minecraft:gold",
             "model": {
-              "type": "minecraft:condition",
-              "property": "minecraft:broken",
-              "on_true": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_broken_gold_trim"
-              },
-              "on_false": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_gold_trim"
-              }
-            },
-            "when": "minecraft:gold"
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_gold_trim"
+            }
           },
           {
+            "when": "minecraft:emerald",
             "model": {
-              "type": "minecraft:condition",
-              "property": "minecraft:broken",
-              "on_true": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_broken_emerald_trim"
-              },
-              "on_false": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_emerald_trim"
-              }
-            },
-            "when": "minecraft:emerald"
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_emerald_trim"
+            }
           },
           {
+            "when": "minecraft:diamond",
             "model": {
-              "type": "minecraft:condition",
-              "property": "minecraft:broken",
-              "on_true": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_broken_diamond_trim"
-              },
-              "on_false": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_diamond_trim"
-              }
-            },
-            "when": "minecraft:diamond"
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_diamond_trim"
+            }
           },
           {
+            "when": "minecraft:lapis",
             "model": {
-              "type": "minecraft:condition",
-              "property": "minecraft:broken",
-              "on_true": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_broken_lapis_trim"
-              },
-              "on_false": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_lapis_trim"
-              }
-            },
-            "when": "minecraft:lapis"
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_lapis_trim"
+            }
           },
           {
+            "when": "minecraft:amethyst",
             "model": {
-              "type": "minecraft:condition",
-              "property": "minecraft:broken",
-              "on_true": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_broken_amethyst_trim"
-              },
-              "on_false": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_amethyst_trim"
-              }
-            },
-            "when": "minecraft:amethyst"
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_amethyst_trim"
+            }
           },
           {
+            "when": "minecraft:resin",
             "model": {
-              "type": "minecraft:condition",
-              "property": "minecraft:broken",
-              "on_true": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_broken_resin_trim"
-              },
-              "on_false": {
-                "type": "minecraft:model",
-                "model": "nydros_colored_elytras:item/elytra_resin_trim"
-              }
-            },
-            "when": "minecraft:resin"
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_resin_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:armadillo_scute",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_armadillo_scute_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:blaze_rod",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_blaze_rod_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:bone",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_bone_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:breeze_rod",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_breeze_rod_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:coal",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_coal_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:dragon_breath",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_dragon_breath_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:echo_shard",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_echo_shard_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:end_crystal",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_end_crystal_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:ender_pearl",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_ender_pearl_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:experience_bottle",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_experience_bottle_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:fire_charge",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_fire_charge_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:glow_ink",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_glow_ink_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:glowstone",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_glowstone_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:gunpowder",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_gunpowder_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:heart_of_the_sea",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_heart_of_the_sea_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:honeycomb",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_honeycomb_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:leather",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_leather_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:nautilus",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_nautilus_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:nether_brick",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_nether_brick_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:nether_star",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_nether_star_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:netherite_scrap",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_netherite_scrap_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:phantom_membrane",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_phantom_membrane_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:prismarine",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_prismarine_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:prismarine_crystals",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_prismarine_crystals_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:purpur",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_purpur_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:rabbit_hide",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_rabbit_hide_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:slime",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_slime_trim"
+            }
+          },
+          {
+            "when": "more_armor_trim:turtle_scute",
+            "model": {
+              "type": "minecraft:model",
+              "model": "nydros_colored_elytras:item/elytra_cyan_turtle_scute_trim"
+            }
           }
         ],
         "fallback": {

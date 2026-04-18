@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LRL",
+    "LML",
+    "LTL"
+  ],
+  "key": {
+    "L": "lasthope:cabbage_leaf",
+    "R":  "lasthope:rice" ,
+    "T": "lasthope:tomato",
+    "M": [
+      "minecraft:cooked_beef",
+      "minecraft:cooked_mutton",
+      "minecraft:cooked_porkchop",
+      "minecraft:cooked_chicken",
+      "minecraft:cooked_rabbit"
+    ]
+  },
+  "result": {
+    "id": "lasthope:cabbage_rolls",
+    "count": 3
+  }
+}

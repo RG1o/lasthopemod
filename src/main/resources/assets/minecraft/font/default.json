@@ -9,42 +9,42 @@
         },
         {
             "type": "bitmap",
-            "file": "lasthope:font/Admin_nwe.png",
+            "file": "lasthope:font/admin_nwe.png",
             "ascent": 8,
             "height": 8,
             "chars": ["\u03A3"]
         },
         {
             "type": "bitmap",
-            "file": "lasthope:font/Player_new.png",
+            "file": "lasthope:font/player_new.png",
             "ascent": 8,
             "height": 8,
             "chars": ["\u03BF"]
         },
         {
             "type": "bitmap",
-            "file": "lasthope:font/Streamer.png",
+            "file": "lasthope:font/streamer.png",
             "ascent": 8,
             "height": 8,
             "chars": ["\u00A9"]
         },
         {
             "type": "bitmap",
-            "file": "lasthope:font/Vlasnik.png",
+            "file": "lasthope:font/vlasnik.png",
             "ascent": 8,
             "height": 8,
             "chars": ["\u263B"]
         },
         {
             "type": "bitmap",
-            "file": "lasthope:font/Scrnarist.png",
+            "file": "lasthope:font/scrnarist.png",
             "ascent": 8,
             "height": 8,
             "chars": ["\u06DE"]
         },
         {
             "type": "bitmap",
-            "file": "lasthope:font/Sponsor.png",
+            "file": "lasthope:font/sponsor.png",
             "ascent": 8,
             "height": 8,
             "chars": ["\u06E9"]
@@ -100,14 +100,14 @@
         },
         {
             "type": "bitmap",
-            "file": "lasthope:font/Record.png",
+            "file": "lasthope:font/record.png",
             "ascent": 8,
             "height": 8,
             "chars": ["\u24E8"]
         },
         {
             "type": "bitmap",
-            "file": "lasthope:font/Live.png",
+            "file": "lasthope:font/live.png",
             "ascent": 8,
             "height": 8,
             "chars": ["\u24E3"]

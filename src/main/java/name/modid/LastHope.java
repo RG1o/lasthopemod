@@ -2,20 +2,18 @@ package name.modid;
 
 
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
-import eu.pb4.polymer.rsm.api.RegistrySyncUtils;
 import name.modid.binding.RopeBindingLogic;
 import name.modid.block.*;
+import name.modid.command.FoodLimitCommand;
 import name.modid.command.MediaCommand;
+import name.modid.command.MusicDiscCommand;
 import name.modid.craft.CauldronCrafting;
 //import name.modid.entity.SulferCubeEntity;
 import name.modid.item.*;
-import name.modid.mixin.GraveTickManager;
 import name.modid.sponsor.*;
 import name.modid.trim.TrimRegistry;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -23,15 +21,13 @@ import net.minecraft.world.level.block.Block;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.Map;
 
 
 public class LastHope implements ModInitializer {
 
     public static final String MOD_ID = "lasthope";
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
 
 
     public static ModConfig CONFIG;
@@ -81,8 +77,12 @@ public class LastHope implements ModInitializer {
     public static Item BEER_CUP_ITEM;
     public static Item PRISMARINE_IGOT_ITEM;
     public static Item MOB_TRAP_ITEM;
+    public static Item TRIM_MUSIC_DISK;
+    public static Item CABBAGE_ROLLS;
+    public static Item RICE_ITEM;
+    public static Item RICE_PANICLE_ITEM;
 
-
+    public static Block RICE_CROP_BLOCK;
 
     public static Block BEER_CUP_BLOCK;
     public static Block FIRE_PLATE_BLOCK;
@@ -90,10 +90,6 @@ public class LastHope implements ModInitializer {
     public static Block PAPER_STACK_BLOCK;
     public static Block OLD_COMPUTER_BLOCK;
     public static Block OLD_CAMERA_BLOCK;
-    public static Block CALCITE_STAIRS;
-    public static Block CALCITE_SLAB;
-    public static Block CALCITE_WALL;
-
 
     @Override
     public void onInitialize() {
@@ -102,12 +98,21 @@ public class LastHope implements ModInitializer {
         CONFIG = ModConfig.load();
         SPONSOR_MANAGER = new SponsorManager();
 
+        TOMATO_CROP = TomatoCropBlock.register();
+        CABBAGE_CROP = CabbageCropBlock.register();
+        RICE_CROP_BLOCK = RiceCropBlock.register();
+
+
+        RICE_ITEM           = RiceItem.register();
+        TOMATO_SEEDS = TomatoSeedsItem.register();
+        CABBAGE_SEEDS = CabbageSeedsItem.register();
+        RICE_PANICLE_ITEM   = RicePanicleItem.register();
+
+
         // Реєстрація айтемів
         RADIO_ITEM = RadioItem.register();
-        TOMATO_CROP = TomatoCropBlock.register();
         TOMATO_PROJECTILE = TomatoProjectile.register();
         TOMATO = TomatoItem.register();
-        TOMATO_SEEDS = TomatoSeedsItem.register();
         TOMATO_SOUP = TomatoSoupItem.register();
         MOLD = MoldItem.register();
         MOLTEN_GOLD = MoltenGoldItem.register();
@@ -126,9 +131,7 @@ public class LastHope implements ModInitializer {
         GREEN_CONCENTRATED_DYE = ConcentratedDyeItem.registerGreen();
         DARK_CONCENTRATED_DYE = ConcentratedDyeItem.registerDark();
         WARDEN_STAFF = WardenStaffItem.register();
-        CABBAGE_CROP = CabbageCropBlock.register();
         CABBAGE = CabbageItem.register();
-        CABBAGE_SEEDS = CabbageSeedsItem.register();
         CABBAGE_LEAF = CabbageLeafItem.register();
         SHAWARMA = ShawarmaItem.register();
         WHEAT_DOUGH = WheatDoughItem.register();
@@ -139,19 +142,20 @@ public class LastHope implements ModInitializer {
         PAPER_STACK_ITEM = PaperStackItem.register();
         BEER_CUP_ITEM = BeerCupItem.register();
         BOXWITHRADIOITEM = BoxWithRadioItem.register();
-        PRISMARINE_IGOT_ITEM  = PrismarineIngotItem.register();
-//        MUSIC_DISK_PRISMARINE =  PrismarineMusicDiscItem.register();
+//        PRISMARINE_IGOT_ITEM  = PrismarineIngotItem.register();
+        CABBAGE_ROLLS       = CabbageRollsItem.register();
+//      MUSIC_DISK_PRISMARINE =  PrismarineMusicDiscItem.register();
+        TRIM_MUSIC_DISK = TrimMusicDiscItem.register();
 
 
-
-          // Реєстрація блоків
-          RADIO_BLOCK        =  RadioBlock.register();
-          FIRE_PLATE_BLOCK   =  FirePlateBlock.register();
-          COOKIE_JAR_BLOCK   =  CookieJarBlock.register();
-          PAPER_STACK_BLOCK  =  PaperStackBlock.register();
-          OLD_COMPUTER_BLOCK =  OldComputerBlock.register();
-          OLD_CAMERA_BLOCK   =  OldCameraBlock.register();
-          BEER_CUP_BLOCK     =  BeerCupBlock.register();
+        // Реєстрація блоків
+        RADIO_BLOCK        =  RadioBlock.register();
+        FIRE_PLATE_BLOCK   =  FirePlateBlock.register();
+        COOKIE_JAR_BLOCK   =  CookieJarBlock.register();
+        PAPER_STACK_BLOCK  =  PaperStackBlock.register();
+        OLD_COMPUTER_BLOCK =  OldComputerBlock.register();
+        OLD_CAMERA_BLOCK   =  OldCameraBlock.register();
+        BEER_CUP_BLOCK     =  BeerCupBlock.register();
 
         // Моби
 //        SULFER_CUBE = SulferCubeEntity.register();
@@ -178,6 +182,7 @@ public class LastHope implements ModInitializer {
         GrowthCommand.register();
         TrailManager.register();
         NickManager.register();
+//        name.modid.generator.RiceGenerator.init();
         MOB_TRAP_ITEM = MobTrapItem.register();
 
 
@@ -190,9 +195,6 @@ public class LastHope implements ModInitializer {
         // Томатова Клякса
         TomatoSplatManager.register();
 
-        // Loot table — томат з трави
-        TomatoSeedsItem.registerLoot();
-        CabbageSeedsItem.registerLoot();
 
         // Інтерактивний крафт тіста
         CauldronCrafting.register();
@@ -221,17 +223,10 @@ public class LastHope implements ModInitializer {
         // Реєстрація ресурс паку
         registerResourcePack();
 
-        BuiltInRegistries.BLOCK.keySet().stream()
-                .filter(id -> id.getNamespace().equals("lasthope"))
-                .forEach(id -> RegistrySyncUtils.setServerEntry(BuiltInRegistries.BLOCK, id));
+        MusicDiscCommand.register();
+        FoodLimitCommand.register();
 
-        BuiltInRegistries.ITEM.keySet().stream()
-                .filter(id -> id.getNamespace().equals("lasthope"))
-                .forEach(id -> RegistrySyncUtils.setServerEntry(BuiltInRegistries.ITEM, id));
-
-        BuiltInRegistries.ENTITY_TYPE.keySet().stream()
-                .filter(id -> id.getNamespace().equals("lasthope"))
-                .forEach(id -> RegistrySyncUtils.setServerEntry(BuiltInRegistries.ENTITY_TYPE, id));
+        CompassHud.register();
 
     }
 
@@ -240,59 +235,79 @@ public class LastHope implements ModInitializer {
     private void registerResourcePack() {
         PolymerResourcePackUtils.RESOURCE_PACK_CREATION_EVENT.register(builder -> {
             try {
-                Path armorTrimsPath = Path.of("../src/main/resources/assets/minecraft/atlases/armor_trims.json");
-                if (Files.exists(armorTrimsPath)) {
-                    builder.addData("assets/minecraft/atlases/armor_trims.json", Files.readAllBytes(armorTrimsPath));
-                    System.out.println("[LastHope] armor_trims.json додано в пак (CREATION)");
-                } else {
-                    System.out.println("[LastHope] armor_trims.json НЕ ЗНАЙДЕНО: " + armorTrimsPath.toAbsolutePath());
+                // ✅ Читаємо з jar через getResourceAsStream — завжди працює
+                try (var stream = getClass().getResourceAsStream("/assets/minecraft/atlases/armor_trims.json")) {
+                    if (stream != null) {
+                        builder.addData("assets/minecraft/atlases/armor_trims.json", stream.readAllBytes());
+                        LOGGER.info("[LastHope] armor_trims.json додано в пак");
+                    } else {
+                        LOGGER.warn("[LastHope] armor_trims.json НЕ ЗНАЙДЕНО в jar");
+                    }
                 }
 
-                // Також додаємо blocks.json для палітр на предметах
-                Path blocksPath = Path.of("../src/main/resources/assets/minecraft/atlases/blocks.json");
-                if (Files.exists(blocksPath)) {
-                    builder.addData("assets/minecraft/atlases/blocks.json", Files.readAllBytes(blocksPath));
-                    System.out.println("[LastHope] blocks.json додано в пак (CREATION)");
-                } else {
-                    System.out.println("[LastHope] blocks.json НЕ ЗНАЙДЕНО: " + blocksPath.toAbsolutePath());
-                }
-            } catch (Exception e) { e.printStackTrace(); }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         });
 
         PolymerResourcePackUtils.RESOURCE_PACK_AFTER_INITIAL_CREATION_EVENT.register(builder -> {
             try {
-                Path assetsPath = Path.of("../src/main/resources/assets/lasthope");
-                if (Files.exists(assetsPath)) {
-                    Files.walk(assetsPath).filter(Files::isRegularFile).forEach(file -> {
-                        try {
-                            String relative = "assets/lasthope/" + assetsPath.relativize(file).toString().replace("\\", "/");
-                            builder.addData(relative, Files.readAllBytes(file));
-                        } catch (Exception e) { e.printStackTrace(); }
-                    });
+                // Перезаписуємо старі trim моделі які Polymer генерує в старому форматі
+                String[] armorTypes = {"chainmail", "diamond", "golden", "iron", "leather", "netherite", "copper"};
+                String[] pieces = {"boots", "chestplate", "helmet", "leggings"};
+                String[] trims = {
+                        "armadillo_scute", "blaze_rod", "bone", "breeze_rod", "coal",
+                        "dragon_breath", "echo_shard", "end_crystal", "ender_pearl",
+                        "experience_bottle", "fire_charge", "glow_ink", "glowstone",
+                        "gunpowder", "heart_of_the_sea", "honeycomb", "leather",
+                        "nautilus", "nether_brick", "nether_star", "netherite_scrap",
+                        "phantom_membrane", "prismarine", "prismarine_crystals",
+                        "purpur", "rabbit_hide", "slime", "turtle_scute"
+                };
+
+                for (String armor : armorTypes) {
+                    for (String piece : pieces) {
+                        if (armor.equals("copper") && !java.util.Arrays.asList(pieces).contains(piece)) continue;
+                        for (String trim : trims) {
+                            String path = "assets/minecraft/items/" + armor + "_" + piece + "_" + trim + "_trim.json";
+                            String json = "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"more_armor_trim:item/" + armor + "_" + piece + "_" + trim + "_trim\"}}";
+                            builder.addData(path, json.getBytes());
+                        }
+                    }
                 }
 
-                Path fontPath = Path.of("../src/main/resources/assets/minecraft/font/default.json");
-                if (Files.exists(fontPath)) {
-                    builder.addData("assets/minecraft/font/default.json", Files.readAllBytes(fontPath));
-                    System.out.println("[LastHope] default.json додано в пак");
-                } else {
-                    System.out.println("[LastHope] default.json НЕ ЗНАЙДЕНО: " + fontPath.toAbsolutePath());
-                }
-                
-                // Додаємо текстури тріму в minecraft namespace
-                Path trimsPath = Path.of("../src/main/resources/assets/minecraft/textures/trims");
-                if (Files.exists(trimsPath)) {
-                    Files.walk(trimsPath).filter(Files::isRegularFile).forEach(file -> {
-                        try {
-                            String relative = "assets/minecraft/textures/trims/" + trimsPath.relativize(file).toString().replace("\\", "/");
-                            builder.addData(relative, Files.readAllBytes(file));
-                            System.out.println("[LastHope] Додано текстуру тріму: " + relative);
-                        } catch (Exception e) { e.printStackTrace(); }
-                    });
+                // turtle_helmet окремо
+                for (String trim : trims) {
+                    String path = "assets/minecraft/items/turtle_helmet_" + trim + "_trim.json";
+                    String json = "{\"model\":{\"type\":\"minecraft:model\",\"model\":\"more_armor_trim:item/turtle_helmet_" + trim + "_trim\"}}";
+                    builder.addData(path, json.getBytes());
                 }
 
+                LOGGER.info("[LastHope] Trim моделі перезаписані");
 
-            } catch (Exception e) { e.printStackTrace(); }
+                // lasthope assets
+                var modContainer = net.fabricmc.loader.api.FabricLoader.getInstance()
+                        .getModContainer(MOD_ID).orElse(null);
+
+                if (modContainer != null) {
+                    var assetsRoot = modContainer.findPath("assets/lasthope").orElse(null);
+                    if (assetsRoot != null) {
+                        java.nio.file.Files.walk(assetsRoot)
+                                .filter(java.nio.file.Files::isRegularFile)
+                                .forEach(file -> {
+                                    try {
+                                        String relative = "assets/lasthope/" + assetsRoot.relativize(file).toString().replace("\\", "/");
+                                        builder.addData(relative, java.nio.file.Files.readAllBytes(file));
+                                    } catch (Exception e) {
+                                        e.printStackTrace();
+                                    }
+                                });
+                    }
+                }
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         });
 
         PolymerResourcePackUtils.markAsRequired();

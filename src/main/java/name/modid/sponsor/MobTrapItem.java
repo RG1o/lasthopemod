@@ -1,6 +1,7 @@
 package name.modid.sponsor;
 
 import eu.pb4.polymer.core.api.item.PolymerItem;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -45,7 +46,52 @@ public class MobTrapItem extends Item implements PolymerItem {
     public static Item register() {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath("lasthope", "mob_catcher");
         ResourceKey<Item> key = ResourceKey.create(BuiltInRegistries.ITEM.key(), id);
-        return Registry.register(BuiltInRegistries.ITEM, key, new MobTrapItem(new Item.Properties().setId(key).stacksTo(1)));
+        MobTrapItem item = new MobTrapItem(new Item.Properties().setId(key).stacksTo(1));
+
+        // Реєструємо через евент — спрацьовує РАНІШЕ ніж посадка на моба
+        UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+            ItemStack stack = player.getItemInHand(hand);
+
+            // Тільки якщо в руці наш сачок
+            if (!(stack.getItem() instanceof MobTrapItem trapItem)) return InteractionResult.PASS;
+            // Тільки Shift+ПКМ
+            if (!player.isShiftKeyDown()) return InteractionResult.PASS;
+            // Тільки живі істоти
+            if (!(entity instanceof LivingEntity target)) return InteractionResult.PASS;
+            // Тільки серверна сторона
+            if (world.isClientSide() || !(world instanceof ServerLevel serverLevel)) return InteractionResult.PASS;
+
+            if (trapItem.hasCapturedMob(stack)) {
+                player.displayClientMessage(Component.literal("§cСачок вже повний!"), true);
+                return InteractionResult.FAIL;
+            }
+
+            if (target instanceof Player || trapItem.isBlacklisted(target)) {
+                player.displayClientMessage(Component.literal("§cЦю істоту неможливо захопити!"), true);
+                return InteractionResult.FAIL;
+            }
+
+            HolderLookup.Provider provider = serverLevel.registryAccess();
+            TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, provider);
+            target.saveWithoutId(output);
+
+            CompoundTag mobTag = output.buildResult();
+            String typeId = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString();
+
+            ItemStack resultStack = stack.copy();
+            CustomData.update(DataComponents.CUSTOM_DATA, resultStack, tag -> {
+                tag.put(MOB_DATA_KEY, mobTag);
+                tag.putString(MOB_TYPE_KEY, typeId);
+            });
+
+            player.setItemInHand(hand, resultStack);
+            target.discard();
+
+            player.displayClientMessage(Component.literal("§a✔ Захоплено: §e" + target.getType().getDescription().getString()), true);
+            return InteractionResult.SUCCESS;
+        });
+
+        return Registry.register(BuiltInRegistries.ITEM, key, item);
     }
 
     @Override
@@ -53,47 +99,7 @@ public class MobTrapItem extends Item implements PolymerItem {
         return hasCapturedMob(stack) ? Items.SPIDER_EYE : Items.GLASS_BOTTLE;
     }
 
-    // --- 1. ЗАХОПЛЕННЯ (Клац по мобу) ---
-    @Override
-    public @NotNull InteractionResult interactLivingEntity(ItemStack stack, @NotNull Player player, @NotNull LivingEntity target, @NotNull InteractionHand hand) {
-        if (player.level().isClientSide() || !(player.level() instanceof ServerLevel serverLevel)) return InteractionResult.PASS;
-
-        // Перевірка: чи пастка вже повна
-        if (hasCapturedMob(stack)) {
-            player.displayClientMessage(Component.literal("§cСачок вже повний!"), true);
-            return InteractionResult.FAIL;
-        }
-
-        // Заборона на гравців, босів та ВАРДЕНА
-        if (target instanceof Player || isBlacklisted(target)) {
-            player.displayClientMessage(Component.literal("§cЦю істоту неможливо захопити!"), true);
-            return InteractionResult.FAIL;
-        }
-
-        // Зберігаємо дані моба
-        HolderLookup.Provider provider = serverLevel.registryAccess();
-        TagValueOutput output = TagValueOutput.createWithContext(ProblemReporter.DISCARDING, provider);
-        target.saveWithoutId(output);
-
-        CompoundTag mobTag = output.buildResult();
-        String typeId = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType()).toString();
-
-        // Модифікуємо ItemStack через копію
-        ItemStack resultStack = stack.copy();
-        CustomData.update(DataComponents.CUSTOM_DATA, resultStack, tag -> {
-            tag.put(MOB_DATA_KEY, mobTag);
-            tag.putString(MOB_TYPE_KEY, typeId);
-        });
-
-        // ПРИМУСОВО замінюємо предмет у руці, щоб дані збереглися
-        player.setItemInHand(hand, resultStack);
-        target.discard();
-
-        player.displayClientMessage(Component.literal("§a✔ Захоплено: §e" + target.getType().getDescription().getString()), true);
-        return InteractionResult.SUCCESS;
-    }
-
-    // --- 2. ВИПУСК (Клац по блоку) ---
+    // --- ВИПУСК (Клац по блоку) ---
     @Override
     public @NotNull InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
@@ -119,12 +125,9 @@ public class MobTrapItem extends Item implements PolymerItem {
                 if (entity != null) {
                     entity.load(TagValueInput.create(ProblemReporter.DISCARDING, serverLevel.registryAccess(), mobData));
 
-                    // Позиція спавну на місці кліку
                     entity.setPos(context.getClickLocation().x, context.getClickLocation().y, context.getClickLocation().z);
-
                     serverLevel.addFreshEntity(entity);
 
-                    // Очищаємо предмет через копію
                     ItemStack emptyStack = stack.copy();
                     emptyStack.remove(DataComponents.CUSTOM_DATA);
                     player.setItemInHand(hand, emptyStack);
@@ -137,13 +140,12 @@ public class MobTrapItem extends Item implements PolymerItem {
         return InteractionResult.FAIL;
     }
 
-    private boolean hasCapturedMob(ItemStack stack) {
+    public boolean hasCapturedMob(ItemStack stack) {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
         return data != null && data.copyTag().contains(MOB_DATA_KEY);
     }
 
-    // Додав перевірку на Вардена та Босів
-    private boolean isBlacklisted(LivingEntity entity) {
+    public boolean isBlacklisted(LivingEntity entity) {
         return entity instanceof EnderDragon ||
                 entity instanceof WitherBoss ||
                 entity instanceof ElderGuardian ||
@@ -159,7 +161,7 @@ public class MobTrapItem extends Item implements PolymerItem {
             consumer.accept(Component.literal("§6[ПКМ по блоку] §7— випустити"));
         } else {
             consumer.accept(Component.literal("§8Пастка порожня"));
-            consumer.accept(Component.literal("§b[Клац по істоті] §7— зловити"));
+            consumer.accept(Component.literal("§b[Shift + Клац по істоті] §7— зловити"));
         }
     }
 }

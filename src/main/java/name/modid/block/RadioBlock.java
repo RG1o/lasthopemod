@@ -51,7 +51,7 @@ public class RadioBlock extends Block implements PolymerBlock {
                         .mapColor(MapColor.METAL)
                         .strength(1.5f)
                         .noOcclusion()
-                        .setId(blockKey) // ОСЬ ЦЕЙ РЯДОК ВИПРАВЛЯЄ ТВОЮ ПОМИЛКУ
+                        .setId(blockKey)
                 )
         );
     }

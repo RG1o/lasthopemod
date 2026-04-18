@@ -66,6 +66,7 @@ public class SponsorManager {
         ServerPlayer player = findPlayer(server, playerName);
         if (player != null) {
             PrefixManager.applyRole(player, "sponsor");
+            server.getCommands().sendCommands(player);
             String timeInfo = durationSeconds <= 0 ? "назавжди" : formatTime(durationSeconds);
             player.sendSystemMessage(Component.literal(
                     "§6★ §eТебе видано §6[Спонсор]§e! Дякуємо за підтримку! §7(§f" + timeInfo + "§7)"
@@ -81,6 +82,7 @@ public class SponsorManager {
             ServerPlayer player = findPlayer(server, removed.playerName);
             if (player != null) {
                 PrefixManager.removeRole(player);
+                server.getCommands().sendCommands(player);
                 player.sendSystemMessage(Component.literal(
                         "§eТвоє спонсорство було знято адміністратором."
                 ));

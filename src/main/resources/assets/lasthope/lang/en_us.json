@@ -11,15 +11,15 @@
   "item.lasthope.coin": "Coin",
   "item.lasthope.tomato": "Tomato",
   "item.lasthope.tomato_seeds": "Tomato Seeds",
-  "item.lasthope.tomato_soup": "Tomato Soup",
+  "item.lasthope.tomato_soup": "Gaspacho",
   "item.lasthope.latex": "Latex",
   "item.lasthope.rope": "Rope",
   "item.lasthope.fried_slime": "Fried Slime",
   "item.lasthope.latex_rope": "Latex Rope",
   "item.lasthope.cutter": "Cutter",
   "item.lasthope.honney": "Honney",
-  "item.lasthope.radio" : "Radio",
-  "itemGroup.lasthope.main_tab" : "Last Hope",
+  "item.lasthope.radio": "Radio",
+  "itemGroup.lasthope.main_tab": "Last Hope",
   "item.lasthope.warden_staff": "Warden Staff",
   "item.lasthope.cabbage": "Cabbage",
   "item.lasthope.cabbage_seeds": "Cabbage Seeds",
@@ -41,11 +41,25 @@
   "item.lasthope.paper_stack": "Stack of Paper",
   "block.lasthope.beer_cup": "Beer Cup",
   "item.lasthope.beer_cup": "Beer Cup",
+  "item.lasthope.cabbage_rolls": "Cabbage Rolls",
+  "item.lasthope.rice": "Rice",
+  "item.lasthope.rice_panicle": "Rice Panicle",
+  "block.lasthope.rice_crop": "Rice",
+  "item.lasthope.mob_trap": "Mob Trap",
+
+
+
+
+  "item.lasthope.trim_musik_disc": "Music Disc",
+  "jukebox_song.lasthope.trim_musik_disc.desc": "T_en_M - Undead",
+
   "trim_material.lasthope.prismarine": "Prismarine Material",
-  "item.lasthope.prismarine_ingot" : "Prismarine Ingot",
+  "item.lasthope.prismarine_ingot": "Prismarine Ingot",
   "item.lasthope.music_disc_prismarin": "Prismarine Music Disc",
   "item.lasthope.music_disc_prismarin.desc": "C418 - Ocean Echoes",
   "jukebox_song.lasthope.music_disc_prismarin": "C418 - Ocean Echoes",
+
+
 
 
   "trim_material.more_armor_trim.armadillo_scute": "Armadillo Scute",

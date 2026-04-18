@@ -44,7 +44,7 @@ public class ModConfig {
     }
 
     public static void reload() {
-        CompassHud.CONFIG = load();
+        LastHope.CONFIG = load();
         System.out.println("[CompassMod] Конфіг успішно перезавантажено.");
     }
 

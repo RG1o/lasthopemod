@@ -20,7 +20,6 @@ public class TrimRegistry {
 
     public static void register() {
         DefaultItemComponentEvents.MODIFY.register(context -> {
-
             // ── custom_trims namespace ────────────────────────────────────
             context.modify(Items.COAL,               b -> b.set(DataComponents.PROVIDES_TRIM_MATERIAL, mat("coal")));
             context.modify(Items.ENDER_PEARL,        b -> b.set(DataComponents.PROVIDES_TRIM_MATERIAL, mat("ender_pearl")));

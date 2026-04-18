@@ -7,7 +7,11 @@
 		"ExampleMixin",
 		"PlayerBreakRopeMixin",
 		"ServerPlayerNickMixin",
-		"SponsorMenuMixin"
+		"SponsorMenuMixin",
+		"SmithingMenuMixin",
+		"FoodRestrictionMixin",
+		"AnvilFreeRenameMixin",
+		"BuddingAmethystMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

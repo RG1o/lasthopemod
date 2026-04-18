@@ -37,7 +37,11 @@ public class SponsorCommand {
         public static void register() {
             CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
                 dispatcher.register(Commands.literal("sponsor")
-                        .requires(source -> source.hasPermission(0)) // Доступно всім для /sponsor item або /sponsor info
+                        .requires(source -> {
+                            if (source.hasPermission(2)) return true;
+                            if (!(source.getEntity() instanceof ServerPlayer player)) return true;
+                            return LastHope.SPONSOR_MANAGER.isSponsor(player.getName().getString());
+                        }) // Доступно всім для /sponsor item або /sponsor info
                         .executes(ctx -> openSponsorMenu(ctx.getSource()))
 
                         .then(Commands.literal("item")

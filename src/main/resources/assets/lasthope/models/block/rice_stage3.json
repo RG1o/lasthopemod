@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wheat_stage3",
+  "textures": {
+    "crop": "lasthope:block/rice_stage3"
+  }
+}
