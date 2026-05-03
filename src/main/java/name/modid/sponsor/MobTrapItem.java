@@ -164,4 +164,6 @@ public class MobTrapItem extends Item implements PolymerItem {
             consumer.accept(Component.literal("§b[Shift + Клац по істоті] §7— зловити"));
         }
     }
+
+
 }

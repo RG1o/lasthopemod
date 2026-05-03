@@ -1,0 +1,8 @@
+{
+  "asset_id": "lasthope:endcity",
+  "template_item": "minecraft:endcity_armor_trim_smithing_template",
+  "description": {
+    "translate": "trim_pattern.lasthope.endcity"
+  },
+  "decal": false
+}

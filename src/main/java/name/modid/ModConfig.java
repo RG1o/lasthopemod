@@ -16,6 +16,7 @@ public class ModConfig {
     private List<String> hiddenNicks = new ArrayList<>();
     private static final Path CONFIG_PATH = FabricLoader.getInstance().getConfigDir().resolve("compass.json");
     public Set<String> claimedSponsorItems = new HashSet<>();
+    public Set<String> claimedEnderPouches = new HashSet<>();
 
     // Використовуємо маленькі літери за замовчуванням для надійності
     public String nameColor = "dark_purple";
@@ -85,6 +86,17 @@ public class ModConfig {
         if (claimedSponsorItems == null) claimedSponsorItems = new HashSet<>();
         claimedSponsorItems.add(playerName);
         this.save(); // Автоматично зберігаємо в compass.json
+    }
+
+    public boolean hasClaimedPouch(String playerName) {
+        if (claimedEnderPouches == null) claimedEnderPouches = new HashSet<>();
+        return claimedEnderPouches.contains(playerName);
+    }
+
+    public void setClaimedPouch(String playerName) {
+        if (claimedEnderPouches == null) claimedEnderPouches = new HashSet<>();
+        claimedEnderPouches.add(playerName);
+        this.save();
     }
 
 

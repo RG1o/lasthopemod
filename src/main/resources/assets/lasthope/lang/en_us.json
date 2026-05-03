@@ -46,18 +46,69 @@
   "item.lasthope.rice_panicle": "Rice Panicle",
   "block.lasthope.rice_crop": "Rice",
   "item.lasthope.mob_trap": "Mob Trap",
-
-
-
-
+  "block.lasthope.calcite_slab": "Calcite Slab",
+  "block.lasthope.calcite_stairs": "Calcite Stairs",
+  "block.lasthope.polished_calcite": "Polished Calcite",
+  "block.lasthope.polished_calcite_slab": "Polished Calcite Slab",
+  "block.lasthope.polished_calcite_stairs": "Polished Calcite Stairs",
+  "item.lasthope.calcite_slab": "Calcite Slab",
+  "item.lasthope.calcite_stairs": "Calcite Stairs",
+  "item.lasthope.polished_calcite": "Polished Calcite",
+  "item.lasthope.polished_calcite_slab": "Polished Calcite Slab",
+  "item.lasthope.polished_calcite_stairs": "Polished Calcite Stairs",
   "item.lasthope.trim_musik_disc": "Music Disc",
   "jukebox_song.lasthope.trim_musik_disc.desc": "T_en_M - Undead",
-
+  "item.lasthope.duet_music_disc": "Music Disc",
+  "jukebox_song.lasthope.duet_music_disc.desc": "Duet - Omori",
   "trim_material.lasthope.prismarine": "Prismarine Material",
   "item.lasthope.prismarine_ingot": "Prismarine Ingot",
   "item.lasthope.music_disc_prismarin": "Prismarine Music Disc",
   "item.lasthope.music_disc_prismarin.desc": "C418 - Ocean Echoes",
   "jukebox_song.lasthope.music_disc_prismarin": "C418 - Ocean Echoes",
+  "item.lasthope.planshet": "Admin Tablet",
+  "block.lasthope.polished_end_stone": "Polished End Stone",
+  "item.lasthope.polished_end_stone": "Polished End Stone",
+  "block.lasthope.end_tiles": "End Stone Tiles",
+  "item.lasthope.end_tiles": "End Stone Tiles",
+  "block.lasthope.small_end_stone_bricks": "Small End Stone Bricks",
+  "item.lasthope.small_end_stone_bricks": "Small End Stone Bricks",
+  "block.lasthope.chiseled_end_stone_bricks": "Chiseled End Stone Bricks",
+  "item.lasthope.chiseled_end_stone_bricks": "Chiseled End Stone Bricks",
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "enchantment.level.11": "XI",
+  "enchantment.level.12": "XII",
+  "enchantment.level.13": "XIII",
+  "enchantment.level.14": "XIV",
+  "enchantment.level.15": "XV",
+  "enchantment.level.16": "XVI",
+  "enchantment.level.17": "XVII",
+  "enchantment.level.18": "XVIII",
+  "enchantment.level.19": "XIX",
+  "enchantment.level.20": "XX",
+  "enchantment.level.21": "XXI",
+  "enchantment.level.22": "XXII",
+  "enchantment.level.23": "XXIII",
+  "enchantment.level.24": "XXIV",
+  "enchantment.level.25": "XXV",
+  "enchantment.level.50": "L",
+  "enchantment.level.100": "C",
+  "enchantment.level.255": "CCLXV",
+
+
+
+
 
 
 
@@ -89,5 +140,37 @@
   "trim_material.more_armor_trim.purpur": "Purpur",
   "trim_material.more_armor_trim.rabbit_hide": "Rabbit Hide",
   "trim_material.more_armor_trim.slime": "Slimeball",
-  "trim_material.more_armor_trim.turtle_scute": "Turtle Scute"
+  "trim_material.more_armor_trim.turtle_scute": "Turtle Scute",
+  "entity.lasthope.dragonfly": "Dragonfly",
+  "item.lasthope.dragonfly_spawn_egg": "Dragonfly Spawn Egg",
+  "subtitles.lasthope.entity.dragonfly.death": "Dragonfly dies",
+  "subtitles.lasthope.entity.dragonfly.hurt": "Dragonfly hurts",
+  "subtitles.lasthope.entity.dragonfly.idle": "Dragonfly flutters",
+  "item.lasthope.butterfly_bottle": "Butterfly Bottle",
+  "item.lasthope.butterfly_wings": "Butterfly Wings",
+  "item.lasthope.ender_pouch": "Ender Pouch",
+  "item.lasthope.mob_catcher": "Mob Catcher",
+  "item.lasthope.tomato_splat": "Tomato Splat",
+  "block.lasthope.calcite_bricks": "Calcite Bricks",
+  "block.lasthope.calcite_bricks_slab": "Calcite Bricks Slab",
+  "block.lasthope.calcite_bricks_stairs": "Calcite Bricks Stairs",
+  "block.lasthope.calcite_button": "Calcite Button",
+  "block.lasthope.calcite_pressure_plate": "Calcite Pressure Plate",
+  "block.lasthope.chiseled_calcite": "Chiseled Calcite",
+  "block.lasthope.chiseled_calcite_bricks": "Chiseled Calcite Bricks",
+  "block.lasthope.cracked_calcite_bricks": "Cracked Calcite Bricks",
+  "item.lasthope.calcite_bricks": "Calcite Bricks",
+  "item.lasthope.calcite_bricks_slab": "Calcite Bricks Slab",
+  "item.lasthope.calcite_bricks_stairs": "Calcite Bricks Stairs",
+  "item.lasthope.calcite_button": "Calcite Button",
+  "item.lasthope.calcite_pressure_plate": "Calcite Pressure Plate",
+  "item.lasthope.chiseled_calcite": "Chiseled Calcite",
+  "item.lasthope.chiseled_calcite_bricks": "Chiseled Calcite Bricks",
+  "item.lasthope.cracked_calcite_bricks": "Cracked Calcite Bricks",
+  "entity.lasthope.sulfer_cube": "Sulfer Cube",
+  "entity.lasthope.butterfly": "Butterfly",
+  "item.lasthope.butterfly_spawn_egg": "Butterfly Spawn Egg",
+  "subtitles.lasthope.entity.butterfly.idle": "Butterfly flutters",
+  "subtitles.lasthope.entity.butterfly.hurt": "Butterfly hurts",
+  "subtitles.lasthope.entity.butterfly.death": "Butterfly dies"
 }

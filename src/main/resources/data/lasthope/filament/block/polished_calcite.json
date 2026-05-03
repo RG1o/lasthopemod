@@ -1,0 +1,29 @@
+{
+  "id": "lasthope:polished_calcite",
+  "blockResource": {
+    "models": {
+      "default": "lasthope:block/polished_calcite"
+    }
+  },
+  "itemResource": {
+    "models": {
+      "default": "lasthope:block/polished_calcite"
+    }
+  },
+  "properties": {
+    "blockBase": "minecraft:calcite",
+    "destroyTime": 0.75,
+    "explosionResistance": 0.75,
+    "requiresTool": true,
+    "lightEmission": 0,
+    "lootTable": "lasthope:blocks/polished_calcite",
+    "sounds": {
+      "break": "minecraft:block.calcite.break",
+      "step": "minecraft:block.calcite.step",
+      "place": "minecraft:block.calcite.place",
+      "hit": "minecraft:block.calcite.hit",
+      "fall": "minecraft:block.calcite.fall"
+    }
+  },
+  "blockModelType": "full_block"
+}

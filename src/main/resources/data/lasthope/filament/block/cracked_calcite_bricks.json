@@ -1,0 +1,29 @@
+{
+  "id": "lasthope:cracked_calcite_bricks",
+  "blockResource": {
+    "models": {
+      "default": "lasthope:block/cracked_calcite_bricks"
+    }
+  },
+  "itemResource": {
+    "models": {
+      "default": "lasthope:block/cracked_calcite_bricks"
+    }
+  },
+  "properties": {
+    "blockBase": "minecraft:calcite",
+    "destroyTime": 1.5,
+    "explosionResistance": 1.5,
+    "requiresTool": true,
+    "lightEmission": 0,
+    "lootTable": "lasthope:blocks/cracked_calcite_bricks",
+    "sounds": {
+      "break": "minecraft:block.calcite.break",
+      "step": "minecraft:block.calcite.step",
+      "place": "minecraft:block.calcite.place",
+      "hit": "minecraft:block.calcite.hit",
+      "fall": "minecraft:block.calcite.fall"
+    }
+  },
+  "blockModelType": "full_block"
+}

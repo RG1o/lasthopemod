@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "lasthope:polished_calcite"
+  },
+  "result": {
+    "id": "lasthope:polished_calcite_stairs",
+    "count": 4
+  }
+}

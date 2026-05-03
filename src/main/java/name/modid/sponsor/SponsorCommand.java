@@ -113,6 +113,20 @@ public class SponsorCommand {
         final long finalSeconds = actualSeconds;
         String timeInfo = finalSeconds <= 0 ? "назавжди" : SponsorManager.formatTime(finalSeconds);
         source.sendSuccess(() -> Component.literal("§a✔ Гравцю §e" + nick + " §aвидано спонсорство на §e" + timeInfo + "§a!"), true);
+
+        ServerPlayer target = source.getServer().getPlayerList().getPlayerByName(nick);
+        if (target != null) {
+            // Перевіряємо чи вже є мішечок в інвентарі
+            boolean hasPouch = target.getInventory().getNonEquipmentItems().stream()
+                    .anyMatch(s -> s.is(LastHope.ENDER_POUCH));
+
+            if (!hasPouch) {
+                ItemStack pouch = EnderPouchItem.createFor(target);
+                target.getInventory().add(pouch);
+                target.sendSystemMessage(Component.literal("§5✦ §dТи отримав Ендер мішечок!"));
+            }
+        }
+
         return 1;
     }
 

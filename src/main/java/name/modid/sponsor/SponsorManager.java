@@ -168,7 +168,6 @@ public class SponsorManager {
         SponsorTrimTrail.disableForPlayer(uuid);
         SponsorPatches.removePatchForPlayer(uuid);
         GrowthCommand.resetScale(player);
-        NickManager.clearNick(player);
     }
 
     public void onPlayerJoin(ServerPlayer player) {

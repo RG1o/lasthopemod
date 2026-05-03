@@ -4,5 +4,7 @@
     "minecraft:brick",
     "minecraft:stick"
   ],
-  "result": { "id": "lasthope:mold" }
+  "result": {
+    "id": "lasthope:mold"
+  }
 }

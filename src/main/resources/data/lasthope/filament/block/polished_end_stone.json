@@ -1,0 +1,29 @@
+{
+  "id": "lasthope:polished_end_stone",
+  "blockResource": {
+    "models": {
+      "default": "lasthope:block/polished_end_stone"
+    }
+  },
+  "itemResource": {
+    "models": {
+      "default": "lasthope:block/polished_end_stone"
+    }
+  },
+  "properties": {
+    "blockBase": "minecraft:end_stone_bricks",
+    "destroyTime": 3.0,
+    "explosionResistance": 9.0,
+    "requiresTool": true,
+    "lightEmission": 0,
+    "lootTable": "lasthope:blocks/polished_end_stone",
+    "sounds": {
+      "break": "minecraft:block.stone.break",
+      "step": "minecraft:block.stone.step",
+      "place": "minecraft:block.stone.place",
+      "hit": "minecraft:block.stone.hit",
+      "fall": "minecraft:block.stone.fall"
+    }
+  },
+  "blockModelType": "full_block"
+}

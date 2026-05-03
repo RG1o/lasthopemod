@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
 	"id": "lasthope",
-	"version": "1.3.4",
+	"version": "1.3.9",
 	"name": "LHope",
 	"description": "Last Hope.",
 	"authors": [
@@ -17,6 +17,9 @@
 	"entrypoints": {
 		"main": [
 			"name.modid.LastHope"
+		],
+		"filament": [
+			"de.tomalbrc.filament.Filament"
 		]
 	},
 	"mixins": [

@@ -1,0 +1,33 @@
+{
+  "id": "lasthope:calcite_slab",
+  "behaviour": {
+    "slab": {}
+  },
+  "blockResource": {
+    "models": {
+      "type=bottom": "lasthope:block/calcite_slab",
+      "type=top": "lasthope:block/calcite_slab_top",
+      "type=double": "lasthope:block/calcite_slab_double"
+    }
+  },
+  "itemResource": {
+    "models": {
+      "default": "lasthope:block/calcite_slab"
+    }
+  },
+  "properties": {
+    "blockBase": "minecraft:smooth_stone_slab",
+    "destroyTime": 0.75,
+    "explosionResistance": 0.75,
+    "requiresTool": true,
+    "lightEmission": 0,
+    "lootTable": "lasthope:blocks/calcite_slab",
+    "sounds": {
+      "break": "minecraft:block.calcite.break",
+      "step": "minecraft:block.calcite.step",
+      "place": "minecraft:block.calcite.place",
+      "hit": "minecraft:block.calcite.hit",
+      "fall": "minecraft:block.calcite.fall"
+    }
+  }
+}

@@ -32,10 +32,6 @@ public class SponsorMenuMixin {
         }
         if (DeathAnimManager.isMenuOpen(player)) {
             DeathAnimManager.handleMenuClick(player, packet.slotNum());
-            ci.cancel(); return;
-        }
-        if (NickManager.isMenuOpen(player)) {
-            NickManager.handleMenuClick(player, packet.slotNum());
             ci.cancel();
         }
     }

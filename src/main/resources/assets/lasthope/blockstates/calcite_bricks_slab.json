@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lasthope:block/calcite_bricks_slab"
+    },
+    "type=double": {
+      "model": "lasthope:block/calcite_bricks"
+    },
+    "type=top": {
+      "model": "lasthope:block/calcite_bricks_slab_top"
+    }
+  }
+}

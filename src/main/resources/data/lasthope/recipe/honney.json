@@ -1,23 +1,23 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "pattern": [
-        "#GS",
-        "CHP",
-        "AEN"
-    ],
-    "key": {
-        "#": "minecraft:milk_bucket",
-        "G": "minecraft:golden_apple",
-        "S": "minecraft:sweet_berries",
-        "C": "minecraft:cookie",
-        "H": "minecraft:honey_bottle",
-        "P": "minecraft:pumpkin_pie",
-        "A": "minecraft:apple",
-        "E": "minecraft:golden_carrot",
-        "N": "minecraft:glow_berries"
-    },
-    "result": {
-        "id": "lasthope:honney",
-        "count": 1
-    }
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#GS",
+    "CHP",
+    "AEN"
+  ],
+  "key": {
+    "#": "minecraft:milk_bucket",
+    "G": "minecraft:golden_apple",
+    "S": "minecraft:sweet_berries",
+    "C": "minecraft:cookie",
+    "H": "minecraft:honey_bottle",
+    "P": "minecraft:pumpkin_pie",
+    "A": "minecraft:apple",
+    "E": "minecraft:golden_carrot",
+    "N": "minecraft:glow_berries"
+  },
+  "result": {
+    "id": "lasthope:honney",
+    "count": 1
+  }
 }

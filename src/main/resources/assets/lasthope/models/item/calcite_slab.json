@@ -1,3 +1,6 @@
 {
-  "parent": "lasthope:block/calcite_slab"
+  "model": {
+    "type": "minecraft:model",
+    "model": "lasthope:block/calcite_slab"
+  }
 }

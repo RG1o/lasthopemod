@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "lasthope:block/mossy_glowshroom_hymenophore"
+  }
+}

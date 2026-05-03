@@ -200,86 +200,12 @@ public class DeathAnimManager {
 
     private static void play(ServerLevel level, Vec3 pos, GameProfile profile, DeathAnim anim, ItemStack[] armor) {
         switch (anim) {
-            case GRAVE   -> playGrave(level, pos, profile);
             case FLASH   -> playFlash(level, pos);
             case EXPLODE -> playExplode(level, pos);
             case SOUL    -> playSoul(level, pos);
             case SHATTER -> playShatter(level, pos, armor);
         }
     }
-
-    private static void playGrave(ServerLevel level, Vec3 pos, GameProfile profile) {
-
-        // === ARMOR STAND — падає зверху ===
-        ArmorStand stand = new ArmorStand(level, pos.x, pos.y + 6.0, pos.z);
-        stand.setInvisible(true);
-        stand.setNoGravity(false);
-        stand.setInvulnerable(true);
-
-        byte flags = (byte)(
-                ArmorStand.CLIENT_FLAG_SMALL |
-                        ArmorStand.CLIENT_FLAG_NO_BASEPLATE |
-                        ArmorStand.CLIENT_FLAG_MARKER  // CLIENT_FLAG_MARKER = 16 — не можна клікнути, нульовий хітбокс
-        );
-        stand.getEntityData().set(ArmorStand.DATA_CLIENT_FLAGS, flags);
-
-
-        // === Скін гравця ===
-        ItemStack skull = new ItemStack(Items.PLAYER_HEAD);
-        CompoundTag ownerTag = new CompoundTag();
-        ownerTag.putString("Name", profile.name());
-        ownerTag.putString("Id", profile.id().toString());
-        if (!profile.properties().get("textures").isEmpty()) {
-            Property tex = profile.properties().get("textures").iterator().next();
-            ListTag tList = new ListTag();
-            CompoundTag tEntry = new CompoundTag();
-            tEntry.putString("Value", tex.value());
-            if (tex.hasSignature()) tEntry.putString("Signature", tex.signature());
-            tList.add(tEntry);
-            CompoundTag props = new CompoundTag();
-            props.put("textures", tList);
-            ownerTag.put("Properties", props);
-        }
-        CompoundTag skullTag = new CompoundTag();
-        skullTag.put("SkullOwner", ownerTag);
-        skull.set(DataComponents.CUSTOM_DATA, CustomData.of(skullTag));
-        stand.setItemSlot(EquipmentSlot.HEAD, skull);
-        level.addFreshEntity(stand);
-
-        level.playSound(null, pos.x, pos.y, pos.z,
-                SoundEvents.AMBIENT_SOUL_SAND_VALLEY_MOOD, SoundSource.PLAYERS, 0.8f, 0.6f);
-
-        // === Scheduler через ServerTickEvents або власний список ===
-        scheduleTask(level, 40, () -> {
-            BlockPos base = BlockPos.containing(pos.x, pos.y, pos.z);
-
-            level.setBlock(base.above(), Blocks.DIRT.defaultBlockState(), 3);
-            level.setBlock(base.north(), Blocks.DIRT.defaultBlockState(), 3);
-            level.setBlock(base.south(), Blocks.DIRT.defaultBlockState(), 3);
-
-            stand.setPos(pos.x, pos.y + 1.0, pos.z);
-            stand.setNoGravity(true);
-
-            // Виправлені частинки — без BlockState
-            level.sendParticles(ParticleTypes.LARGE_SMOKE,
-                    pos.x, pos.y + 0.5, pos.z, 25, 0.4, 0.2, 0.4, 0.05);
-
-            level.playSound(null, pos.x, pos.y, pos.z,
-                    SoundEvents.GRAVEL_PLACE, SoundSource.PLAYERS, 1.2f, 0.7f);
-            level.playSound(null, pos.x, pos.y, pos.z,
-                    SoundEvents.PLAYER_HURT_DROWN, SoundSource.PLAYERS, 0.6f, 0.5f);
-
-            scheduleTask(level, 3600, () -> {
-                level.setBlock(base.above(), Blocks.AIR.defaultBlockState(), 3);
-                level.setBlock(base.north(), Blocks.AIR.defaultBlockState(), 3);
-                level.setBlock(base.south(), Blocks.AIR.defaultBlockState(), 3);
-                stand.discard();
-                level.sendParticles(ParticleTypes.POOF,
-                        pos.x, pos.y + 1.0, pos.z, 15, 0.3, 0.3, 0.3, 0.05);
-            });
-        });
-    }
-
     // === Хелпер для відкладених задач ===
     private static void scheduleTask(ServerLevel level, int delayTicks, Runnable task) {
         GraveTickManager.schedule(level, delayTicks, task);

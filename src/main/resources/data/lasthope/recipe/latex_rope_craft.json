@@ -1,24 +1,24 @@
 {
-    "type": "minecraft:crafting_shaped",
-    "pattern": [
-        "#S#",
-        "ELE",
-        "#N#"
-    ],
-    "key": {
-        "#": "lasthope:latex",
-        "S": "minecraft:structure_void",
-        "E": "minecraft:echo_shard",
-        "L": "lasthope:rope",
-        "N": "minecraft:netherite_scrap"
-    },
-    "result": {
-        "id": "lasthope:latex_rope",
-        "count": 1,
-        "components": {
-          "minecraft:lore": [
-            "§dСамальє'р для зв'язування"
-          ]
-        }
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#S#",
+    "ELE",
+    "#N#"
+  ],
+  "key": {
+    "#": "lasthope:latex",
+    "S": "minecraft:structure_void",
+    "E": "minecraft:echo_shard",
+    "L": "lasthope:rope",
+    "N": "minecraft:netherite_scrap"
+  },
+  "result": {
+    "id": "lasthope:latex_rope",
+    "count": 1,
+    "components": {
+      "minecraft:lore": [
+        "§dСамальє'р для зв'язування"
+      ]
     }
+  }
 }

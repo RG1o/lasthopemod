@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "lasthope:calcite_bricks",
+  "result": {
+    "id": "lasthope:chiseled_calcite",
+    "count": 1
+  }
+}
