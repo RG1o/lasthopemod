@@ -1,0 +1,29 @@
+{
+  "id": "lasthope:end_tiles",
+  "blockResource": {
+    "models": {
+      "default": "lasthope:block/end_tiles"
+    }
+  },
+  "itemResource": {
+    "models": {
+      "default": "lasthope:block/end_tiles"
+    }
+  },
+  "properties": {
+    "blockBase": "minecraft:end_stone_bricks",
+    "destroyTime": 3.0,
+    "explosionResistance": 9.0,
+    "requiresTool": true,
+    "lightEmission": 0,
+    "lootTable": "lasthope:blocks/end_tiles",
+    "sounds": {
+      "break": "minecraft:block.stone.break",
+      "step": "minecraft:block.stone.step",
+      "place": "minecraft:block.stone.place",
+      "hit": "minecraft:block.stone.hit",
+      "fall": "minecraft:block.stone.fall"
+    }
+  },
+  "blockModelType": "full_block"
+}

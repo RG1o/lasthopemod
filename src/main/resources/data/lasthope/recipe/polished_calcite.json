@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": "minecraft:calcite"
+  },
+  "result": {
+    "id": "lasthope:polished_calcite",
+    "count": 4
+  }
+}

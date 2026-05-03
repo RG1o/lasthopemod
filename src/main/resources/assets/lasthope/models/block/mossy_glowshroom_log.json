@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "lasthope:block/mossy_glowshroom_log_top",
+    "side": "lasthope:block/mossy_glowshroom_log"
+  }
+}

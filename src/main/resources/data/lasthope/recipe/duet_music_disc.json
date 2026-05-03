@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "S": "minecraft:stone",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    " S ",
+    "SIS",
+    " S "
+  ],
+  "result": {
+    "id": "lasthope:duet_music_disc",
+    "count": 1
+  }
+}

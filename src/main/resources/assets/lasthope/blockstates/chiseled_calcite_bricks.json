@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "lasthope:block/chiseled_calcite_bricks",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "lasthope:block/chiseled_calcite_bricks"
+    },
+    "axis=z": {
+      "model": "lasthope:block/chiseled_calcite_bricks",
+      "x": 90
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_top",
+  "textures": {
+    "top": "lasthope:block/chiseled_calcite_top",
+    "side": "lasthope:block/chiseled_calcite"
+  }
+}

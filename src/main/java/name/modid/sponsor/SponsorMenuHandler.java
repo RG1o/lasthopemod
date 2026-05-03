@@ -1,6 +1,5 @@
 package name.modid.sponsor;
 
-
 import name.modid.LastHope;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -21,10 +20,7 @@ import java.util.*;
 
 public class SponsorMenuHandler {
 
-    // Гравці з відкритим sponsor menu
-    private static final Set<UUID> OPEN_MENUS = new HashSet<>();
-
-    // Мапа: слот -> команда яка виконується при кліку
+    private static final Set<UUID>          OPEN_MENUS    = new HashSet<>();
     private static final Map<Integer, String> SLOT_COMMANDS = new LinkedHashMap<>();
 
     static {
@@ -32,7 +28,7 @@ public class SponsorMenuHandler {
         SLOT_COMMANDS.put(3,  "/trimTrail");
         SLOT_COMMANDS.put(5,  "/hat help");
         SLOT_COMMANDS.put(7,  "/growth help");
-        SLOT_COMMANDS.put(10, "/nick select");
+        // слот 10 — ендер мішечок, обробляється окремо
         SLOT_COMMANDS.put(12, "/patch select");
         SLOT_COMMANDS.put(14, "/deathanim select");
         SLOT_COMMANDS.put(22, "/sponsor info");
@@ -43,22 +39,23 @@ public class SponsorMenuHandler {
     }
 
     public static void handleClick(ServerPlayer player, int slot) {
-        // Закриваємо меню при будь-якому кліку
         OPEN_MENUS.remove(player.getUUID());
         player.closeContainer();
 
-        String command = SLOT_COMMANDS.get(slot);
+        if (slot == 10) {
+            giveEnderPouch(player);
+            return;
+        }
+
         if (slot == 16) {
             giveSpecialItem(player);
-            return; // Виходимо, щоб не намагатися виконати команду "/sponsor get_special_item"
+            return;
         }
-        if (command == null) return; // клік по філлеру — просто закриваємо
 
-        // Підказуємо команду в чат (SUGGEST) або виконуємо одразу
-        // Для команд без аргументів — виконуємо одразу
-        // Для команд з аргументами — підказуємо
-        if (command.endsWith(" ") || needsArgs(command)) {
-            // Відправляємо підказку в чат через системне повідомлення з clickEvent
+        String command = SLOT_COMMANDS.get(slot);
+        if (command == null) return;
+
+        if (needsArgs(command)) {
             player.sendSystemMessage(
                     Component.empty()
                             .append(Component.literal("§7Введи: "))
@@ -72,6 +69,7 @@ public class SponsorMenuHandler {
                             .append(Component.literal("§7 (клікни щоб вставити)"))
             );
         }
+
         if (player.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
             serverLevel.getServer().getCommands().performPrefixedCommand(
                     player.createCommandSourceStack(),
@@ -80,6 +78,27 @@ public class SponsorMenuHandler {
         }
     }
 
+    // ── Ендер мішечок ────────────────────────────────────────────────────────
+
+    private static void giveEnderPouch(ServerPlayer player) {
+        String name = player.getName().getString();
+
+        if (LastHope.CONFIG.hasClaimedPouch(name)) {
+            player.sendSystemMessage(Component.literal("§cВи вже отримали свій ендер мішечок!"));
+            return;
+        }
+
+        ItemStack pouch = EnderPouchItem.createFor(player);
+
+        if (player.getInventory().add(pouch)) {
+            LastHope.CONFIG.setClaimedPouch(name);
+            player.sendSystemMessage(Component.literal("§aВи отримали свій ендер мішечок!"));
+        } else {
+            player.sendSystemMessage(Component.literal("§cУ вас немає місця в інвентарі!"));
+        }
+    }
+
+    // ── Спеціальний айтем ────────────────────────────────────────────────────
 
     private static void giveSpecialItem(ServerPlayer player) {
         String name = player.getName().getString();
@@ -113,10 +132,10 @@ public class SponsorMenuHandler {
         }
     }
 
+    // ── Відкриття меню ───────────────────────────────────────────────────────
 
     public static void open(ServerPlayer player) {
         OPEN_MENUS.add(player.getUUID());
-
         player.openMenu(new SimpleMenuProvider(
                 (id, playerInv, p) -> {
                     ChestMenu menu = ChestMenu.threeRows(id, playerInv);
@@ -128,9 +147,8 @@ public class SponsorMenuHandler {
     }
 
     private static boolean needsArgs(String command) {
-        return command.contains("/trail") || command.contains("/nick")
-                || command.contains("/growth") || command.contains("/patch")
-                || command.contains("/deathanim");
+        return command.contains("/trail") || command.contains("/growth")
+                || command.contains("/patch") || command.contains("/deathanim");
     }
 
     private static void fillMenu(ChestMenu menu) {
@@ -140,17 +158,16 @@ public class SponsorMenuHandler {
                 "§7Залишай частинки за собою",
                 "§7під час руху.",
                 "",
-                "§eКоманда: §b/trail <ефект> <щільність>",
-                "§7Ефекти: flame, soul, heart, glow...",
+                "§eКоманда: §b/trail select",
                 "§7Вимкнути: §b/trail off",
                 "",
-                "§aКлікни щоб відкрити команду"
+                "§aКлікни щоб відкрити меню"
         );
 
         setSlot(menu, 3,
                 Items.ELYTRA, "§d✦ Слід тріму (Elytra)",
                 "§7При польоті на ельтрі залишаєш",
-                "§7слід із блоків за кольором тріму.",
+                "§7слід із частинок за кольором тріму.",
                 "",
                 "§eКоманда: §b/trimTrail",
                 "§7(перемикач вкл/викл)",
@@ -179,14 +196,11 @@ public class SponsorMenuHandler {
         );
 
         setSlot(menu, 10,
-                Items.NAME_TAG, "§6✦ Кольоровий нік",
-                "§7Встанови кольоровий нікнейм.",
-                "§7Підтримує HEX (#FF0000) та §-коди.",
+                Items.ENDER_CHEST, "§5✦ Ендер мішечок",
+                "§7Відкрий свою ендерскриньку",
+                "§7прямо з меню, де завгодно.",
                 "",
-                "§eКоманда: §b/nick <текст>",
-                "§7Скинути: §b/nick reset",
-                "",
-                "§aКлікни щоб відкрити команду"
+                "§aКлікни щоб відкрити"
         );
 
         setSlot(menu, 12,
@@ -194,11 +208,11 @@ public class SponsorMenuHandler {
                 "§7Маленька тваринка, що літає",
                 "§7біля твого плеча.",
                 "",
-                "§eКоманда: §b/patch <тип>",
-                "§7Типи: §bcat§7, §bdog§7, §baxolotl",
-                "§7Вимкнути: §b/patch none",
+                "§eКоманда: §b/patch select",
+                "§7Типи: §bcat§7, §bdog§7, §baxolotl§7, §bskull",
+                "§7Вимкнути: §b/patch off",
                 "",
-                "§aКлікни щоб відкрити команду"
+                "§aКлікни щоб відкрити меню"
         );
 
         setSlot(menu, 14,
@@ -217,8 +231,8 @@ public class SponsorMenuHandler {
                 "§7Отримай свій унікальний спонсорський",
                 "§7предмет. Доступно лише §e1 раз§7!",
                 "",
-                "§c⚠ Увага: §7Предмет прив'язаний до вас.");
-
+                "§c⚠ Увага: §7Предмет прив'язаний до вас."
+        );
 
         setSlot(menu, 22,
                 Items.COMPASS, "§f✦ Моя спонсорка",
@@ -229,27 +243,24 @@ public class SponsorMenuHandler {
                 "§aКлікни щоб переглянути"
         );
 
-
         // Філлер
         ItemStack filler = new ItemStack(Items.GRAY_STAINED_GLASS_PANE);
-        filler.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, Component.literal(""));
+        filler.set(DataComponents.CUSTOM_NAME, Component.literal(""));
         for (int i = 0; i < 27; i++) {
-            if (menu.getContainer().getItem(i).isEmpty()) {
+            if (menu.getContainer().getItem(i).isEmpty())
                 menu.getContainer().setItem(i, filler.copy());
-            }
         }
     }
 
-    private static void setSlot(ChestMenu menu, int slot, net.minecraft.world.item.Item icon,
+    private static void setSlot(ChestMenu menu, int slot, Item icon,
                                 String name, String... loreLines) {
         ItemStack stack = new ItemStack(icon);
-        stack.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME,
-                Component.literal(name));
-        stack.set(net.minecraft.core.component.DataComponents.LORE,
+        stack.set(DataComponents.CUSTOM_NAME, Component.literal(name));
+        stack.set(DataComponents.LORE,
                 new net.minecraft.world.item.component.ItemLore(
                         Arrays.stream(loreLines)
                                 .map(Component::literal)
-                                .map(c -> (net.minecraft.network.chat.Component) c)
+                                .map(c -> (Component) c)
                                 .toList()
                 ));
         menu.getContainer().setItem(slot, stack);

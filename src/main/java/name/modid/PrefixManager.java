@@ -17,23 +17,37 @@ public class PrefixManager {
                 String uuid = player.getUUID().toString();
                 String role = LastHope.CONFIG.playerRoles.getOrDefault(uuid, "player");
                 applyRole(player, role);
-
-                // Спонсор при заході
                 LastHope.SPONSOR_MANAGER.onPlayerJoin(player);
             }
         });
     }
 
+    // Числовий пріоритет: менше число = вище в табі (алфавітне сортування "0" < "1" < ...)
+    private static String getTeamPriority(String role) {
+        return switch (role.toLowerCase()) {
+            case "vlasnik"       -> "0";
+            case "admin"         -> "1";
+            case "scrnarist"     -> "2";
+            case "streamer"      -> "3";
+            case "sponsor"       -> "4";
+            case "status_stream" -> "5";
+            case "status_record" -> "6";
+            default              -> "9"; // "player" — найнижче
+        };
+    }
+
     public static void applyRole(ServerPlayer player, String role) {
         MinecraftServer server = player.level().getServer();
         Scoreboard scoreboard = server.getScoreboard();
-        String teamName = "role_" + role;
+
+        // Назва команди з пріоритетом: "0_role_vlasnik", "9_role_player" тощо
+        String teamName = getTeamPriority(role) + "_role_" + role;
 
         PlayerTeam team = scoreboard.getPlayerTeam(teamName);
         if (team == null) {
             team = scoreboard.addPlayerTeam(teamName);
         }
-        setupTeam(team, role); // ← завжди оновлюємо, не тільки при створенні
+        setupTeam(team, role);
 
         scoreboard.addPlayerToTeam(player.getScoreboardName(), team);
     }
@@ -42,17 +56,16 @@ public class PrefixManager {
         MinecraftServer server = player.level().getServer();
         Scoreboard scoreboard = server.getScoreboard();
         scoreboard.removePlayerFromTeam(player.getScoreboardName());
-        applyRole(player, "player"); // ← ставимо дефолтну
+        applyRole(player, "player");
     }
 
     private static void setupTeam(PlayerTeam team, String role) {
-        team.setNameTagVisibility(Team.Visibility.NEVER); // ховаємо нік над головою
+        team.setNameTagVisibility(Team.Visibility.NEVER);
 
         switch (role.toLowerCase()) {
             case "admin" -> {
                 team.setPlayerPrefix(Component.literal("\u03A3 ").withStyle(ChatFormatting.WHITE));
                 team.setColor(ChatFormatting.WHITE);
-
             }
             case "streamer" -> {
                 team.setPlayerPrefix(Component.literal("\u00A9 ").withStyle(ChatFormatting.WHITE));
@@ -70,18 +83,14 @@ public class PrefixManager {
                 team.setPlayerPrefix(Component.literal("\u06DE ").withStyle(ChatFormatting.WHITE));
                 team.setColor(ChatFormatting.WHITE);
             }
-            // --- ДОДАЄМО НОВІ ТИМЧАСОВІ СТАТУСИ ---
             case "status_stream" -> {
-                // Замініть \u25B6 на ваш символ стріму
                 team.setPlayerPrefix(Component.literal("\u24E3 ").withStyle(ChatFormatting.WHITE));
                 team.setColor(ChatFormatting.WHITE);
             }
             case "status_record" -> {
-                // Замініть \u23FA на ваш символ запису
                 team.setPlayerPrefix(Component.literal("\u24E8 ").withStyle(ChatFormatting.WHITE));
                 team.setColor(ChatFormatting.WHITE);
             }
-            // --------------------------------------
             default -> {
                 team.setPlayerPrefix(Component.literal("\u03BF ").withStyle(ChatFormatting.WHITE));
                 team.setColor(ChatFormatting.WHITE);

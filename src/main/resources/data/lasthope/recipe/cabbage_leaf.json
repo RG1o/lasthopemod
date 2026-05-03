@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-   "lasthope:cabbage"
+    "lasthope:cabbage"
   ],
   "result": {
     "id": "lasthope:cabbage_leaf",

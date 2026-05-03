@@ -1,6 +1,7 @@
 package name.modid;
 
 
+import eu.pb4.polymer.core.api.entity.PolymerEntityUtils;
 import eu.pb4.polymer.resourcepack.api.PolymerResourcePackUtils;
 import name.modid.binding.RopeBindingLogic;
 import name.modid.block.*;
@@ -8,16 +9,40 @@ import name.modid.command.FoodLimitCommand;
 import name.modid.command.MediaCommand;
 import name.modid.command.MusicDiscCommand;
 import name.modid.craft.CauldronCrafting;
+import name.modid.craft.TrimRemoveCrafting;
 //import name.modid.entity.SulferCubeEntity;
+//import name.modid.entity.DragonflyEntity;
+import name.modid.entity.passive.Butterfly;
+import name.modid.poution.CustomPotions;
 import name.modid.item.*;
+
+import name.modid.snow.PlayerSnowTracker;
+import name.modid.snow.SnowMeltCommand;
+import name.modid.snow.SnowMeltHandler;
 import name.modid.sponsor.*;
+import name.modid.trade.FarmerTrades;
 import name.modid.trim.TrimRegistry;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricEntityTypeBuilder;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.SpawnPlacementTypes;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 //import name.modid.ModEntities;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.Heightmap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -29,11 +54,11 @@ public class LastHope implements ModInitializer {
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 
-
     public static ModConfig CONFIG;
     public static SponsorManager SPONSOR_MANAGER;
 
     public static EntityType<TomatoProjectile> TOMATO_PROJECTILE;
+    public static EntityType<Butterfly> BUTTERFLY;
 //    public static EntityType<SulferCubeEntity> SULFER_CUBE;
 
 
@@ -43,6 +68,9 @@ public class LastHope implements ModInitializer {
 
     public static Item BOXWITHRADIOITEM;
 
+    public static Item PLANSHET;
+    public static Item BUTTERFLY_SPAWN;
+    public static Item ENDER_POUCH;
     public static Item COMPOSITE;
     public static Item INSPECT_STICK;
     public static Item COMPRESSED_PAPER;
@@ -81,8 +109,11 @@ public class LastHope implements ModInitializer {
     public static Item CABBAGE_ROLLS;
     public static Item RICE_ITEM;
     public static Item RICE_PANICLE_ITEM;
+    public static Item DUET_MUSIC_DISK;
 
     public static Block RICE_CROP_BLOCK;
+
+
 
     public static Block BEER_CUP_BLOCK;
     public static Block FIRE_PLATE_BLOCK;
@@ -90,6 +121,8 @@ public class LastHope implements ModInitializer {
     public static Block PAPER_STACK_BLOCK;
     public static Block OLD_COMPUTER_BLOCK;
     public static Block OLD_CAMERA_BLOCK;
+    public static Block POLISHED_CALCITE_BLOCK;
+
 
     @Override
     public void onInitialize() {
@@ -142,13 +175,17 @@ public class LastHope implements ModInitializer {
         PAPER_STACK_ITEM = PaperStackItem.register();
         BEER_CUP_ITEM = BeerCupItem.register();
         BOXWITHRADIOITEM = BoxWithRadioItem.register();
-//        PRISMARINE_IGOT_ITEM  = PrismarineIngotItem.register();
+//      PRISMARINE_IGOT_ITEM  = PrismarineIngotItem.register();
+        DUET_MUSIC_DISK = DuetMusicDiscItem.register();
         CABBAGE_ROLLS       = CabbageRollsItem.register();
 //      MUSIC_DISK_PRISMARINE =  PrismarineMusicDiscItem.register();
         TRIM_MUSIC_DISK = TrimMusicDiscItem.register();
+        BUTTERFLY_SPAWN = ButterflySpawnItem.register();
+        PLANSHET = PlanshetItem.register();
 
 
         // Реєстрація блоків
+//        CALCITE_SLAB_BLOCK = CalciteSlabBlock.register();
         RADIO_BLOCK        =  RadioBlock.register();
         FIRE_PLATE_BLOCK   =  FirePlateBlock.register();
         COOKIE_JAR_BLOCK   =  CookieJarBlock.register();
@@ -158,7 +195,16 @@ public class LastHope implements ModInitializer {
         BEER_CUP_BLOCK     =  BeerCupBlock.register();
 
         // Моби
+        BUTTERFLY = Butterfly.register();
+        PolymerEntityUtils.registerType(BUTTERFLY);
+        BiomeModifications.addSpawn(
+                BiomeSelectors.foundInOverworld(),
+                MobCategory.AMBIENT,
+                BUTTERFLY,
+                10, 4, 9
+        );
 //        SULFER_CUBE = SulferCubeEntity.register();
+//          DragonflyEntity.register();
 
 //         СПОНСОР
         SPONSOR_MANAGER = new SponsorManager();
@@ -181,8 +227,7 @@ public class LastHope implements ModInitializer {
         SponsorCommand.register();
         GrowthCommand.register();
         TrailManager.register();
-        NickManager.register();
-//        name.modid.generator.RiceGenerator.init();
+        ENDER_POUCH = EnderPouchItem.register();
         MOB_TRAP_ITEM = MobTrapItem.register();
 
 
@@ -195,9 +240,12 @@ public class LastHope implements ModInitializer {
         // Томатова Клякса
         TomatoSplatManager.register();
 
+        //Трейд з жителями
+        FarmerTrades.register();
 
         // Інтерактивний крафт тіста
         CauldronCrafting.register();
+        TrimRemoveCrafting.register();
 
         // Зміна станів стрім/запис
         MediaCommand.register();
@@ -217,6 +265,9 @@ public class LastHope implements ModInitializer {
         // Інспект паличка
         InspectStick.register();
 
+        // Нові поушени
+        CustomPotions.register();
+
         // реєстрація ресурсу
         TrimRegistry.register();
 
@@ -225,12 +276,43 @@ public class LastHope implements ModInitializer {
 
         MusicDiscCommand.register();
         FoodLimitCommand.register();
+//        JukeboxSoundManager.register();
+
+        // танення снігу
+        ServerTickEvents.END_WORLD_TICK.register(new SnowMeltHandler());
+
+        // команди
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
+            SnowMeltCommand.register(dispatcher);
+        });
 
         CompassHud.register();
 
+
+
+        // відстеження розміщення снігу гравцем
+        UseBlockCallback.EVENT.register((player, world, hand, hitResult) -> {
+            if (world.isClientSide()) return InteractionResult.PASS;
+
+            if (player.getItemInHand(hand).is(Items.SNOW)) {
+                BlockPos placed = hitResult.getBlockPos().relative(hitResult.getDirection());
+                if (world.getBlockState(placed).is(Blocks.SNOW)) {
+                    PlayerSnowTracker.markPlaced(placed);
+                }
+            }
+            return InteractionResult.PASS;
+        });
+
+        // відстеження ламання снігу гравцем
+        PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, entity) -> {
+            if (state.is(Blocks.SNOW)) {
+                PlayerSnowTracker.remove(pos);
+            }
+        });
+
+        // Реєстрація Creative таба (видно через /polymer creative)
+        LastHopeItemGroup.register();
     }
-
-
 
     private void registerResourcePack() {
         PolymerResourcePackUtils.RESOURCE_PACK_CREATION_EVENT.register(builder -> {

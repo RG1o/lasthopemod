@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/templates/mushroom",
+  "textures": {
+    "cross": "minecraft:block/brown_mushroom",
+	"side": "minecraft:block/brown_mushroom_side"
+  }
+}

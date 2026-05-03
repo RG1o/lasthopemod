@@ -1,0 +1,11 @@
+{
+  "sound_event": {
+    "sound_id": "lasthope:duet_music_disc"
+  },
+  "description": {
+    "translate": "jukebox_song.lasthope.duet_music_disc.desc"
+  },
+  "length_in_seconds": 135.0,
+  "comparator_output": 10,
+  "range": 64
+}

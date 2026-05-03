@@ -1,0 +1,34 @@
+{
+  "id": "lasthope:chiseled_calcite",
+  "behaviour": {
+    "axis": {}
+  },
+  "blockResource": {
+    "models": {
+      "axis=y": "lasthope:block/chiseled_calcite",
+      "axis=x": "lasthope:block/chiseled_calcite",
+      "axis=z": "lasthope:block/chiseled_calcite"
+    }
+  },
+  "itemResource": {
+    "models": {
+      "default": "lasthope:block/chiseled_calcite"
+    }
+  },
+  "properties": {
+    "blockBase": "minecraft:calcite",
+    "destroyTime": 1.5,
+    "explosionResistance": 1.5,
+    "requiresTool": true,
+    "lightEmission": 0,
+    "lootTable": "lasthope:blocks/chiseled_calcite",
+    "sounds": {
+      "break": "minecraft:block.calcite.break",
+      "step": "minecraft:block.calcite.step",
+      "place": "minecraft:block.calcite.place",
+      "hit": "minecraft:block.calcite.hit",
+      "fall": "minecraft:block.calcite.fall"
+    }
+  },
+  "blockModelType": "full_block"
+}

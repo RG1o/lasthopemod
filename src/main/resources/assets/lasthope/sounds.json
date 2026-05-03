@@ -1,1 +1,29 @@
-{"music_disc.prismarin":{"sounds":[{"name":"lasthope:music_disc/moldova","stream":true},{"name":"lasthope:music_disc/moldova","stream":true}]},"trim_musik_disc":{"sounds":[{"name":"lasthope:music_disc/undead-t_en_m","stream":true},{"name":"lasthope:music_disc/undead-t_en_m","stream":true}]}}
+{
+  "music_disc_prismarin": {
+    "sounds": [
+      { "name": "lasthope:music_disc/moldova", "stream": true }
+    ]
+  },
+  "trim_musik_disc": {
+    "sounds": [
+      { "name": "lasthope:music_disc/undead-t_en_m", "stream": true }
+    ]
+  },
+  "duet_music_disc": {
+    "sounds": [
+      { "name": "lasthope:music_disc/duet", "stream": true }
+    ]
+  },
+  "entity.dragonfly.death": {
+    "sounds": [{ "name": "entity.bee.death", "type": "event" }],
+    "subtitle": "subtitles.lasthope.entity.dragonfly.death"
+  },
+  "entity.dragonfly.hurt": {
+    "sounds": [{ "name": "entity.bee.hurt", "type": "event" }],
+    "subtitle": "subtitles.lasthope.entity.dragonfly.hurt"
+  },
+  "entity.dragonfly.idle": {
+    "sounds": [{ "name": "entity.bee.loop", "type": "event" }],
+    "subtitle": "subtitles.lasthope.entity.dragonfly.idle"
+  }
+}

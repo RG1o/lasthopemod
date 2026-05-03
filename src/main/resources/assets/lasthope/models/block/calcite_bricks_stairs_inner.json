@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "lasthope:block/calcite_bricks",
+    "top": "lasthope:block/calcite_bricks",
+    "side": "lasthope:block/calcite_bricks"
+  }
+}

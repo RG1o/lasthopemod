@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB"
+  ],
+  "key": {
+    "B": "lasthope:calcite_bricks"
+  },
+  "result": {
+    "id": "lasthope:calcite_bricks_slab",
+    "count": 6
+  }
+}

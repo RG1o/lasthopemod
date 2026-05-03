@@ -1,0 +1,386 @@
+{
+  "entity.player.breath": {
+    "sounds": [
+      { "name": "AmbientSounds6/rizz", "weight": 16, "stream": true, "volume": 1.1, "attenuation_distance": 16 }
+    ],
+    "replace": "true"
+  },
+  "ambient.underwater.loop.additions.ultra_rare": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/whale/whale1", "weight": 2, "stream": true, "volume": 1, "attenuation_distance": 14 },
+      { "name": "AmbientSounds6/animals/whale/whale2", "weight": 4, "stream": false, "volume": 1, "attenuation_distance": 14 },
+      { "name": "AmbientSounds6/animals/whale/whale3", "weight": 3, "stream": false, "volume": 1, "attenuation_distance": 14 }
+    ],
+    "replace": "false"
+  },
+  "block.grass.step": {
+    "sounds": [
+      {"name": "step/grass1", "weight": 14, "volume": 1.0},
+      {"name": "step/grass2", "weight": 14, "volume": 1.0},
+      {"name": "step/grass3", "weight": 14, "volume": 1.0},
+      {"name": "step/grass4", "weight": 14, "volume": 1.0},
+      {"name": "step/grass5", "weight": 14, "volume": 1.0},
+      {"name": "step/grass6", "weight": 14, "volume": 1.0},
+	  {"name": "AmbientSounds6/wind/wind-in-leaves", "weight": 2, "stream": false, "volume": 1.4, "pitch": 1.05, "attenuation_distance": 16 },
+      {"name": "AmbientSounds6/animals/crow/crow5", "weight": 1, "volume": 0.25},
+      {"name": "AmbientSounds6/animals/bird/bird-ambience1", "weight": 5, "volume": 0.2},
+      {"name": "AmbientSounds6/animals/bird/bird-ambience2", "weight": 5, "volume": 0.2},
+      {"name": "AmbientSounds6/animals/owl/owl6", "weight": 6, "volume": 0.2},
+      {"name": "AmbientSounds6/animals/dove/mouring_dove1", "weight": 3, "volume": 0.5},
+      {"name": "AmbientSounds6/animals/cricket/cricket1", "weight": 4, "volume": 0.25}
+    ],
+    "replace": false,
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.gravel.step": {
+    "sounds": [
+      {"name": "step/gravel1", "weight": 14, "volume": 1.0},
+      {"name": "step/gravel2", "weight": 14, "volume": 1.0},
+      {"name": "step/gravel3", "weight": 14, "volume": 1.0},
+      {"name": "step/gravel4", "weight": 14, "volume": 1.0},
+      {"name": "step/gravel5", "weight": 14, "volume": 1.0},
+      {"name": "step/gravel6", "weight": 14, "volume": 1.0},
+	  { "name": "AmbientSounds6/wind/light-wind2", "weight": 3, "stream": true, "volume": 1.4, "pitch": 1, "attenuation_distance": 16 },
+      {"name": "AmbientSounds6/animals/crow/crow8", "weight": 3, "volume": 0.25},
+      {"name": "AmbientSounds6/animals/owl/owl3", "weight": 2, "volume": 0.2},
+      {"name": "AmbientSounds6/animals/wolf/wolf1", "weight": 2, "volume": 0.25},
+      {"name": "AmbientSounds6/animals/cricket/cricket3", "weight": 2, "volume": 0.25}
+    ],
+    "replace": false,
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.sand.step": {
+    "sounds": [
+      {"name": "step/sand1", "weight": 14, "volume": 1.0},
+      {"name": "step/sand2", "weight": 14, "volume": 1.0},
+      {"name": "step/sand3", "weight": 14, "volume": 1.0},
+      {"name": "step/sand4", "weight": 14, "volume": 1.0},
+      {"name": "step/sand5", "weight": 14, "volume": 1.0},
+      {"name": "step/sand6", "weight": 14, "volume": 1.0},
+	  {"name": "AmbientSounds6/wind/mesa", "weight": 1, "volume": 0.3},
+      {"name": "AmbientSounds6/animals/crow/crow5", "weight": 1, "volume": 0.25},
+      {"name": "AmbientSounds6/animals/crow/crow1", "weight": 1, "volume": 0.2},
+      {"name": "AmbientSounds6/animals/cicadas/cicadas-desert", "weight": 1, "volume": 0.3},
+      {"name": "AmbientSounds6/animals/cricket/cricket3", "weight": 1, "volume": 0.25}
+    ],
+    "replace": false,
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.snow.step": {
+    "sounds": [
+      {"name": "step/snow1", "weight": 14, "volume": 1.0},
+      {"name": "step/snow2", "weight": 14, "volume": 1.0},
+      {"name": "step/snow3", "weight": 14, "volume": 1.0},
+      {"name": "step/snow4", "weight": 14, "volume": 1.0},
+      {"name": "step/snow5", "weight": 14, "volume": 1.0},
+      {"name": "step/snow6", "weight": 14, "volume": 1.0},
+      {"name": "AmbientSounds6/animals/crow/crow8", "weight": 3, "volume": 0.25},
+      {"name": "AmbientSounds6/animals/owl/owl3", "weight": 1, "volume": 0.2},
+      {"name": "AmbientSounds6/animals/wolf/wolf1", "weight": 2, "volume": 0.25},
+      {"name": "AmbientSounds6/animals/bird/bird-ambience-spooky", "weight": 3, "volume": 0.3}
+    ],
+    "replace": false,
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.deepslate.step": {
+    "sounds": [
+      {"name": "block/deepslate/step1", "weight": 14, "volume": 1.0},
+      {"name": "block/deepslate/step2", "weight": 14, "volume": 1.0},
+      {"name": "block/deepslate/step3", "weight": 14, "volume": 1.0},
+      {"name": "block/deepslate/step4", "weight": 14, "volume": 1.0},
+      {"name": "block/deepslate/step5", "weight": 14, "volume": 1.0},
+      {"name": "block/deepslate/step6", "weight": 14, "volume": 1.0},
+      {"name": "AmbientSounds6/cave/cave1", "weight": 2, "volume": 0.5},
+      {"name": "AmbientSounds6/cave/cave2", "weight": 1, "volume": 0.5}
+    ],
+    "replace": true,
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.driptstone.step": {
+    "sounds": [
+      {"name": "block/dripstone/step1", "weight": 14, "volume": 1.0},
+      {"name": "block/dripstone/step2", "weight": 14, "volume": 1.0},
+      {"name": "block/dripstone/step3", "weight": 14, "volume": 1.0},
+      {"name": "block/dripstone/step4", "weight": 14, "volume": 1.0},
+      {"name": "block/dripstone/step5", "weight": 14, "volume": 1.0},
+      {"name": "block/dripstone/step6", "weight": 14, "volume": 1.0},
+      {"name": "AmbientSounds6/cave/cave-water1", "weight": 1, "volume": 0.5},
+      {"name": "AmbientSounds6/cave/cave-water2", "weight": 2, "volume": 0.5}
+    ],
+    "replace": true,
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.stone.step": {
+    "sounds": [
+      {"name": "step/stone1", "weight": 14, "volume": 1.0},
+      {"name": "step/stone2", "weight": 14, "volume": 1.0},
+      {"name": "step/stone3", "weight": 14, "volume": 1.0},
+      {"name": "step/stone4", "weight": 14, "volume": 1.0},
+      {"name": "step/stone5", "weight": 14, "volume": 1.0},
+      {"name": "step/stone6", "weight": 14, "volume": 1.0},
+      {"name": "AmbientSounds6/cave/cave-large1", "weight": 1, "volume": 0.25},
+      {"name": "AmbientSounds6/cave/cave-large2", "weight": 1, "volume": 0.25}
+    ],
+    "replace": true,
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "block.sculk.step": {
+    "sounds": [
+      {"name": "AmbientSounds6/cave/cave-large1", "weight": 3, "stream": true, "volume": 1.4, "pitch": 0.7, "attenuation_distance": 16},
+      {"name": "AmbientSounds6/cave/cave-large2", "weight": 1, "stream": true, "volume": 1.4, "pitch": 0.7, "attenuation_distance": 16},
+      {"name": "AmbientSounds6/cave/deep-dark", "weight": 3, "stream": true, "volume": 1.4, "pitch": 0.7, "attenuation_distance": 16}
+    ],
+    "replace": false,
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.sniffer.idle": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-huge1", "weight": 1, "stream": true, "volume": 0.5, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-huge2", "weight": 1, "stream": true, "volume": 0.4, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/wind/light-wind", "weight": 10, "stream": true, "volume": 0.8, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-huge3", "weight": 1, "stream": true, "volume": 0.6, "attenuation_distance": 16 }
+    ],
+    "replace": "false"
+  },
+  "entity.dolphin.ambient": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/seagull/seagull-long", "weight": 2, "stream": true, "volume": 0.25, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/water/ocean", "weight": 1, "stream": true, "volume": 1.4, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/water/beach", "weight": 3, "stream": true, "volume": 0.6, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/wind/wind", "weight": 10, "stream": true, "volume": 2.0, "pitch": 0.9, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/water/beach2", "weight": 2, "stream": true, "volume": 0.5, "attenuation_distance": 16 }
+    ],
+    "replace": "false"
+  },
+  "entity.parrot.ambient": {
+    "sounds": [
+      { "name": "mob/parrot/idle1", "weight": 6 },
+      { "name": "mob/parrot/idle2", "weight": 6 },
+      { "name": "mob/parrot/idle3", "weight": 6 },
+      { "name": "mob/parrot/idle4", "weight": 6 },
+      { "name": "mob/parrot/idle5", "weight": 6 },
+      { "name": "mob/parrot/idle6", "weight": 6 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-jungle", "weight": 1, "stream": true, "volume": 0.8, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-jungle2", "weight": 1, "stream": true, "volume": 0.4, "attenuation_distance": 16 }
+    ],
+    "replace": "true"
+  },
+  "entity.parrot.fly": {
+    "sounds": [
+      { "name": "mob/parrot/fly1", "weight": 6 },
+      { "name": "mob/parrot/fly2", "weight": 6 },
+      { "name": "mob/parrot/fly3", "weight": 6 },
+      { "name": "mob/parrot/fly4", "weight": 6 },
+      { "name": "mob/parrot/fly5", "weight": 6 },
+      { "name": "mob/parrot/fly6", "weight": 6 },
+      { "name": "mob/parrot/fly7", "weight": 6 },
+      { "name": "mob/parrot/fly8", "weight": 6 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-jungle", "weight": 3, "stream": true, "volume": 1, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-jungle2", "weight": 2, "stream": true, "volume": 1.4, "attenuation_distance": 16 }
+    ],
+    "replace": "true"
+  },
+  "entity.bee.loop": {
+    "sounds": [
+      { "name": "mob/bee/loop1", "weight": 6 },
+      { "name": "mob/bee/loop2", "weight": 6 },
+      { "name": "mob/bee/loop3", "weight": 6 },
+      { "name": "mob/bee/loop4", "weight": 6 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-warm", "weight": 2, "stream": true, "volume": 1, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/cicadas/cicadas", "weight": 1, "stream": true, "volume": 0.7, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-warm2", "weight": 1, "stream": true, "volume": 1.1, "attenuation_distance": 16 }
+    ],
+    "replace": "false"
+  },
+  "entity.cod.ambient": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/seagull/seagull-long", "weight": 2, "stream": true, "volume": 1, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/wind/light-wind3", "weight": 9, "stream": true, "volume": 2.0, "pitch": 1.3, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/water/ocean", "weight": 4, "stream": true, "volume": 1.2, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/water/beach", "weight": 4, "stream": true, "volume": 0.9, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/water/beach2", "weight": 3, "stream": true, "volume": 0.8, "attenuation_distance": 16 }
+    ],
+    "replace": "false"
+  },
+  "entity.panda.ambient": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/cricket/cricket-jungle", "weight": 3, "stream": true, "volume": 1, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/wind/light-wind2", "weight": 12, "stream": true, "volume": 2.0, "pitch": 1.3, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/cricket/cricket-jungle-night", "weight": 2, "stream": true, "volume": 1, "attenuation_distance": 16 }
+    ],
+    "replace": "false"
+  },
+  "entity.salmon.ambient": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/seagull/seagull-long", "weight": 1, "stream": true, "volume": 1, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/water/ocean", "weight": 2, "stream": true, "volume": 0.9, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/wind/heavy-wind", "weight": 3, "stream": true, "volume": 2.0, "pitch": 1.1, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/water/beach", "weight": 1, "stream": true, "volume": 1, "attenuation_distance": 16 }
+    ],
+    "replace": "false"
+  },
+  "block.water.ambient": {
+    "sounds": [
+      { "name": "AmbientSounds6/water/ocean", "weight": 2, "stream": true, "volume": 2.0, "pitch": 1.1, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/water/beach", "weight": 1, "stream": true, "volume": 0.65, "attenuation_distance": 16 }
+    ],
+    "replace": "true"
+  },
+  "entity.tropical_fish.ambient": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/seagull/seagull-long", "weight": 1, "stream": true, "volume": 1, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/water/ocean", "weight": 1, "stream": true, "volume": 1.6, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/seagull/seagull1", "weight": 2, "volume": 1 },
+      { "name": "AmbientSounds6/animals/seagull/seagull2", "weight": 1, "volume": 1 },
+      { "name": "AmbientSounds6/wind/wind", "weight": 12, "stream": true, "volume": 2.0, "pitch": 1.2, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/seagull/seagull3", "weight": 1, "volume": 1 },
+      { "name": "AmbientSounds6/animals/seagull/seagull4", "weight": 2, "volume": 1 },
+      { "name": "AmbientSounds6/animals/seagull/seagull5", "weight": 1, "volume": 1 },
+      { "name": "AmbientSounds6/animals/seagull/seagull6", "weight": 1, "volume": 1 },
+      { "name": "AmbientSounds6/water/beach", "weight": 1, "stream": true, "volume": 0.8, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/water/beach2", "weight": 1, "stream": true, "volume": 0.6, "attenuation_distance": 16 }
+    ],
+    "replace": "true"
+  },
+  "entity.frog.ambient": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/frog/frog1", "weight": 1, "stream": true, "volume": 0.25, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/frog/frog2", "weight": 1, "stream": true, "volume": 0.25, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/frog/frog-cave1", "weight": 1, "stream": true, "volume": 0.25, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/crow/crow8", "weight": 1, "stream": true, "volume": 0.25, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/cricket/cricket-swamp", "weight": 2, "stream": true, "volume": 0.6, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/cricket/cricket-warm-night2", "weight": 1, "stream": true, "volume": 0.25, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/cricket/cricket-warm-night", "weight": 2, "stream": true, "volume": 0.25, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-spooky", "weight": 1, "volume": 0.5 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-spooky1", "weight": 1, "volume": 0.6 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-spooky2", "weight": 1, "volume": 0.7 }
+    ],
+    "replace": "false"
+  },
+  "entity.llama.ambient": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/crow/crow8", "weight": 1, "stream": true, "volume": 0.7, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/wind/light-wind", "weight": 11, "stream": true, "volume": 1, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/wind/wind", "weight": 11, "stream": true, "volume": 0.7, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-spooky", "weight": 1, "volume": 0.5 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-spooky1", "weight": 1, "volume": 0.6 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-spooky2", "weight": 1, "volume": 0.25 }
+    ],
+    "replace": "false"
+  },
+  "entity.wolf.ambient": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/wolf/wolf1", "weight": 1, "volume": 0.5 },
+      { "name": "AmbientSounds6/animals/wolf/wolf2", "weight": 1, "volume": 0.5 },
+      { "name": "AmbientSounds6/animals/wolf/wolf3", "weight": 1, "volume": 0.5 },
+      { "name": "AmbientSounds6/animals/wolf/wolf4", "weight": 1, "volume": 0.5 },
+      { "name": "AmbientSounds6/animals/wolf/wolf5", "weight": 1, "volume": 0.5 },
+      { "name": "AmbientSounds6/animals/wolf/wolf6", "weight": 1, "volume": 0.5 },
+      { "name": "AmbientSounds6/animals/wolf/wolf7", "weight": 1, "volume": 0.5 },
+      { "name": "AmbientSounds6/animals/wolf/wolf8", "weight": 1, "volume": 0.5 },
+      { "name": "AmbientSounds6/animals/wolf/wolf9", "weight": 1, "volume": 0.5 },
+      { "name": "AmbientSounds6/animals/wolf/wolf10", "weight": 1, "volume": 0.5 }
+    ],
+    "replace": "false"
+  },
+  "entity.warden.ambient": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/special/warden", "weight": 2, "stream": true, "volume": 0.7, "attenuation_distance": 16 }
+    ],
+    "replace": "false"
+  },
+  "entity.warden.heartbeat": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/special/warden", "weight": 1, "stream": true, "volume": 0.5, "attenuation_distance": 16 }
+    ],
+    "replace": "false"
+  },
+  "entity.fox.ambient": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/crow/crow8", "weight": 2, "stream": true, "volume": 0.7, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/wind/light-wind", "weight": 10, "stream": true, "volume": 1.1, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/wind/wind", "weight": 20, "stream": true, "volume": 0.5, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-spooky", "weight": 1, "volume": 0.8 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-spooky1", "weight": 1, "volume": 0.7 },
+      { "name": "AmbientSounds6/animals/bird/bird-ambience-spooky2", "weight": 1, "volume": 0.25 }
+    ],
+    "replace": "false"
+  },
+  "entity.spider.ambient": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/cricket/cricket-night", "weight": 1, "volume": 0.8 },
+      { "name": "AmbientSounds6/animals/cricket/cricket-night2", "weight": 1, "volume": 0.7 },
+      { "name": "AmbientSounds6/animals/cricket/cricket-night3", "weight": 1, "volume": 0.7 },
+      { "name": "AmbientSounds6/animals/cricket/cricket-night4", "weight": 1, "volume": 0.7 },
+      { "name": "AmbientSounds6/animals/cricket/cricket-night5", "weight": 1, "volume": 0.25 }
+    ],
+    "replace": "false"
+  },
+  "entity.turtle.ambient_land": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/seagull/seagull-long", "weight": 2, "stream": true, "volume": 0.25, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/seagull/seagull1", "weight": 3, "volume": 0.5 },
+      { "name": "AmbientSounds6/animals/seagull/seagull2", "weight": 1, "volume": 0.25 },
+      { "name": "AmbientSounds6/wind/light-wind", "weight": 10, "stream": true, "volume": 2.0, "pitch": 1.3, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/animals/seagull/seagull3", "weight": 2, "volume": 0.25 },
+      { "name": "AmbientSounds6/animals/seagull/seagull4", "weight": 1, "volume": 0.25 },
+      { "name": "AmbientSounds6/animals/seagull/seagull5", "weight": 2, "volume": 0.27 },
+      { "name": "AmbientSounds6/animals/seagull/seagull6", "weight": 1, "volume": 0.25 },
+      { "name": "AmbientSounds6/water/beach", "weight": 10, "stream": true, "volume": 1, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/water/beach2", "weight": 10, "stream": true, "volume": 1, "attenuation_distance": 16 }
+    ],
+    "replace": "false"
+  },
+  "entity.glow_squid.ambient": {
+    "sounds": [
+      { "name": "AmbientSounds6/animals/whale/whale1", "weight": 1, "stream": true, "volume": 1.1, "attenuation_distance": 24 },
+      { "name": "AmbientSounds6/animals/whale/whale2", "weight": 1, "stream": false, "volume": 1.1, "attenuation_distance": 24 },
+      { "name": "AmbientSounds6/animals/whale/whale3", "weight": 1, "stream": false, "volume": 1.1, "attenuation_distance": 24 }
+    ],
+    "replace": "false"
+  },
+  "ambient.cave": {
+    "sounds": [
+      { "name": "AmbientSounds6/cave/cave-large1", "weight": 1, "stream": true, "volume": 1.4, "pitch": 0.7, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/cave/cave-large2", "weight": 1, "stream": true, "volume": 1.4, "pitch": 0.7, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/cave/underworld", "weight": 4, "stream": true, "volume": 1.4, "pitch": 0.7, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/cave/cave-lush", "weight": 10, "stream": true, "volume": 1.4, "pitch": 0.7, "attenuation_distance": 16 }
+    ],
+    "replace": "false"
+  },
+  "weather.rain": {
+    "sounds": [
+      { "name": "ambient/weather/rain1", "weight": 25, "volume": 0.35 },
+      { "name": "ambient/weather/rain2", "weight": 25, "volume": 0.35 },
+      { "name": "ambient/weather/rain3", "weight": 25, "volume": 0.35 },
+      { "name": "ambient/weather/rain4", "weight": 25, "volume": 0.35 },
+      { "name": "ambient/weather/rain5", "weight": 25, "volume": 0.35 },
+      { "name": "ambient/weather/rain6", "weight": 25, "volume": 0.35 },
+      { "name": "ambient/weather/rain7", "weight": 25, "volume": 0.35 },
+      { "name": "ambient/weather/rain8", "weight": 25, "volume": 0.35 },
+      { "name": "AmbientSounds6/weather/rain", "weight": 1, "stream": true, "volume": 1.4, "pitch": 0.7, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/weather/rain2", "weight": 2, "stream": true, "volume": 1.4, "pitch": 1.25, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/wind/heavy-wind", "weight": 1, "stream": true, "volume": 1.4, "pitch": 1.25, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/wind/wind-in-leaves", "weight": 1, "stream": true, "volume": 1.4, "pitch": 1, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/weather/rain3", "weight": 2, "stream": true, "volume": 1.4, "pitch": 1.25, "attenuation_distance": 16 }
+    ],
+    "replace": true,
+    "subtitle": "subtitles.weather.rain"
+  },
+  "entity.lightning_bolt.thunder": {
+    "sounds": [
+      { "name": "AmbientSounds6/weather/storm-away", "weight": 2, "stream": true, "volume": 1.4, "pitch": 1.25, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/weather/storm-close", "weight": 1, "stream": true, "volume": 1.4, "pitch": 1, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/wind/howling-wind", "weight": 1, "stream": true, "volume": 1.4, "pitch": 1.25, "attenuation_distance": 16 }
+    ],
+    "replace": false,
+    "subtitle": "subtitles.entity.lightning_bolt.thunder"
+  },
+  "ambient.underwater.loop.additions": {
+    "sounds": [
+      { "name": "AmbientSounds6/water/underwater", "weight": 1, "stream": true, "volume": 1.4, "pitch": 0.75, "attenuation_distance": 16 },
+      { "name": "AmbientSounds6/water/underwater-deep", "weight": 1, "stream": true, "volume": 1.4, "pitch": 1.25, "attenuation_distance": 16 }
+    ],
+    "replace": "false"
+  }
+}

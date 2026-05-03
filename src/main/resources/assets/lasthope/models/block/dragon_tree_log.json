@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "lasthope:block/dragon_tree_log_top",
+    "side": "lasthope:block/dragon_tree_log"
+  }
+}

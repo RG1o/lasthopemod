@@ -63,6 +63,12 @@
         "minecraft:trims/entity/humanoid_leggings/flow",
         "minecraft:trims/entity/humanoid/bolt",
         "minecraft:trims/entity/humanoid_leggings/bolt",
+
+
+        "lasthope:trims/entity/humanoid/endcity",
+        "lasthope:trims/entity/humanoid_leggings/endcity",
+
+
         "trims/entity/wings/coast",
         "trims/entity/wings/sentry",
         "trims/entity/wings/dune",
@@ -80,7 +86,13 @@
         "trims/entity/wings/raiser",
         "trims/entity/wings/host",
         "trims/entity/wings/flow",
-        "trims/entity/wings/bolt"
+        "trims/entity/wings/bolt",
+
+        "lasthope:trims/entity/wings/dragonfly",
+        "lasthope:trims/entity/wings/endcity",
+        "lasthope:trims/entity/wings/mushroom",
+        "lasthope:trims/entity/wings/shulker",
+        "lasthope:trims/entity/wings/whale"
       ],
       "palette_key": "minecraft:trims/color_palettes/trim_palette",
       "permutations": {

@@ -3,5 +3,8 @@
   "ingredients": [
     "lasthope:tomato"
   ],
-  "result": { "id": "lasthope:tomato_seeds", "count": 3 }
+  "result": {
+    "id": "lasthope:tomato_seeds",
+    "count": 3
+  }
 }

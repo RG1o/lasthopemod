@@ -1,3 +1,6 @@
 {
-  "parent": "lasthope:block/calcite_wall_post"
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "minecraft:block/calcite"
+  }
 }

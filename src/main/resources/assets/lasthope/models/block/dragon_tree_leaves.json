@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/leaves",
+  "textures": {
+    "all": "lasthope:block/dragon_tree_leaves"
+  }
+}

@@ -4,5 +4,8 @@
     "lasthope:mold",
     "lasthope:molten_gold"
   ],
-  "result": { "id": "lasthope:coin", "count": 2 }
+  "result": {
+    "id": "lasthope:coin",
+    "count": 2
+  }
 }
