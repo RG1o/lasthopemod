@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "prisma:altar",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 907753867,
+    "spacing": 35,
+    "separation": 28,
+    "exclusion_zone": {
+      "other_set": "prisma:trident",
+      "chunk_count": 3
+    }
+  }
+}

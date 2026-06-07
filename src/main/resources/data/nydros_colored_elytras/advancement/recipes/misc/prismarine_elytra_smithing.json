@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_prismarine_ingot": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": ["lasthope:prismarine_ingot"]}]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["lasthope:prismarine_elytra_smithing"]
+  }
+}

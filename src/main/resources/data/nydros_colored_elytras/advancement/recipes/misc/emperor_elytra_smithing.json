@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_emperor_wing_pattern": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": ["lasthope:emperor_wing_pattern"]}]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["nydros_colored_elytras:emperor_elytra_smithing"]
+  }
+}

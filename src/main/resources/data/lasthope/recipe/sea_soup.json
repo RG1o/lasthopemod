@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "food",
+  "key": {
+    "#": "minecraft:bowl",
+    "$": "minecraft:pumpkin_pie",
+    "%": "minecraft:dried_kelp",
+    "@": "minecraft:tropical_fish"
+  },
+  "pattern": [
+    "@$%",
+    " # "
+  ],
+  "result": {
+    "id": "lasthope:sea_soup",
+    "count": 1
+  }
+}

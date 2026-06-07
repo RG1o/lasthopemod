@@ -1,7 +1,7 @@
 {
-  "music_disc_prismarin": {
+  "music_disc.prismarin": {
     "sounds": [
-      { "name": "lasthope:music_disc/moldova", "stream": true }
+      { "name": "lasthope:music_disc/mesmerizing-depths", "stream": true }
     ]
   },
   "trim_musik_disc": {

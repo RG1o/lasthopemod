@@ -36,7 +36,10 @@ public class FlyingWanderGoal extends Goal {
     @Nullable
     private Vec3 findPos() {
         Vec3 viewVector = this.mob.getViewVector(0.0F);
-        //Vec3 pos = HoverRandomPos.getPos(this.mob, 8, 7, viewVector.x, viewVector.z, Mth.HALF_PI, 3, 1);
-        return AirAndWaterRandomPos.getPos(this.mob, 8, 4, -2, viewVector.x, viewVector.z, Mth.HALF_PI);
+        Vec3 pos = AirAndWaterRandomPos.getPos(this.mob, 8, 4, 2, viewVector.x, viewVector.z, Mth.HALF_PI);
+        if (pos == null) {
+            pos = AirAndWaterRandomPos.getPos(this.mob, 8, 4, 0, viewVector.x, viewVector.z, Mth.HALF_PI);
+        }
+        return pos;
     }
 }

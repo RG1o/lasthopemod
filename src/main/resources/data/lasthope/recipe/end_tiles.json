@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["PE", "EP"],
+  "key": {
+    "P": "minecraft:purpur_block",
+    "E": "minecraft:end_stone_bricks"
+  },
+  "result": {
+    "id": "lasthope:end_tiles",
+    "count": 4
+  }
+}

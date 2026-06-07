@@ -14,11 +14,14 @@ repositories {
 	maven { url "https://maven.nucleoid.xyz/" }
 	maven { url "https://maven.fabricmc.net/" }
 	maven { url "https://api.modrinth.com/maven" }
-	//maven { url "https://repo.carpet.ws/releases" }
-	maven { url 'https://maven.tomalbrc.de' }
-	maven {  name = "RedlanceMinecraft"
-		url = "https://repo.redlance.org/public" }
-	maven { url "https://maven.tomalbrc.de/repository/public/" }
+
+	// Репозиторій ExtendedClip, де фізично лежать нові версії blockbench-import-library
+	maven { url "https://repo.extendedclip.com/content/repositories/placeholderapi/" }
+
+	maven { url "https://maven.tomalbrc.de" }
+	// Можеш залишити цей про всяк випадок для старих залежностей
+	maven { url "https://maven.tomalbrc.de/repository/maven-public/" }
+
 }
 
 fabricApi {
@@ -37,7 +40,6 @@ dependencies {
 
 
 	modImplementation include("de.tomalbrc:blockbench-import-library:1.8.2+1.21.9")
-
 
 
 	modImplementation "maven.modrinth:filament:1.3.20+1.21.10"

@@ -1,4 +1,5 @@
 {
+  "vanillaItem": "minecraft:smooth_stone",
   "id": "lasthope:end_tiles",
   "blockResource": {
     "models": {
@@ -11,7 +12,6 @@
     }
   },
   "properties": {
-    "blockBase": "minecraft:end_stone_bricks",
     "destroyTime": 3.0,
     "explosionResistance": 9.0,
     "requiresTool": true,

@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "prisma:statue",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 92218934567,
+    "spacing": 49,
+    "separation": 47,
+    "exclusion_zone": {
+      "other_set": "prisma:water_well",
+      "chunk_count": 3
+    }
+  }
+}

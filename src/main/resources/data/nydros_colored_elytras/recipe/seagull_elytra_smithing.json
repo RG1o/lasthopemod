@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "lasthope:leagull_feather",
+  "base": "minecraft:elytra",
+  "result": {
+    "components": {
+      "minecraft:item_model": "nydros_colored_elytras:gull_wings_elytra",
+      "minecraft:equippable": {
+        "slot": "chest",
+        "equip_sound": "minecraft:item.armor.equip_elytra",
+        "asset_id": "nydros_colored_elytras:gull_wings_elytra"
+      },
+      "minecraft:item_name": "Gull Elytra",
+      "!minecraft:dyed_color": {}
+    },
+    "count": 1,
+    "id": "minecraft:elytra"
+  }
+}

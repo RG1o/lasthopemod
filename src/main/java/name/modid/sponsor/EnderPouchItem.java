@@ -105,8 +105,17 @@ public class EnderPouchItem extends Item implements PolymerItem {
             var enderInv = serverPlayer.getEnderChestInventory();
             enderInv.startOpen(serverPlayer);
 
+            // Анонімний підклас ChestMenu — override removed() викликається при закритті меню
             serverPlayer.openMenu(new SimpleMenuProvider(
-                    (id, playerInv, p) -> ChestMenu.threeRows(id, playerInv, enderInv),
+                    (id, playerInv, p) -> new ChestMenu(
+                            net.minecraft.world.inventory.MenuType.GENERIC_9x3, id, playerInv, enderInv, 3
+                    ) {
+                        @Override
+                        public void removed(net.minecraft.world.entity.player.Player who) {
+                            super.removed(who);
+                            enderInv.stopOpen(serverPlayer);
+                        }
+                    },
                     TITLE
             ));
 

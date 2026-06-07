@@ -88,11 +88,9 @@
         "trims/entity/wings/flow",
         "trims/entity/wings/bolt",
 
-        "lasthope:trims/entity/wings/dragonfly",
-        "lasthope:trims/entity/wings/endcity",
-        "lasthope:trims/entity/wings/mushroom",
-        "lasthope:trims/entity/wings/shulker",
-        "lasthope:trims/entity/wings/whale"
+        "lasthope:trims/entity/wings/endcity"
+
+
       ],
       "palette_key": "minecraft:trims/color_palettes/trim_palette",
       "permutations": {

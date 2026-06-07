@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "minecraft:torch",
+    "$": "minecraft:glow_ink_sac"
+  },
+  "pattern": [
+    " $ ",
+    " # "
+  ],
+  "result": {
+    "id": "lasthope:glow_torch",
+    "count": 4
+  }
+}

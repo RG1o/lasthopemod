@@ -5,6 +5,7 @@
   "description": {
     "translate": "jukebox_song.lasthope.music_disc_prismarin"
   },
-  "length_in_seconds": 4.0,
-  "comparator_output": 10
+  "length_in_seconds": 254.0,
+  "comparator_output": 10,
+  "range": 64
 }

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "food",
+  "key": {
+    "#": "lasthope:crab_meat"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "lasthope:crab_stick",
+    "count": 3
+  }
+}

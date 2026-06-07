@@ -62,9 +62,9 @@
   "jukebox_song.lasthope.duet_music_disc.desc": "Duet - Omori",
   "trim_material.lasthope.prismarine": "Prismarine Material",
   "item.lasthope.prismarine_ingot": "Prismarine Ingot",
-  "item.lasthope.music_disc_prismarin": "Prismarine Music Disc",
-  "item.lasthope.music_disc_prismarin.desc": "C418 - Ocean Echoes",
-  "jukebox_song.lasthope.music_disc_prismarin": "C418 - Ocean Echoes",
+  "item.lasthope.music_disc_prismarin": "Music Disc",
+  "item.lasthope.music_disc_prismarin.desc": "Ginger_nerd - Mesmerizing Depths",
+  "jukebox_song.lasthope.music_disc_prismarin": "Ginger_nerd - Mesmerizing Depths",
   "item.lasthope.planshet": "Admin Tablet",
   "block.lasthope.polished_end_stone": "Polished End Stone",
   "item.lasthope.polished_end_stone": "Polished End Stone",
@@ -74,42 +74,28 @@
   "item.lasthope.small_end_stone_bricks": "Small End Stone Bricks",
   "block.lasthope.chiseled_end_stone_bricks": "Chiseled End Stone Bricks",
   "item.lasthope.chiseled_end_stone_bricks": "Chiseled End Stone Bricks",
-
-
-
-
-
-
-
-
-
-
-
-
-
-  "enchantment.level.11": "XI",
-  "enchantment.level.12": "XII",
-  "enchantment.level.13": "XIII",
-  "enchantment.level.14": "XIV",
-  "enchantment.level.15": "XV",
-  "enchantment.level.16": "XVI",
-  "enchantment.level.17": "XVII",
-  "enchantment.level.18": "XVIII",
-  "enchantment.level.19": "XIX",
-  "enchantment.level.20": "XX",
-  "enchantment.level.21": "XXI",
-  "enchantment.level.22": "XXII",
-  "enchantment.level.23": "XXIII",
-  "enchantment.level.24": "XXIV",
-  "enchantment.level.25": "XXV",
-  "enchantment.level.50": "L",
-  "enchantment.level.100": "C",
-  "enchantment.level.255": "CCLXV",
-
-
-
-
-
+  "item.lasthope.cigarette": "Cigarette",
+  "item.lasthope.tobacco": "Dried Tobacco",
+  "item.lasthope.tobacco_leaves": "Tobacco Leaves",
+  "item.lasthope.tobacco_seeds": "Tobacco Seeds",
+  "item.lasthope.weed": "Weed",
+  "item.lasthope.weed_seeds": "Weed Seeds",
+  "item.lasthope.cocaine": "Cocaine",
+  "item.lasthope.heroin": "Heroin",
+  "item.lasthope.meth": "Meth",
+  "item.lasthope.standard_cigar": "Standard Cigar",
+  "item.lasthope.fine_cigar": "Fine Cigar",
+  "item.lasthope.premium_cigar": "Premium Cigar",
+  "item.lasthope.magic_mushrooms": "Magic Mushrooms",
+  "item.lasthope.spore_syringe": "Spore Syringe",
+  "block.lasthope.tobacco_crop": "Tobacco Crop",
+  "block.lasthope.weed_crop": "Weed Crop",
+  "item.lasthope.leagull_feather": "Seagull Feather",
+  "entity.lasthope.seagull": "Seagull",
+  "item.lasthope.royal_butterfly_wing": "Royal Butterfly Wing",
+  "item.lasthope.emperor_wing_pattern": "Emperor Wing Pattern",
+  "entity.lasthope.royal_butterfly": "Royal Butterfly",
+  "item.lasthope.royal_butterfly_spawn_egg": "Royal Butterfly Spawn Egg",
 
 
 
@@ -172,5 +158,26 @@
   "item.lasthope.butterfly_spawn_egg": "Butterfly Spawn Egg",
   "subtitles.lasthope.entity.butterfly.idle": "Butterfly flutters",
   "subtitles.lasthope.entity.butterfly.hurt": "Butterfly hurts",
-  "subtitles.lasthope.entity.butterfly.death": "Butterfly dies"
+  "subtitles.lasthope.entity.butterfly.death": "Butterfly dies",
+
+
+
+  "enchantment.level.11": "XI",
+  "enchantment.level.12": "XII",
+  "enchantment.level.13": "XIII",
+  "enchantment.level.14": "XIV",
+  "enchantment.level.15": "XV",
+  "enchantment.level.16": "XVI",
+  "enchantment.level.17": "XVII",
+  "enchantment.level.18": "XVIII",
+  "enchantment.level.19": "XIX",
+  "enchantment.level.20": "XX",
+  "enchantment.level.21": "XXI",
+  "enchantment.level.22": "XXII",
+  "enchantment.level.23": "XXIII",
+  "enchantment.level.24": "XXIV",
+  "enchantment.level.25": "XXV",
+  "enchantment.level.50": "L",
+  "enchantment.level.100": "C",
+  "enchantment.level.255": "CCLXV"
 }

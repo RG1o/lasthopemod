@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "lasthope:calcite_slab",
+    "lasthope:calcite_stairs",
+    "lasthope:polished_calcite",
+    "lasthope:polished_calcite_slab",
+    "lasthope:polished_calcite_stairs",
+    "lasthope:calcite_bricks",
+    "lasthope:calcite_bricks_slab",
+    "lasthope:calcite_bricks_stairs",
+    "lasthope:chiseled_calcite",
+    "lasthope:chiseled_calcite_bricks",
+    "lasthope:cracked_calcite_bricks",
+    "lasthope:chiseled_end_stone_bricks",
+    "lasthope:end_tiles",
+    "lasthope:polished_end_stone",
+    "lasthope:small_end_stone_bricks"
+  ]
+}

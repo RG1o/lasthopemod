@@ -73,6 +73,25 @@ public class SponsorCommand {
                                                         THREE_MONTHS
                                                 ))
                                         )
+                                        .then(Commands.literal("forever")
+                                                .requires(source -> source.hasPermission(OWNER_PERMISSION_LEVEL))
+                                                .executes(ctx -> giveSponsor(
+                                                        ctx.getSource(),
+                                                        StringArgumentType.getString(ctx, "player"),
+                                                        0L
+                                                ))
+                                        )
+                                        .then(Commands.argument("duration", StringArgumentType.word())
+                                                .suggests((ctx, builder) -> {
+                                                    builder.suggest("1m"); builder.suggest("3m"); builder.suggest("forever");
+                                                    return builder.buildFuture();
+                                                })
+                                                .executes(ctx -> giveSponsor(
+                                                        ctx.getSource(),
+                                                        StringArgumentType.getString(ctx, "player"),
+                                                        parseDuration(StringArgumentType.getString(ctx, "duration"))
+                                                ))
+                                        )
                                 )
                         )
 
@@ -80,6 +99,16 @@ public class SponsorCommand {
                                 .requires(source -> source.hasPermission(2))
                                 .then(Commands.argument("player", StringArgumentType.word())
                                         .executes(ctx -> removeSponsor(ctx.getSource(),
+                                                StringArgumentType.getString(ctx, "player")))))
+
+                        .then(Commands.literal("list")
+                                .requires(source -> source.hasPermission(2))
+                                .executes(ctx -> listSponsors(ctx.getSource())))
+
+                        .then(Commands.literal("check")
+                                .requires(source -> source.hasPermission(2))
+                                .then(Commands.argument("player", StringArgumentType.word())
+                                        .executes(ctx -> checkSponsor(ctx.getSource(),
                                                 StringArgumentType.getString(ctx, "player")))))
                 );
             });
@@ -215,7 +244,7 @@ public class SponsorCommand {
         ServerPlayer player = (ServerPlayer) source.getEntity();
         if (player == null) return 0;
 
-        if (!LastHope.SPONSOR_MANAGER.isSponsor(player.getName().getString())) {
+        if (!SponsorChecker.isSponsor(player)) { // було: SPONSOR_MANAGER.isSponsor(...)
             source.sendFailure(Component.literal("§cЦя функція тільки для спонсорів!"));
             return 0;
         }

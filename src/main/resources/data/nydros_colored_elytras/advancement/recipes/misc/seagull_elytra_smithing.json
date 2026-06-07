@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_leagull_feather": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [{"items": ["lasthope:leagull_feather"]}]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": ["lasthope:seagull_elytra_smithing"]
+  }
+}

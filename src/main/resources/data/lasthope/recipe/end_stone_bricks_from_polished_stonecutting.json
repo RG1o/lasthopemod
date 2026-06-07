@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "lasthope:polished_end_stone",
+  "result": {
+    "id": "minecraft:end_stone_bricks",
+    "count": 1
+  }
+}

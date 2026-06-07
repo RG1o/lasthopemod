@@ -1,4 +1,5 @@
 {
+  "vanillaItem": "minecraft:granite",
   "id": "lasthope:polished_calcite",
   "blockResource": {
     "models": {
@@ -11,7 +12,6 @@
     }
   },
   "properties": {
-    "blockBase": "minecraft:calcite",
     "destroyTime": 0.75,
     "explosionResistance": 0.75,
     "requiresTool": true,

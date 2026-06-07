@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L# ",
+    "L##",
+    "LL#"
+  ],
+  "key": {
+    "#": "minecraft:iron_ingot",
+    "L": "minecraft:prismarine_shard"
+  },
+  "result": {
+    "id": "lasthope:prismarine_ingot",
+    "count": 1
+  }
+}

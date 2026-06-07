@@ -1,4 +1,5 @@
 {
+  "vanillaItem": "minecraft:polished_diorite",
   "id": "lasthope:chiseled_calcite",
   "behaviour": {
     "axis": {}
@@ -16,7 +17,6 @@
     }
   },
   "properties": {
-    "blockBase": "minecraft:calcite",
     "destroyTime": 1.5,
     "explosionResistance": 1.5,
     "requiresTool": true,

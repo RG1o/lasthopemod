@@ -59,6 +59,31 @@ public class LastHopeItemGroup {
                     accept(output, LastHope.BEER_CUP_ITEM);
                     accept(output, LastHope.COOKIE_JAR_ITEM);
                     accept(output, LastHope.FIRE_PLATE_ITEM);
+                    // === Природа / Моби ===
+                    accept(output, LastHope.LEAGULL_FEATHER);
+                    accept(output, LastHope.ROYAL_BUTTERFLY_WING);
+                    accept(output, LastHope.ROYAL_BUTTERFLY_SPAWN);
+
+                  // === Крафт / Матеріали ===
+                    accept(output, LastHope.EMPEROR_WING_PATTERN);
+                    accept(output, LastHope.PRISMARINE_IGOT_ITEM);
+
+                    // === Тютюн / Наркотики ===
+                    accept(output, LastHope.TOBACCO_SEEDS);
+                    accept(output, LastHope.TOBACCO);
+                    accept(output, LastHope.TOBACCO_LEAVES);
+                    accept(output, LastHope.CIGARETTE);
+                    accept(output, LastHope.STANDARD_CIGAR);
+                    accept(output, LastHope.FINE_CIGAR);
+                    accept(output, LastHope.PREMIUM_CIGAR);
+                    accept(output, LastHope.WEED_SEEDS);
+                    accept(output, LastHope.WEED);
+                    accept(output, LastHope.MAGIC_MUSHROOMS);
+                    accept(output, LastHope.SPORE_SYRINGE);
+                    accept(output, LastHope.COCAINE);
+                    accept(output, LastHope.HEROIN);
+                    accept(output, LastHope.METH);
+
                     // Кальцитові блоки (через Filament)
                     acceptById(output, "lasthope:calcite_slab");
                     acceptById(output, "lasthope:calcite_stairs");

@@ -10,7 +10,7 @@
 		"SmithingMenuMixin",
 		"FoodRestrictionMixin",
 		"AnvilFreeRenameMixin",
-		"BuddingAmethystMixin",
+		"BuddingAmethystMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

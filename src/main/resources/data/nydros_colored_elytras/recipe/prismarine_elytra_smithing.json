@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "lasthope:prismarine_ingot",
+  "base": "minecraft:elytra",
+  "result": {
+    "components": {
+      "minecraft:item_model": "nydros_colored_elytras:prismarine_elytra",
+      "minecraft:equippable": {
+        "slot": "chest",
+        "equip_sound": "minecraft:item.armor.equip_elytra",
+        "asset_id": "nydros_colored_elytras:prismarine_elytra"
+      },
+      "minecraft:item_name": "Prismarine Elytra",
+      "!minecraft:dyed_color": {}
+    },
+    "count": 1,
+    "id": "minecraft:elytra"
+  }
+}

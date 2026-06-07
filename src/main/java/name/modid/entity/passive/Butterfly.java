@@ -44,7 +44,7 @@ import org.jetbrains.annotations.Nullable;
 public class Butterfly extends Animal implements AnimatedEntity, FlyingAnimal {
     public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath("lasthope", "butterfly");// ← свій modid
     public static final Model MODEL = AjBlueprintLoader.load(ID);
-    private final EntityHolder<Butterfly> holder;
+    private final MovementRotatingHolder<Butterfly> holder;
 
     private int color;
     private String variant = "default";
@@ -95,7 +95,7 @@ public class Butterfly extends Animal implements AnimatedEntity, FlyingAnimal {
         this.setPathfindingMalus(PathType.COCOA, -1.0F);
         this.setPathfindingMalus(PathType.FENCE, -1.0F);
 
-        this.holder = new MovementRotatingHolder(this, MODEL);
+        this.holder = new MovementRotatingHolder<>(this, MODEL);
         EntityAttachment.ofTicking(this.holder, this);
 
         this.setColor(Color.hslToRgb(this.getRandom().nextFloat(), 0.99f, 0.65f));

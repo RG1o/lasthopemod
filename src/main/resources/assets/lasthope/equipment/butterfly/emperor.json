@@ -1,0 +1,10 @@
+{
+  "layers":{
+    "wings":[
+      {
+        "texture":"lasthope:butterfly/emperor",
+        "use_player_texture": false
+      }
+    ]
+  }
+}

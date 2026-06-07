@@ -1,4 +1,5 @@
 {
+  "vanillaItem": "minecraft:tuff_slab",
   "id": "lasthope:calcite_bricks_slab",
   "behaviour": {
     "slab": {}
@@ -16,7 +17,6 @@
     }
   },
   "properties": {
-    "blockBase": "minecraft:tuff_slab",
     "destroyTime": 1.5,
     "explosionResistance": 1.5,
     "requiresTool": true,

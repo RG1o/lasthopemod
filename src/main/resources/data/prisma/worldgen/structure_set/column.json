@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "prisma:column",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 792022315,
+    "spacing": 32,
+    "separation": 28
+  }
+}

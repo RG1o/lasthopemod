@@ -1,5 +1,6 @@
 package name.modid;
 
+import name.modid.sponsor.SponsorDataStorage;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -16,7 +17,10 @@ public class PrefixManager {
             if (entity instanceof ServerPlayer player) {
                 String uuid = player.getUUID().toString();
                 String role = LastHope.CONFIG.playerRoles.getOrDefault(uuid, "player");
-                applyRole(player, role);
+
+                boolean hidden = SponsorDataStorage.get(player.getUUID()).prefixHidden;
+                PrefixManager.applyRole(player, hidden ? "player" : role);
+
                 LastHope.SPONSOR_MANAGER.onPlayerJoin(player);
             }
         });
@@ -28,8 +32,8 @@ public class PrefixManager {
             case "vlasnik"       -> "0";
             case "admin"         -> "1";
             case "scrnarist"     -> "2";
-            case "streamer"      -> "3";
-            case "sponsor"       -> "4";
+            case "sponsor"       -> "3";
+            case "streamer"      -> "4";
             case "status_stream" -> "5";
             case "status_record" -> "6";
             default              -> "9"; // "player" — найнижче

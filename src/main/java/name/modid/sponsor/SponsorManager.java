@@ -236,10 +236,17 @@ public class SponsorManager {
     }
 
     public static String formatTime(long seconds) {
-        if (seconds < 60) return seconds + " сек";
-        if (seconds < 3600) return (seconds / 60) + " хв";
-        if (seconds < 86400) return (seconds / 3600) + " год";
-        return (seconds / 86400) + " дн";
+        if (seconds <= 0) return "0 сек";
+        long days    = seconds / 86400;
+        long hours   = (seconds % 86400) / 3600;
+        long minutes = (seconds % 3600) / 60;
+        long secs    = seconds % 60;
+        StringBuilder sb = new StringBuilder();
+        if (days    > 0) sb.append(days).append("д ");
+        if (hours   > 0) sb.append(hours).append("г ");
+        if (minutes > 0) sb.append(minutes).append("хв ");
+        if (secs    > 0 && days == 0) sb.append(secs).append("с");
+        return sb.toString().trim();
     }
 
     // -------------------------------------------------------------------------

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "prisma:stairs",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 4528001766,
+    "spacing": 66,
+    "separation": 59
+  }
+}

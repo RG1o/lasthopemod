@@ -15,6 +15,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Display;
 import net.minecraft.world.entity.animal.axolotl.Axolotl;
 import net.minecraft.world.entity.animal.Cat;
 import net.minecraft.world.entity.animal.wolf.Wolf;
@@ -22,7 +23,6 @@ import net.minecraft.world.inventory.ChestMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemLore;
-import net.minecraft.world.entity.Display;
 import net.minecraft.util.Brightness;
 import org.joml.Vector3f;
 import com.mojang.math.Transformation;
@@ -37,13 +37,10 @@ public class SponsorPatches {
 
     public static final String PATCH_TAG = "is_sponsor_patch";
 
-    // Офсет черепа на правому плечі у локальному просторі гравця (riding)
-    // X: +0.4 = вправо, Y: +0.3 = рівень плеча, Z: 0.0 = глибина
-    private static final Vector3f SKULL_SHOULDER_OFFSET = new Vector3f(0.4f, 0.3f, 0.0f);
-    private static final Vector3f SKULL_SCALE           = new Vector3f(0.35f, 0.35f, 0.35f);
+    private static final Vector3f SKULL_SCALE = new Vector3f(0.35f, 0.35f, 0.35f);
 
-    private static final LinkedHashMap<String, String>                          TYPES = new LinkedHashMap<>();
-    private static final LinkedHashMap<String, net.minecraft.world.item.Item>   ICONS = new LinkedHashMap<>();
+    private static final LinkedHashMap<String, String>                        TYPES = new LinkedHashMap<>();
+    private static final LinkedHashMap<String, net.minecraft.world.item.Item> ICONS = new LinkedHashMap<>();
     static {
         TYPES.put("CAT",     "§fКіт");
         TYPES.put("DOG",     "§fПес");
@@ -83,7 +80,6 @@ public class SponsorPatches {
             }
         });
 
-        // Клік по патчу — відкрити меню вибору
         UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (entity.getTags().contains(PATCH_TAG)) {
                 if (player instanceof ServerPlayer sp && SponsorChecker.isSponsor(sp))
@@ -100,7 +96,7 @@ public class SponsorPatches {
     }
 
     // -------------------------------------------------------------------------
-    //  Тік — оновлення патча
+    //  Тік — оновлення
     // -------------------------------------------------------------------------
 
     private static void updatePatch(ServerPlayer player) {
@@ -112,7 +108,6 @@ public class SponsorPatches {
 
         Entity patch = ACTIVE_PATCHES.get(uuid);
 
-        // Потрібно перестворити, якщо entity зникла або потрапила в інший вимір
         if (patch == null || patch.isRemoved() || patch.level() != level) {
             if (patch != null) patch.discard();
             patch = createPatch(level, player, type);
@@ -120,41 +115,34 @@ public class SponsorPatches {
             ACTIVE_PATCHES.put(uuid, patch);
         }
 
-        // Display entity їде на гравці — позиція задана трансформацією, нічого не треба
-        if (patch instanceof Display) {
-            ensureRiding(patch, player);
-            return;
-        }
-
-        // Моби — ручне позиціонування біля правого плеча
-        positionMobOnShoulder(player, patch, level.getServer().getTickCount());
+        // Всі типи — щотіку ставимо поруч з гравцем вручну через absSnapTo.
+        // Для черепа (Display) — трохи вище, для мобів — на рівні плеча.
+        positionPatch(player, patch);
     }
 
-    /** Якщо display злетів з гравця (реконнект, смерть тощо) — саджаємо знову. */
-    private static void ensureRiding(Entity display, ServerPlayer player) {
-        if (display.getVehicle() != player) {
-            display.rideTick();
+    private static void positionPatch(ServerPlayer player, Entity patch) {
+        double yawRad = Math.toRadians(player.yBodyRot - 90.0); // було +90, треба -90
+        double ox = Math.cos(yawRad) * 0.7;
+        double oz = Math.sin(yawRad) * 0.7;
+
+        double targetX = player.getX() + ox;
+        double targetZ = player.getZ() + oz;
+        double headY   = player.getY() + player.getBbHeight();
+        double targetY = (patch instanceof Display) ? headY - 0.15 : headY - 0.4;
+
+        if (patch instanceof net.minecraft.world.entity.Mob mob) {
+            mob.setTicksFrozen(400);
+            mob.setDeltaMovement(0, 0, 0);
+            mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED)
+                    .setBaseValue(0);
         }
-    }
 
-    /** Плавне позиціонування моба біля правого плеча з hover-ефектом. */
-    private static void positionMobOnShoulder(ServerPlayer player, Entity mob, long ticks) {
-        double x = player.getX();
-        double y = player.getY() + player.getBbHeight() + mob.getBbHeight(); // над головою
-        double z = player.getZ();
+        double dx = patch.getX() - targetX;
+        double dy = patch.getY() - targetY;
+        double dz = patch.getZ() - targetZ;
 
-        float yaw = player.yBodyRot;
-
-        mob.absSnapTo(x, y, z, yaw, 0);
-
-        if (mob instanceof Cat cat) {
-            cat.getNavigation().stop();
-            cat.setTarget(null);
-        } else if (mob instanceof Wolf wolf) {
-            wolf.getNavigation().stop();
-            wolf.setTarget(null);
-        } else if (mob instanceof Axolotl axolotl) {
-            axolotl.getNavigation().stop();
+        if (dx*dx + dy*dy + dz*dz > 0.09) {
+            patch.absSnapTo(targetX, targetY, targetZ, player.yBodyRot, 0);
         }
     }
 
@@ -174,63 +162,57 @@ public class SponsorPatches {
 
     private static Cat createCat(ServerLevel level) {
         Cat cat = new Cat(EntityType.CAT, level);
-        applyMobPatchSettings(cat);
+        applyMobSettings(cat);
         level.addFreshEntity(cat);
         return cat;
     }
 
     private static Wolf createWolf(ServerLevel level) {
         Wolf wolf = new Wolf(EntityType.WOLF, level);
-        applyMobPatchSettings(wolf);
+        applyMobSettings(wolf);
         level.addFreshEntity(wolf);
         return wolf;
     }
 
     private static Axolotl createAxolotl(ServerLevel level) {
         Axolotl axolotl = new Axolotl(EntityType.AXOLOTL, level);
-        applyMobPatchSettings(axolotl);
+        applyMobSettings(axolotl);
         level.addFreshEntity(axolotl);
         return axolotl;
     }
 
-    private static void applyMobPatchSettings(net.minecraft.world.entity.Mob mob) {
+    private static void applyMobSettings(net.minecraft.world.entity.Mob mob) {
+        mob.setBaby(true);
+        mob.setNoAi(true);
         mob.setNoGravity(true);
         mob.noPhysics = true;
         mob.setInvulnerable(true);
         mob.setSilent(true);
-        mob.setBaby(true);
-        mob.setNoAi(true);
         mob.setPersistenceRequired();
         mob.addTag(PATCH_TAG);
+        mob.setTicksFrozen(Integer.MAX_VALUE);
+        mob.setSpeed(0);
+        mob.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED).setBaseValue(0);
     }
 
     /**
-     * Створює ItemDisplay-череп і одразу саджає його як пасажира на гравця.
-     * Позиція правого плеча задається через translation у Transformation —
-     * координати локальні відносно гравця (X+ = вправо, Y+ = вгору, Z+ = назад).
+     * Череп як ItemDisplay — щотіку телепортується поруч з гравцем через absSnapTo.
+     * Transformation тут не задіяна для офсету — офсет рахується вручну в positionPatch.
      */
     private static Display.ItemDisplay createSkullDisplay(ServerLevel level, ServerPlayer player) {
         Display.ItemDisplay display = new Display.ItemDisplay(EntityType.ITEM_DISPLAY, level);
-
         display.setItemStack(new ItemStack(Items.WITHER_SKELETON_SKULL));
         display.setBrightnessOverride(new Brightness(15, 15));
         display.setBillboardConstraints(Display.BillboardConstraints.FIXED);
         display.setTransformation(new Transformation(
-                SKULL_SHOULDER_OFFSET,  // X=+0.4 праве плече, Y=+0.3 висота плеча
-                null,
-                SKULL_SCALE,
-                null
+                new Vector3f(0, 0, 0), null, SKULL_SCALE, null
         ));
         display.setNoGravity(true);
         display.noPhysics = true;
         display.setInvulnerable(true);
         display.addTag(PATCH_TAG);
-
-        // Спочатку спавнимо у позиції гравця, потім саджаємо як пасажира
         display.absSnapTo(player.getX(), player.getY(), player.getZ(), 0, 0);
         level.addFreshEntity(display);
-        display.rideTick();
-
         return display;
     }
 

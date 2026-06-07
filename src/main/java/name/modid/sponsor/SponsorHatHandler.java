@@ -55,7 +55,7 @@ public class SponsorHatHandler {
         ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
         player.setItemSlot(EquipmentSlot.HEAD, hand.copy());
         player.setItemInHand(InteractionHand.MAIN_HAND, head.isEmpty() ? ItemStack.EMPTY : head.copy());
-        if (!head.isEmpty() && head.isEmpty()) hand.setCount(0);
+        hand.setCount(0);
         ctx.getSource().sendSuccess(() -> Component.literal(
                 "§a§e" + hand.getHoverName().getString() + " §aтепер на голові!"), false);
         return 1;

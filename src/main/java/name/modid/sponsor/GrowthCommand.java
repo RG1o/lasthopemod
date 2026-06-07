@@ -12,8 +12,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 
 public class GrowthCommand {
 
-    private static final float MIN     = 0.4f;
-    private static final float MAX     = 2.0f;
+    private static final float MIN     = 0.75f;
+    private static final float MAX     = 1.25f;
     private static final float DEFAULT = 1.0f;
 
     public static void register() {
@@ -48,7 +48,7 @@ public class GrowthCommand {
                         "§b/growth max     §7— максимальний (" + MAX + ")\n" +
                         "§b/growth help    §7— ця довідка\n" +
                         "\n" +
-                        "§7Приклад: §b/growth 1.5"
+                        "§7Приклад: §b/growth 1.25"
         ), false);
         return 1;
     }

@@ -1,4 +1,5 @@
 {
+  "vanillaItem": "minecraft:polished_tuff_slab",
   "id": "lasthope:polished_calcite_slab",
   "behaviour": {
     "slab": {}
@@ -16,7 +17,6 @@
     }
   },
   "properties": {
-    "blockBase": "minecraft:polished_tuff_slab",
     "destroyTime": 0.75,
     "explosionResistance": 0.75,
     "requiresTool":true,
